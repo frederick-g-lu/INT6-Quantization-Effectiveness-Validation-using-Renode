@@ -1,0 +1,42 @@
+# ──────────────────────────────────────────────────────────────────
+# EOS S3 QuickFeather — MobileNetV1 INT6 Speed Simulation
+#
+# Emulates the reduced memory bandwidth pressure of 6-bit weights
+# by scaling CPU PerformanceInMips from default (100) by 1.33x.
+#
+# Derivation:
+#   INT8 weight memory traffic : 8 bits per weight = 1.00x baseline
+#   INT6 weight memory traffic : 6 bits per weight = 0.75x baseline
+#   Reciprocal speedup         : 1/0.75 = 1.33x
+#
+# PerformanceInMips:
+#   Default    = 0x64 = 100 MIPS
+#   INT6 sim   = 100 × 1.33 = 133 MIPS
+#
+# Effective clock for C-side timing (EOS_S3_CLOCK_HZ in cpp):
+#   61,440,000 × 1.33 = 81,715,200 Hz
+#   This value is compiled into mobilenet_v1_int6sim_eos_s3_renode.elf
+#
+# INT8 baseline files are NOT modified:
+#   mobilenet.resc                        ← INT8 session
+#   mobilenet_v1_int8_eos_s3_renode.elf  ← INT8 binary
+# ──────────────────────────────────────────────────────────────────
+
+mach add "EOS"
+machine LoadPlatformDescription @/opt/renode/platforms/boards/eos-s3-quickfeather.repl
+
+machine LoadPlatformDescriptionFromString "qspi: Memory.MappedMemory @ sysbus 0x60000000 { size: 0x01000000 }"
+machine LoadPlatformDescriptionFromString "sram_ext: Memory.MappedMemory @ sysbus 0x20080000 { size: 0x00180000 }"
+
+sysbus LoadELF @/home/xgyu/tflm_project/mobilenet_v1_int8_eos_s3_renode.elf true
+
+sysbus WriteDoubleWord 0xE000ED08 0x60000000
+
+cpu PerformanceInMips 133
+
+uart CreateFileBackend "/tmp/mobilenet_int6_sim.log" true
+showAnalyzer uart
+
+cpu LogFunctionNames true true
+
+start

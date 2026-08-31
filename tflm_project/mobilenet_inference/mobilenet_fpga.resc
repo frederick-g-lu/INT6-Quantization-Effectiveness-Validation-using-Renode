@@ -1,0 +1,19 @@
+# ──────────────────────────────────────────────────────────────────
+# EOS S3 — MobileNetV1 with FPGA Accelerator
+# ──────────────────────────────────────────────────────────────────
+
+mach add "EOS"
+machine LoadPlatformDescription \
+    @/home/xgyu/tflm_project/mobilenet_inference/eos-s3-fpga.repl
+
+sysbus LoadELF \
+    @/home/xgyu/tflm_project/mobilenet_v1_int6sim_eos_s3_renode.elf true
+
+sysbus WriteDoubleWord 0xE000ED08 0x60000000
+
+uart CreateFileBackend "/tmp/mobilenet_fpga.log" true
+showAnalyzer uart
+
+cpu LogFunctionNames true true
+
+start

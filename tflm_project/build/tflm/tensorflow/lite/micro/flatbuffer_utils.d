@@ -1,0 +1,49 @@
+build/tflm/tensorflow/lite/micro/flatbuffer_utils.o: \
+ tflm/tensorflow/lite/micro/flatbuffer_utils.cc \
+ tflm/tensorflow/lite/micro/flatbuffer_utils.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/flatbuffers.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/array.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/base.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/stl_emulation.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/vector.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/buffer.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/buffer_ref.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/verifier.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/detached_buffer.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/allocator.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/default_allocator.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/flatbuffer_builder.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/string.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/struct.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/table.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/vector_downward.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/flexbuffers.h \
+ tflm/third_party/flatbuffers/include/flatbuffers/util.h \
+ tflm/tensorflow/lite/c/common.h tflm/tensorflow/lite/core/c/common.h \
+ tflm/tensorflow/lite/core/c/c_api_types.h \
+ tflm/tensorflow/compiler/mlir/lite/core/c/tflite_types.h \
+ tflm/tensorflow/lite/schema/schema_generated.h
+tflm/tensorflow/lite/micro/flatbuffer_utils.h:
+tflm/third_party/flatbuffers/include/flatbuffers/flatbuffers.h:
+tflm/third_party/flatbuffers/include/flatbuffers/array.h:
+tflm/third_party/flatbuffers/include/flatbuffers/base.h:
+tflm/third_party/flatbuffers/include/flatbuffers/stl_emulation.h:
+tflm/third_party/flatbuffers/include/flatbuffers/vector.h:
+tflm/third_party/flatbuffers/include/flatbuffers/buffer.h:
+tflm/third_party/flatbuffers/include/flatbuffers/buffer_ref.h:
+tflm/third_party/flatbuffers/include/flatbuffers/verifier.h:
+tflm/third_party/flatbuffers/include/flatbuffers/detached_buffer.h:
+tflm/third_party/flatbuffers/include/flatbuffers/allocator.h:
+tflm/third_party/flatbuffers/include/flatbuffers/default_allocator.h:
+tflm/third_party/flatbuffers/include/flatbuffers/flatbuffer_builder.h:
+tflm/third_party/flatbuffers/include/flatbuffers/string.h:
+tflm/third_party/flatbuffers/include/flatbuffers/struct.h:
+tflm/third_party/flatbuffers/include/flatbuffers/table.h:
+tflm/third_party/flatbuffers/include/flatbuffers/vector_downward.h:
+tflm/third_party/flatbuffers/include/flatbuffers/flexbuffers.h:
+tflm/third_party/flatbuffers/include/flatbuffers/util.h:
+tflm/tensorflow/lite/c/common.h:
+tflm/tensorflow/lite/core/c/common.h:
+tflm/tensorflow/lite/core/c/c_api_types.h:
+tflm/tensorflow/compiler/mlir/lite/core/c/tflite_types.h:
+tflm/tensorflow/lite/schema/schema_generated.h:

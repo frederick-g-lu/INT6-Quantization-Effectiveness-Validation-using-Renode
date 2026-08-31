@@ -1,0 +1,16 @@
+using "/opt/renode/platforms/boards/eos-s3-quickfeather.repl"
+
+# QSPI Flash
+qspi: Memory.MappedMemory @ sysbus 0x60000000
+    size: 0x01000000
+
+# Extended SRAM
+sram_ext: Memory.MappedMemory @ sysbus 0x20080000
+    size: 0x00180000
+
+# FPGA accelerator peripheral
+# Mapped at FPGA (0x40040000) — gotten from data sheet
+fabric: Python.PythonPeripheral @ sysbus 0x40020000
+    size: 0x20000
+    initable: true
+    filename: "/home/xgyu/tflm_project/fpga_accelerator.py"

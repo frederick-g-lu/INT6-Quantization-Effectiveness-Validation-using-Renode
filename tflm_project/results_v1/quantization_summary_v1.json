@@ -1,0 +1,25 @@
+{
+  "model": "MobileNetV1",
+  "fp32_mb": 16.143707275390625,
+  "act_bw": 8,
+  "quantization_method": "AIMET post_training_tf_enhanced",
+  "granularity": "per_channel",
+  "results": {
+    "int8": {
+      "theoretical_mb": 4.035926818847656,
+      "mae": 2.303471803665161,
+      "kl": 0.12824873626232147,
+      "divergence_ref": "FP32",
+      "n_layers": 28,
+      "scheme": "post_training_tf_enhanced"
+    },
+    "int6": {
+      "theoretical_mb": 3.026945114135742,
+      "mae": 1.920460820198059,
+      "kl": 0.599239706993103,
+      "divergence_ref": "INT8 baseline",
+      "n_layers": 28,
+      "scheme": "post_training_tf_enhanced"
+    }
+  }
+}
