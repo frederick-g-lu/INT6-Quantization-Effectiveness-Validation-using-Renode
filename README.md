@@ -6,6 +6,8 @@ MobileNetV1, a CNN. The current quantization target is **W6A8**: 6-bit weights
 and 8-bit activations. INT6 is an experimental point in the storage/accuracy
 trade-off, not a format required by the Cortex-M4.
 
+This project was performed in an Arch Linux environment with a NVIDIA 3050.
+
 ## Why study INT6?
 
 **There is no evidence here that 6-bit is required, optimal, or faster.** The
