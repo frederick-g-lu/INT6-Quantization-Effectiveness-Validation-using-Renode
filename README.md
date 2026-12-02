@@ -12,7 +12,7 @@ trade-off, not a format required by the Cortex-M4.
 research question is whether W6A8 can save enough weight storage and transfer
 traffic to justify its custom unpacking and accelerator work on this target.
 The Cortex-M4 handles byte and halfword lanes natively, so W8 is the simpler
-CPU format. A purpose-built int8 NPU may also make W8 the better system choice.
+CPU format. A purpose-built INT8 NPU may also make W8 the better system choice.
 
 The widths represent different hypotheses:
 
@@ -97,7 +97,7 @@ firmware ELF yet, so its fit is unmeasured.
 
 W8 does **not** inherently fail on a microcontroller. It can be preferable
 because byte weights are straightforward to store, move, and consume with
-existing kernels and int8 NPUs. W8 becomes a problem when the chosen model's
+existing kernels and INT8 NPUs. W8 becomes a problem when the chosen model's
 weights exceed the device's available flash or when weight reads dominate
 energy or latency. W6 saves one quarter of the weight payload relative to W8,
 while W4 halves it. The repository has no real validation-set result showing
@@ -112,14 +112,13 @@ current accelerator explicitly unpacks four 6-bit weights from three bytes.
 The extra packing and decode work could erase memory or compute gains, which
 is why the project measures the kernel and transfer path separately.
 
-W4 has simpler storage alignment: two nibbles fit in one byte, while four
-INT6 values occupy three bytes. That makes W4 extraction boundaries simpler,
-but it does not give the Cortex-M4 a native 4-bit MAC. Values still need to be
-extracted, sign-extended, and arranged into lanes supported by the multiply
-instructions. Alignment alone does not establish a lower instruction count
-or faster kernel. This repository has no comparable optimized W4 kernel or
-W4 RTL result; a fair answer requires compiling and benchmarking matched W4,
-W6, and W8 kernels on the same target.
+W4 has simpler storage alignment: two nibbles fit in one byte, while four INT6 values occupy three bytes. That makes W4 extraction boundaries simpler, but it does not give the Cortex-M4 a native 4-bit MAC since Cortex-M4 only supports INT16 and INT32 MAC operations. Other edge targets are similar. Cortex-M55/M85 (Helium) and the Ethos-U55 NPU provide INT8 and INT16 MACs, Arm NEON dot-product instructions and x86 VNNI operate on INT8 and INT16, and fixed-function accelerators such as the Coral Edge TPU and Hailo-8 are built around INT8. None of these provides a native int6 MAC. Native INT4 tensor-core operations exist only on some GPU and NPU classes: NVIDIA's Turing generation supports INT4 (and INT1) through mma.sync, and Ampere-class parts such as Jetson Orin inherit this path. However, Hopper's tensor-core precisions are FP64, TF32, BF16, FP16, FP8, and INT8, so INT4 is absent there, and Blackwell adds FP6 and FP4 instead. On most edge hardware, W4 and W6 are therefore storage formats whose values must be unpacked into INT8 or INT16 lanes before multiplication. Values still need to be extracted, sign-extended, and arranged into lanes supported by the multiply instructions. Alignment alone does not establish a lower instruction count or faster kernel. This repository has no comparable optimized W4 kernel or W4 RTL result; a fair answer requires compiling and benchmarking matched W4, W6, and W8 kernels on the same target. 
+
+Wang, L. et al. Ladder: Enabling Efficient Low-Precision Deep Learning Computing through Hardware-aware Tensor Transformation (OSDI '24 slides; shows Ampere INT8/4/2 IMMA and Blackwell FP6/FP4). https://usenix.org/system/files/osdi24_slides-wang-lei.pdf
+
+Arm. Cortex-M55 and Ethos-U55 Processors: Extending the Performance of Arm's ML Portfolio for Endpoint Devices. https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/cortex-m55-and-ethos-u55-processors-extending-the-performance-of-arm-ml-portfolio-for-endpoint-devices
+
+Altium. 10 Leading Components for Edge Computing (Coral Edge TPU 4 TOPS; Hailo-8 26 TOPS). https://resources.altium.com/p/leading-components-edge-computing
 
 The paper linked by the question is Capotondi et al., *CMix-NN: Mixed
 Low-Precision CNN Library for Memory-Constrained Edge Devices*. It describes
@@ -133,6 +132,11 @@ supports testing W4 but does not establish this repository's W4 accuracy or
 performance.
 [IEEE paper](https://ieeexplore.ieee.org/document/9049084) ·
 [author manuscript](https://iris.unimore.it/bitstream/11380/1227269/2/CMix-NN_Mixed_Low-Precision_CNN_Library_for_Memory-Constrained_Edge_Devices.pdf)
+
+Kurtic, E. et al. "Give Me BF16 or Give Me Death"? Accuracy-Performance Trade-Offs in LLM Quantization. arXiv:2411.02355. https://arxiv.org/abs/2411.02355
+
+This paper mentions that accuracy is actually not decreased significantly if the quantization is correctly tuned at an INT4 level.
+INT6 is not mentioned in this paper I think.
 
 ## What the measurements mean
 
@@ -191,7 +195,7 @@ for CPU-only and accelerator runs.
 
 W6A8 is the current experiment: only weights are packed to 6 bits, while
 activations remain 8-bit. This avoids sub-byte activation storage and keeps
-the activation side aligned with byte-oriented software and current int8
+the activation side aligned with byte-oriented software and current INT8
 accelerator interfaces. It still requires the weight decoder and does not
 mean that the full layer pipeline is complete or bit-exact: offset correction,
 bias, per-channel requantization, and activation functions also matter.
