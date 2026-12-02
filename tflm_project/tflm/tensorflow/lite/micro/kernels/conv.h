@@ -50,6 +50,11 @@ struct OpDataConv {
   // tensor is of n-bit precision that cannot be easily processed by kernels.
   int filter_buffer_index;
 
+#ifdef USE_FPGA
+  // Staging buffer for packed INT6 weights and INT8 activation groups.
+  int fpga_buffer_index;
+#endif
+
 #ifdef USE_TFLM_COMPRESSION
 
   // scratch buffers for compressed tensors

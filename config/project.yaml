@@ -1,0 +1,57 @@
+# Phase 1 single source of truth. Null means a human decision or source is still required.
+model:
+  name: {value: MobileNetV1, status: SOURCED, source: tflm_project/results_v1/mobilenet_v1_int6_weight_manifest.json}
+  width_multiplier: {value: 0.25, status: HUMAN_PROVIDED, source: user decision on 2026-10-01}
+  input_size: {value: 128, unit: pixels, status: HUMAN_PROVIDED, source: user decision on 2026-10-01}
+  archived_artifact_width_multiplier: {value: 1.0, status: SOURCED, source: COPILOT-PLAN.md}
+  archived_artifact_input_size: {value: 224, status: SOURCED, source: tflm_project/results_v1/sub8_cpu_fpga_comparison.md}
+  weight_bits: {value: 6, status: SOURCED, source: tflm_project/results_v1/mobilenet_v1_int6_weight_manifest.json}
+  activation_bits: {value: 8, status: SOURCED, source: tflm_project/results_v1/mobilenet_v1_int6_weight_manifest.json}
+  quantization_scheme: {value: post_training_tf_enhanced, status: SOURCED, source: tflm_project/results_v1/mobilenet_v1_int6_weight_manifest.json}
+  granularity: {value: per_channel, status: SOURCED, source: tflm_project/results_v1/mobilenet_v1_int6_weight_manifest.json}
+accelerator:
+  base_address: {value: "0x40020000", status: HUMAN_PROVIDED, source: EOS S3 datasheet, citation pending}
+  address_note: Retained from the human-provided datasheet decision; repository citation still required.
+  bridge_read_latency: {value: null, status: SOURCE_NEEDED, source: docs/OPEN_QUESTIONS.md}
+  bridge_write_latency: {value: null, status: SOURCE_NEEDED, source: docs/OPEN_QUESTIONS.md}
+  cpu_clock_domain: {value: null, status: SOURCE_NEEDED, source: docs/OPEN_QUESTIONS.md}
+  fabric_clock_domain: {value: null, status: SOURCE_NEEDED, source: docs/OPEN_QUESTIONS.md}
+clocks:
+  cpu_hz: {value: null, status: ASSUMPTION_SOURCE_NEEDED, source: null}
+  fabric_hz: {value: null, status: ASSUMPTION_SOURCE_NEEDED, source: null}
+encoding:
+  manifest: tflm_project/results_v1/mobilenet_v1_int6_weight_manifest.json
+  report: results/encoding_report.json
+model_shapes:
+  widths: [0.25, 0.5, 1.0]
+  input_size: 128
+  report: results/model_shapes.json
+arena_requirements:
+  report: results/arena_requirements.json
+golden:
+  weights_hex: tflm_project/models_v1_int6/weights.hex
+  random_seed: {value: 20261001, status: ASSUMPTION, source: scripts/gen_golden.py}
+  output: results/golden_vectors.json
+  hash: results/golden_vectors.sha256
+phase3:
+  kernel_dir: tflm_project/benchmarks/kernels
+  correctness_report: results/phase3_cpu_correctness.json
+  build_info: results/build_info.json
+  cycles_report: results/cpu_cycles.json
+phase4:
+  bus_ops: results/bus_ops.json
+  correctness: results/phase4_correctness.json
+  renode_correctness: results/phase4_renode.json
+  memory_bounds: results/phase4_memory_bounds.json
+  microbenchmark_build: results/phase4_microbenchmark_build.json
+  microbenchmark_renode: results/phase4_microbenchmark_renode.json
+phase5:
+  cost_model: config/cost_model.yaml
+  latency: results/latency.csv
+  breakeven: results/breakeven.json
+  sweep_status: results/sweep_status.json
+phase6:
+  energy_model: config/energy_model.yaml
+  energy: results/energy.csv
+  area: results/area.json
+  logs: results/logs

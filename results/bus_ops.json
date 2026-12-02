@@ -1,0 +1,379 @@
+{
+  "label": "Analytical",
+  "source": "tflm_project/include/fpga_driver.h",
+  "data_movement": {
+    "cpu_writes_buffers_word_by_word": {
+      "status": "SUPPORTED_BY_POINTER_API",
+      "note": "buffer writes occur in caller SRAM, not the accelerator MMIO API"
+    },
+    "idealized_transfer_bound": {
+      "label": "Analytical",
+      "transfer_cost": 0,
+      "fabric_cost": "MINIMUM",
+      "comparison": "S2 idealized per-inference cost equals S4 per-inference cost; S2 cannot beat S4 on latency"
+    },
+    "weights_streamed_per_call": {
+      "status": "SUPPORTED_BY_POINTER_API"
+    },
+    "weights_resident_in_fabric_ram": {
+      "status": "ANALYTICAL_TABLE",
+      "required_fabric_ram": "UNSOURCED_PARAMETER"
+    }
+  },
+  "operations": {
+    "S2_translator": {
+      "n": "N",
+      "groups": "ceil(N/4)",
+      "register_writes": 5,
+      "status_reads": 1,
+      "result_reads": 1,
+      "buffer_word_writes": "CALLER_DEPENDENT",
+      "verification": "verification pending",
+      "note": "fpga_int6_to_int8 calls fpga_dispatch"
+    },
+    "S3_fused_dot": {
+      "n": "4*G",
+      "groups": "G",
+      "register_writes": 6,
+      "status_reads": 1,
+      "result_reads": 1,
+      "buffer_word_writes": "CALLER_DEPENDENT",
+      "verification": "verification pending"
+    }
+  },
+  "data_movement_models": {
+    "Model_W": {
+      "description": "Fabric is a Wishbone slave; CPU writes every weight and activation word and reads every result word through AHB2WB.",
+      "workloads": {
+        "27": {
+          "G": 7,
+          "model_W": {
+            "S2": {
+              "accesses": "7 + 2*7",
+              "accesses_per_group": "(7 + 2*7)/7",
+              "direction": "CPU writes packed weights and reads INT8 words through AHB2WB"
+            },
+            "S3": {
+              "accesses": "8 + 2*7",
+              "accesses_per_group": "(8 + 2*7)/7",
+              "dense_packed_S3_accesses": "8 + 1.75*7",
+              "dense_packed_S3_accesses_per_group": "(8 + 1.75*7)/7",
+              "direction": "CPU writes packed weights and activations through AHB2WB"
+            },
+            "verification": "NOT RUN: microbenchmark uses Model M pointer API"
+          },
+          "model_M": {
+            "S2": {
+              "accesses_per_call": 7,
+              "accesses_per_group": "7/7"
+            },
+            "S3": {
+              "accesses_per_call": 8,
+              "accesses_per_group": "8/7"
+            },
+            "verification": "Renode log verified for the corrected microbenchmark"
+          }
+        },
+        "9": {
+          "G": 3,
+          "model_W": {
+            "S2": {
+              "accesses": "7 + 2*3",
+              "accesses_per_group": "(7 + 2*3)/3",
+              "direction": "CPU writes packed weights and reads INT8 words through AHB2WB"
+            },
+            "S3": {
+              "accesses": "8 + 2*3",
+              "accesses_per_group": "(8 + 2*3)/3",
+              "dense_packed_S3_accesses": "8 + 1.75*3",
+              "dense_packed_S3_accesses_per_group": "(8 + 1.75*3)/3",
+              "direction": "CPU writes packed weights and activations through AHB2WB"
+            },
+            "verification": "NOT RUN: microbenchmark uses Model M pointer API"
+          },
+          "model_M": {
+            "S2": {
+              "accesses_per_call": 7,
+              "accesses_per_group": "7/3"
+            },
+            "S3": {
+              "accesses_per_call": 8,
+              "accesses_per_group": "8/3"
+            },
+            "verification": "Renode log verified for the corrected microbenchmark"
+          }
+        },
+        "32": {
+          "G": 8,
+          "model_W": {
+            "S2": {
+              "accesses": "7 + 2*8",
+              "accesses_per_group": "(7 + 2*8)/8",
+              "direction": "CPU writes packed weights and reads INT8 words through AHB2WB"
+            },
+            "S3": {
+              "accesses": "8 + 2*8",
+              "accesses_per_group": "(8 + 2*8)/8",
+              "dense_packed_S3_accesses": "8 + 1.75*8",
+              "dense_packed_S3_accesses_per_group": "(8 + 1.75*8)/8",
+              "direction": "CPU writes packed weights and activations through AHB2WB"
+            },
+            "verification": "NOT RUN: microbenchmark uses Model M pointer API"
+          },
+          "model_M": {
+            "S2": {
+              "accesses_per_call": 7,
+              "accesses_per_group": "7/8"
+            },
+            "S3": {
+              "accesses_per_call": 8,
+              "accesses_per_group": "8/8"
+            },
+            "verification": "Renode log verified for the corrected microbenchmark"
+          }
+        },
+        "512": {
+          "G": 128,
+          "model_W": {
+            "S2": {
+              "accesses": "7 + 2*128",
+              "accesses_per_group": "(7 + 2*128)/128",
+              "direction": "CPU writes packed weights and reads INT8 words through AHB2WB"
+            },
+            "S3": {
+              "accesses": "8 + 2*128",
+              "accesses_per_group": "(8 + 2*128)/128",
+              "dense_packed_S3_accesses": "8 + 1.75*128",
+              "dense_packed_S3_accesses_per_group": "(8 + 1.75*128)/128",
+              "direction": "CPU writes packed weights and activations through AHB2WB"
+            },
+            "verification": "NOT RUN: microbenchmark uses Model M pointer API"
+          },
+          "model_M": {
+            "S2": {
+              "accesses_per_call": 7,
+              "accesses_per_group": "7/128"
+            },
+            "S3": {
+              "accesses_per_call": 8,
+              "accesses_per_group": "8/128"
+            },
+            "verification": "Renode log verified for the corrected microbenchmark"
+          }
+        },
+        "1024": {
+          "G": 256,
+          "model_W": {
+            "S2": {
+              "accesses": "7 + 2*256",
+              "accesses_per_group": "(7 + 2*256)/256",
+              "direction": "CPU writes packed weights and reads INT8 words through AHB2WB"
+            },
+            "S3": {
+              "accesses": "8 + 2*256",
+              "accesses_per_group": "(8 + 2*256)/256",
+              "dense_packed_S3_accesses": "8 + 1.75*256",
+              "dense_packed_S3_accesses_per_group": "(8 + 1.75*256)/256",
+              "direction": "CPU writes packed weights and activations through AHB2WB"
+            },
+            "verification": "NOT RUN: microbenchmark uses Model M pointer API"
+          },
+          "model_M": {
+            "S2": {
+              "accesses_per_call": 7,
+              "accesses_per_group": "7/256"
+            },
+            "S3": {
+              "accesses_per_call": 8,
+              "accesses_per_group": "8/256"
+            },
+            "verification": "Renode log verified for the corrected microbenchmark"
+          }
+        }
+      },
+      "dense_packed_weight_words_per_group": 0.75,
+      "python_counter_status": "NOT RUN: pointer-API peripheral does not expose Model W counters",
+      "renode_log_status": "NOT RUN: corrected microbenchmark exercises Model M, not Model W"
+    },
+    "Model_M": {
+      "description": "Fabric reads and writes SRAM through the current pointer API/Python peripheral.",
+      "requires_fabric_bus_master_or_dma": true,
+      "fabric_bus_master_source": "NOT FOUND in docs/sources/",
+      "workloads": {
+        "27": {
+          "G": 7,
+          "model_W": {
+            "S2": {
+              "accesses": "7 + 2*7",
+              "accesses_per_group": "(7 + 2*7)/7",
+              "direction": "CPU writes packed weights and reads INT8 words through AHB2WB"
+            },
+            "S3": {
+              "accesses": "8 + 2*7",
+              "accesses_per_group": "(8 + 2*7)/7",
+              "dense_packed_S3_accesses": "8 + 1.75*7",
+              "dense_packed_S3_accesses_per_group": "(8 + 1.75*7)/7",
+              "direction": "CPU writes packed weights and activations through AHB2WB"
+            },
+            "verification": "NOT RUN: microbenchmark uses Model M pointer API"
+          },
+          "model_M": {
+            "S2": {
+              "accesses_per_call": 7,
+              "accesses_per_group": "7/7"
+            },
+            "S3": {
+              "accesses_per_call": 8,
+              "accesses_per_group": "8/7"
+            },
+            "verification": "Renode log verified for the corrected microbenchmark"
+          }
+        },
+        "9": {
+          "G": 3,
+          "model_W": {
+            "S2": {
+              "accesses": "7 + 2*3",
+              "accesses_per_group": "(7 + 2*3)/3",
+              "direction": "CPU writes packed weights and reads INT8 words through AHB2WB"
+            },
+            "S3": {
+              "accesses": "8 + 2*3",
+              "accesses_per_group": "(8 + 2*3)/3",
+              "dense_packed_S3_accesses": "8 + 1.75*3",
+              "dense_packed_S3_accesses_per_group": "(8 + 1.75*3)/3",
+              "direction": "CPU writes packed weights and activations through AHB2WB"
+            },
+            "verification": "NOT RUN: microbenchmark uses Model M pointer API"
+          },
+          "model_M": {
+            "S2": {
+              "accesses_per_call": 7,
+              "accesses_per_group": "7/3"
+            },
+            "S3": {
+              "accesses_per_call": 8,
+              "accesses_per_group": "8/3"
+            },
+            "verification": "Renode log verified for the corrected microbenchmark"
+          }
+        },
+        "32": {
+          "G": 8,
+          "model_W": {
+            "S2": {
+              "accesses": "7 + 2*8",
+              "accesses_per_group": "(7 + 2*8)/8",
+              "direction": "CPU writes packed weights and reads INT8 words through AHB2WB"
+            },
+            "S3": {
+              "accesses": "8 + 2*8",
+              "accesses_per_group": "(8 + 2*8)/8",
+              "dense_packed_S3_accesses": "8 + 1.75*8",
+              "dense_packed_S3_accesses_per_group": "(8 + 1.75*8)/8",
+              "direction": "CPU writes packed weights and activations through AHB2WB"
+            },
+            "verification": "NOT RUN: microbenchmark uses Model M pointer API"
+          },
+          "model_M": {
+            "S2": {
+              "accesses_per_call": 7,
+              "accesses_per_group": "7/8"
+            },
+            "S3": {
+              "accesses_per_call": 8,
+              "accesses_per_group": "8/8"
+            },
+            "verification": "Renode log verified for the corrected microbenchmark"
+          }
+        },
+        "512": {
+          "G": 128,
+          "model_W": {
+            "S2": {
+              "accesses": "7 + 2*128",
+              "accesses_per_group": "(7 + 2*128)/128",
+              "direction": "CPU writes packed weights and reads INT8 words through AHB2WB"
+            },
+            "S3": {
+              "accesses": "8 + 2*128",
+              "accesses_per_group": "(8 + 2*128)/128",
+              "dense_packed_S3_accesses": "8 + 1.75*128",
+              "dense_packed_S3_accesses_per_group": "(8 + 1.75*128)/128",
+              "direction": "CPU writes packed weights and activations through AHB2WB"
+            },
+            "verification": "NOT RUN: microbenchmark uses Model M pointer API"
+          },
+          "model_M": {
+            "S2": {
+              "accesses_per_call": 7,
+              "accesses_per_group": "7/128"
+            },
+            "S3": {
+              "accesses_per_call": 8,
+              "accesses_per_group": "8/128"
+            },
+            "verification": "Renode log verified for the corrected microbenchmark"
+          }
+        },
+        "1024": {
+          "G": 256,
+          "model_W": {
+            "S2": {
+              "accesses": "7 + 2*256",
+              "accesses_per_group": "(7 + 2*256)/256",
+              "direction": "CPU writes packed weights and reads INT8 words through AHB2WB"
+            },
+            "S3": {
+              "accesses": "8 + 2*256",
+              "accesses_per_group": "(8 + 2*256)/256",
+              "dense_packed_S3_accesses": "8 + 1.75*256",
+              "dense_packed_S3_accesses_per_group": "(8 + 1.75*256)/256",
+              "direction": "CPU writes packed weights and activations through AHB2WB"
+            },
+            "verification": "NOT RUN: microbenchmark uses Model M pointer API"
+          },
+          "model_M": {
+            "S2": {
+              "accesses_per_call": 7,
+              "accesses_per_group": "7/256"
+            },
+            "S3": {
+              "accesses_per_call": 8,
+              "accesses_per_group": "8/256"
+            },
+            "verification": "Renode log verified for the corrected microbenchmark"
+          }
+        }
+      },
+      "python_counter_status": "NOT RUN: internal Python counter registers are not read by firmware",
+      "renode_log_status": "PASS",
+      "renode_log_access_count": 90,
+      "renode_log_write_count": 66,
+      "renode_log_read_count": 24,
+      "renode_status_done_observed": "PASS"
+    }
+  },
+  "comparison": {
+    "source_level_driver": "RECORDED",
+    "python_peripheral_counters": "NOT RUN",
+    "renode_peripheral_access_log": "NOT RUN",
+    "disagreement_policy": "Any disagreement remains unresolved; counts are not reconciled by editing."
+  },
+  "three_way_verification": {
+    "source_level_driver": {
+      "status": "RECORDED",
+      "source": "tflm_project/include/fpga_driver.h"
+    },
+    "python_peripheral_counters": {
+      "status": "NOT RUN",
+      "source": "results/phase4_microbenchmark_renode.json"
+    },
+    "renode_peripheral_access_log": {
+      "status": "NOT RUN",
+      "source": "results/phase4_microbenchmark_renode.json"
+    },
+    "status": "NOT RUN",
+    "reason": "The Phase 4 microbenchmark timed out without UART completion or parsed peripheral access counts."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "label": "Measured (build artifact)",
+  "status": "PASS",
+  "tool": "arm-none-eabi-size",
+  "arms": {
+    "S0": {
+      "elf": "tflm_project/benchmarks/phase3_S0.elf",
+      "text_bytes": 27880,
+      "status": "Measured (build artifact)"
+    },
+    "S1": {
+      "elf": "tflm_project/benchmarks/phase3_S1.elf",
+      "text_bytes": 24740,
+      "status": "Measured (build artifact)"
+    },
+    "S3_or_S2": {
+      "elf": "tflm_project/benchmarks/phase3_S2.elf",
+      "text_bytes": 23068,
+      "status": "Measured (build artifact)"
+    }
+  }
+}

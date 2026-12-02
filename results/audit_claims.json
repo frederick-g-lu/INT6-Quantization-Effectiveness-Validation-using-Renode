@@ -1,0 +1,25 @@
+{
+  "label": "Analytical",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "README numbers appear in results",
+      "status": "PASS"
+    },
+    {
+      "check": "claims have label/source/command",
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "check": "no measured claim without hardware",
+      "status": "PASS"
+    },
+    {
+      "check": "blocked statuses explained",
+      "status": "PASS",
+      "details": []
+    }
+  ],
+  "method": "README text and docs/CLAIMS.md compared with generated files under results/"
+}

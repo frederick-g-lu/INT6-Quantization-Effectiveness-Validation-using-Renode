@@ -10,7 +10,7 @@ machine LoadPlatformDescriptionFromString "sram_ext: Memory.MappedMemory @ sysbu
 
 # true — instructs Renode to set PC from ELF entry point automatically
 # SP is read from vector table word 0 at VTOR address by Cortex-M CPU model
-sysbus LoadELF @/home/xgyu/tflm_project/mobilenet_v1_int8_eos_s3_renode.elf true
+sysbus LoadELF @../build/firmware/elf/mobilenet_v1_int8_eos_s3_renode.elf true
 
 sysbus WriteDoubleWord 0xE000ED08 0x60000000
 

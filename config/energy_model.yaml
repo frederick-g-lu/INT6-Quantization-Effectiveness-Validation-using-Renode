@@ -1,0 +1,46 @@
+# Phase 6 energy model. Values remain null until sourced; no power measurement exists.
+events:
+  cpu_cycle_1v:
+    value: 75
+    unit: pJ/cycle
+    label: Analytical
+    status: DERIVED
+    source: config/cost_model.yaml, derived_cpu_cycle_energy_1v
+  cpu_cycle_1v1:
+    value: 92.4
+    unit: pJ/cycle
+    label: Analytical
+    status: DERIVED
+    source: config/cost_model.yaml, derived_cpu_cycle_energy_1v1
+  sram_access:
+    value: null
+    unit: energy per access
+    label: Assumption
+    status: NEEDS_HUMAN_SOURCE
+    source: null
+  bridge_transfer:
+    value: null
+    unit: energy per transfer
+    label: Assumption
+    status: NEEDS_HUMAN_SOURCE
+    source: null
+  fabric_cycle:
+    value: null
+    unit: energy per fabric cycle
+    label: Assumption
+    status: NEEDS_HUMAN_SOURCE
+    source: null
+  cpu_stall_power_fraction_phi:
+    value: null
+    unit: fraction
+    label: Assumption
+    status: NEEDS_HUMAN_SOURCE
+    source: null
+  flash_read:
+    value: null
+    unit: energy per flash read
+    label: Assumption
+    status: NEEDS_HUMAN_SOURCE
+    source: null
+measurement_status: UNKNOWN
+measurement_note: No physical-board power measurement is present in the repository.

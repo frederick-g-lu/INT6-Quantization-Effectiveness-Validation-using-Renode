@@ -1,0 +1,21 @@
+Parameter	Value / treatment	Source
+M4F architecture	Cortex-M4F	EOS S3 TRM
+M4F max frequency	80 MHz	EOS S3 TRM/datasheet
+M4F SRAM	512 KB	EOS S3 TRM/datasheet
+M4 instruction cycles	ARM Table 3-1	ARM M4 TRM
+M4 power	75 µW/MHz @ 1.0 V	EOS S3 datasheet Table 50
+CoreMark current	75 µA/MHz @ 1.0 V @ 80 MHz	EOS S3 datasheet Table 49
+Nominal core supply	1.1 V	EOS S3 datasheet
+AHB→FPGA interface	AHB-to-Wishbone	EOS S3 datasheet/TRM
+Bridge clock relationship	Asynchronous	EOS S3 TRM
+Fabric WB clock	C40 / WB_CLK	EOS S3 TRM
+Maximum WB clock	10 MHz	EOS S3 TRM
+Max WB period	100 ns	derived
+Example FPGA register ACK	1 WB clock	QORC RTL
+AHB transfer width	32 bits / 4 bytes	EOS S3 datasheet
+FPGA logic cells	2,400 effective	EOS S3 datasheet/TRM
+FPGA RAM	64 Kbit	EOS S3 datasheet/TRM
+FPGA config controller	CFG_CTL / CfgSM / CfgDMA	EOS S3 TRM
+FPGA config data path	SPI_1 Master	EOS S3 TRM
+QORC SDK	open-source EOS S3 MCU+eFPGA SDK	QORC
+FPGA toolchain	QuickLogic open-source flow	QORC

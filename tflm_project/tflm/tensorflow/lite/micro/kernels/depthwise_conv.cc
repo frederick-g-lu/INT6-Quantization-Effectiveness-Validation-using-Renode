@@ -23,6 +23,9 @@ limitations under the License.
 #include "tensorflow/lite/kernels/kernel_util.h"
 #include "tensorflow/lite/micro/kernels/kernel_util.h"
 #include "tensorflow/lite/micro/micro_log.h"
+#ifdef USE_FPGA
+#include "tensorflow/lite/micro/kernels/fpga_quantized_conv.h"
+#endif
 
 namespace tflite {
 namespace {
@@ -30,7 +33,12 @@ namespace {
 void* DepthwiseConvInit(TfLiteContext* context, const char* buffer,
                         size_t length) {
   TFLITE_DCHECK(context->AllocatePersistentBuffer != nullptr);
-  return context->AllocatePersistentBuffer(context, sizeof(OpDataConv));
+  auto* data = static_cast<OpDataConv*>(
+      context->AllocatePersistentBuffer(context, sizeof(OpDataConv)));
+#ifdef USE_FPGA
+  data->fpga_buffer_index = -1;
+#endif
+  return data;
 }
 
 TfLiteStatus DepthwiseConvEval(TfLiteContext* context, TfLiteNode* node) {
@@ -109,6 +117,28 @@ TfLiteStatus DepthwiseConvEval(TfLiteContext* context, TfLiteNode* node) {
           break;
         }
         case kTfLiteInt8: {
+#ifdef USE_FPGA
+#ifndef USE_TFLM_COMPRESSION
+          if (data.fpga_buffer_index >= 0) {
+            auto* scratch = static_cast<uint8_t*>(
+                context->GetScratchBuffer(context, data.fpga_buffer_index));
+            if (tflite::micro::fpga::DepthwiseConvPerChannel(
+                    DepthwiseConvParamsQuantized(params, data),
+                    data.per_channel_output_multiplier,
+                    data.per_channel_output_shift,
+                    tflite::micro::GetTensorShape(input),
+                    tflite::micro::GetTensorData<int8_t>(input),
+                    tflite::micro::GetTensorShape(filter),
+                    tflite::micro::GetTensorData<int8_t>(filter),
+                    tflite::micro::GetTensorShape(bias),
+                    tflite::micro::GetOptionalTensorData<int32_t>(bias),
+                    tflite::micro::GetTensorShape(output),
+                    tflite::micro::GetTensorData<int8_t>(output), scratch)) {
+              break;
+            }
+          }
+#endif
+#endif
           reference_integer_ops::DepthwiseConvPerChannel(
               DepthwiseConvParamsQuantized(params, data),
               data.per_channel_output_multiplier, data.per_channel_output_shift,

@@ -3,11 +3,9 @@
 # ──────────────────────────────────────────────────────────────────
 
 mach add "EOS"
-machine LoadPlatformDescription \
-    @/home/xgyu/tflm_project/mobilenet_inference/eos-s3-fpga.repl
+machine LoadPlatformDescription @eos-s3-fpga.repl
 
-sysbus LoadELF \
-    @/home/xgyu/tflm_project/mobilenet_v1_int6sim_eos_s3_renode.elf true
+sysbus LoadELF @../build/firmware/elf/mobilenet_v1_int6sim_eos_s3_renode.elf true
 
 sysbus WriteDoubleWord 0xE000ED08 0x60000000
 

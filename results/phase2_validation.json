@@ -1,0 +1,25 @@
+{
+  "label": "Analytical",
+  "status": "PASS",
+  "source": "results/golden_vectors.json",
+  "contract": "docs/KERNEL_CONTRACT.md",
+  "hash_file": "results/golden_vectors.sha256",
+  "vector_count": 30,
+  "workloads": [
+    "depthwise",
+    "fc",
+    "pointwise_large",
+    "pointwise_medium",
+    "pointwise_small",
+    "stem"
+  ],
+  "patterns": [
+    "all_max",
+    "all_min",
+    "alternating",
+    "model_weights_random_activations",
+    "random"
+  ],
+  "failures": [],
+  "independent_recomputation": "plain Python signed INT6 x signed INT8 with signed 32-bit wrap"
+}

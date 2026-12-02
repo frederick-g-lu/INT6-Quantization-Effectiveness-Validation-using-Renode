@@ -208,6 +208,16 @@ TfLiteStatus DepthwiseConvPrepare(TfLiteContext* context, TfLiteNode* node) {
                                          &data->filter_buffer_index);
   }
 
+#ifdef USE_FPGA
+    if (input->type == kTfLiteInt8 && filter->type == kTfLiteInt8) {
+        const int filter_size = filter->dims->data[1] * filter->dims->data[2] *
+                                                        filter->dims->data[3];
+        const int groups = (filter_size + 3) / 4;
+        context->RequestScratchBufferInArena(context, groups * 7,
+                                                                                 &data->fpga_buffer_index);
+    }
+#endif
+
   TF_LITE_ENSURE_STATUS(CalculateOpDataDepthwiseConv(
       context, node, params, input_width, input_height, filter_width,
       filter_height, output_width, output_height, input->type, data));

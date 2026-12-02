@@ -1,8 +1,8 @@
 # ──────────────────────────────────────────────────────────────────
 # EOS S3 QuickFeather — MobileNetV1 INT6 Speed Simulation
 #
-# Emulates the reduced memory bandwidth pressure of 6-bit weights
-# by scaling CPU PerformanceInMips from default (100) by 1.33x.
+# Deprecated analytical experiment. It does not execute an INT6 accelerator
+# and must not be used for performance claims.
 #
 # Derivation:
 #   INT8 weight memory traffic : 8 bits per weight = 1.00x baseline
@@ -28,7 +28,7 @@ machine LoadPlatformDescription @/opt/renode/platforms/boards/eos-s3-quickfeathe
 machine LoadPlatformDescriptionFromString "qspi: Memory.MappedMemory @ sysbus 0x60000000 { size: 0x01000000 }"
 machine LoadPlatformDescriptionFromString "sram_ext: Memory.MappedMemory @ sysbus 0x20080000 { size: 0x00180000 }"
 
-sysbus LoadELF @/home/xgyu/tflm_project/mobilenet_v1_int8_eos_s3_renode.elf true
+sysbus LoadELF @../build/firmware/elf/mobilenet_v1_int6sim_eos_s3_renode.elf true
 
 sysbus WriteDoubleWord 0xE000ED08 0x60000000
 

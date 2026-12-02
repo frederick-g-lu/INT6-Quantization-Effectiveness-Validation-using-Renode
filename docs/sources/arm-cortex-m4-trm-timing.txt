@@ -1,0 +1,49 @@
+Source transcription supplied by the human for the saved PDF:
+
+Document: ARM Cortex-M4 Technical Reference Manual, ARM DDI 0439B
+Source PDF: docs/sources/DDI0439B_cortex_m4_r0p0_trm.pdf
+Section: §3.3.1
+Table: Table 3-1, Cortex-M4 instruction set summary
+Printed page: 3-4
+
+Quoted rows:
+"MOV Rd, <op2>" | 1
+"MOVW Rd, #imm" | 1
+"MOVT Rd, #imm" | 1
+"ADD Rd, Rn, <op2>" | 1
+"ADC Rd, Rn, <op2>" | 1
+"SUB Rd, Rn, <op2>" | 1
+"SBC Rd, Rn, <op2>" | 1
+"MUL Rd, Rn, Rm" | 1
+"MLA Rd, Rn, Rm" | 1
+"MLS Rd, Rn, Rm" | 1
+"SDIV" | 2-12
+"UDIV" | 2-12
+"AND" | 1
+"EOR" | 1
+"ORR" | 1
+"BIC" | 1
+"MVN" | 1
+"TST" | 1
+"LSL, LSR" | 1
+"ASR" | 1
+"ROR" | 1
+"REV" | 1
+"REV16" | 1
+"RBIT" | 1
+"NOP" | 1
+"LDR" | 2b
+"LDRH" | 2b
+"LDRB" | 2b
+"LDRSH" | 2b
+"LDRSB" | 2b
+"STR" | 2b
+"STRH" | 2b
+"STRB" | 2b
+
+Quoted condition:
+"These cycle counts assume a zero-wait-state system."
+
+The supplied source notes that b permits neighboring load/store address/data
+phases to pipeline and that the corrected MUL/MLA timing is 1 cycle.
+No branch-cycle row was supplied; branch timing remains null in the cost model.

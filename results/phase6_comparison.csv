@@ -1,0 +1,7 @@
+arm,latency_threshold,energy_threshold,generic_cells,lut4_cells,flops,ram_bits,added_code_bytes
+S0,pending,symbolic in results/energy_thresholds.json,pending,pending,pending,pending,27880
+S1,pending,symbolic in results/energy_thresholds.json,pending,pending,pending,pending,24740
+S1b,pending,symbolic in results/energy_thresholds.json,pending,pending,pending,pending,pending
+S2,S2/S3 symbolic thresholds in results/breakeven.json,symbolic in results/energy_thresholds.json,pending,pending,pending,pending,23068
+S3,S2/S3 symbolic thresholds in results/breakeven.json,symbolic in results/energy_thresholds.json,1983,917,0,"['386: 3.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).', '392: 3.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).', '401: 3.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).', '1231: 3.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).', '1237: 3.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).', '1246: 3.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).']",pending
+S4,pending,symbolic in results/energy_thresholds.json,pending,pending,pending,pending,pending

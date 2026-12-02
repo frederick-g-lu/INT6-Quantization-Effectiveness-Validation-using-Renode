@@ -1,0 +1,67 @@
+EOS S3 SDMA and power source note
+
+Primary source: QuickLogic EOS S3 Ultra Low Power multicore MCU datasheet,
+distributed PDF header Version 3.3f (some page footers identify 3.3e).
+https://www.quicklogic.com/wp-content/uploads/2024/11/QL-EOS-S3-Ultra-Low-Power-multicore-MCU-Datasheet-2020.pdf
+
+SDMA interface and clock
+------------------------
+Section 9.2, printed pp. 89–91: SDMA uses AHB-Lite; it is a single AHB-Lite
+master with 32-bit address and data buses; supports up to 16 DMA channels,
+hardware/software requests, and memory-to-memory, memory-to-peripheral, and
+peripheral-to-memory transfers; it uses SINGLE AHB-Lite burst type. The
+datasheet describes descriptor structures, source/destination addresses,
+transfer sizes, setup registers, and channel completion. These are
+architectural specifications, not throughput or latency measurements.
+
+Section 7.8.1, printed p. 78: the clock listing identifies “AHB2APB, SDMA
+(AHB clock)” as C01/P6_SDMA with a 10 MHz maximum. This is the SDMA clock
+limit, distinct from the C40 AHB-to-Wishbone clock (also specified at 10 MHz).
+
+Theoretical ceilings used in README §2.5 (analytical assumptions only):
+* One 32-bit bus transfer each 10 MHz clock, without stalls, gives 40 MB/s
+  bus-rate ceiling: 10e6 transfers/s × 4 bytes/transfer.
+* If each payload word requires distinct source-read and destination-write
+  transfers on the single master, the idealized ceiling is 20 MB/s of payload.
+  This is conditional on that transaction model; the datasheet does not give
+  cycles per payload word or guarantee this rate. Wait states, arbitration,
+  descriptors, peripheral handshakes, and memory/fabric response can reduce
+  actual throughput. Do not treat either value as achieved performance or
+  compare it directly with the 100 ns C40 clock period as if that were a
+  measured CPU PIO access latency.
+
+Power data
+----------
+Section 11, printed pp. 110–111:
+* Table 48 standby current, LDO bypass with external voltage: at 1.1 V, 32/64/
+  128/512 KB SRAM deep-sleep settings are 20.683/23.967/28.833/59.303 µA;
+  FPGA retention is 60.0 µA. At 1.0 V the respective values are 17.52/19.69/
+  23.83/49.0 µA and 42.0 µA.
+* Table 49 CoreMark current: 75 µA/MHz at VDD=1.0 V and 80 MHz; 84 µA/MHz
+  at VDD=1.1 V and 80 MHz. At 40 MHz, 77 and 86 µA/MHz respectively.
+* Table 50 VDD=1.0 V / AVDD=1.8 V: Cortex-M4F running CoreMark 75 µW/MHz /
+  31 µW; Flexible Fusion Engine running PCG 30 µW/MHz / 31 µW; always-on
+  voice listening 97 µW / 23 µW; always-on fixed-trigger voice mode 387 µW /
+  31 µW. Conditions and workload comments are in the table.
+
+The README uses 75 µW/MHz ÷ 1 MHz = 75 pJ/core-cycle as an illustrative
+VDD-only CoreMark-normalized reference. Multiplication by analytical kernel
+cycle counts yields 1.28–1.43 nJ/four-term group for INT8 and 1.75–1.90 nJ for
+optimized INT6. These are not measured kernel energy: representativeness of
+CoreMark is assumed, and AVDD, SRAM, bus/SDMA, and eFPGA energy are excluded.
+The FFE result concerns a fixed-function block, not eFPGA fabric. Table 48
+retention currents use different modes/voltage conditions and are not added to
+Table 50 active power. No measured EOS S3 Wishbone latency, SDMA throughput,
+or energy per transfer was found in the sources reviewed.
+
+EOS-S3 GitHub device repository
+-------------------------------
+QuickLogic's EOS-S3 repository labels “Timing Data Files” as device delay
+data for primitive cells and provides Liberty (.lib) timing libraries plus
+routing-delay CSV files. The repository is useful as a source of EOS-S3 fabric
+timing-analysis inputs, subject to using a compatible mapping/place-and-route
+flow. These files do not specify transaction behavior across the AHB-to-
+Wishbone bridge or SDMA, and are not measured bridge latency, DMA throughput,
+or energy-per-transfer results.
+Repository: https://github.com/QuickLogic-Corp/EOS-S3
+Timing directory: https://github.com/QuickLogic-Corp/EOS-S3/tree/master/Timing%20Data%20Files

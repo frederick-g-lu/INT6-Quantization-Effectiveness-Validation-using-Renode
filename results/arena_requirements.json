@@ -1,0 +1,27 @@
+{
+  "configuration": {
+    "width_multiplier": 0.25,
+    "input_size": 128,
+    "source": "config/project.yaml"
+  },
+  "analytical_from_model_tensor_shapes": {
+    "label": "Analytical",
+    "arena_bytes": "NOT RUN",
+    "status": "NOT RUN",
+    "reason": "No model file for the selected width and input size is checked in; local TFLite/TensorFlow/ONNX parsers and converters are unavailable.",
+    "required_input": "selected reduced model file and allocator-compatible tensor lifetime data"
+  },
+  "renode_tflm_allocator": {
+    "label": "Modeled",
+    "arena_bytes": "NOT RUN",
+    "status": "NOT RUN",
+    "reason": "No ELF for the selected configuration exists at tflm_project/mobilenet_v1_int6_0p25_128_eos_s3_renode.elf; existing Renode scripts load archived full-model artifacts.",
+    "required_input": "firmware ELF built from the selected reduced model"
+  },
+  "reference_full_model_failure": {
+    "label": "Modeled",
+    "source": "tflm_project/results_v1/sub8_cpu_fpga_comparison.md",
+    "requested_bytes": 1663488,
+    "available_bytes": 420036
+  }
+}

@@ -1,0 +1,2 @@
+QORC/F4PGA candidates:
+/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/results/logs/qorc_f4pga_probe.txt

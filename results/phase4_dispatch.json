@@ -1,0 +1,9 @@
+{
+  "label": "Modeled",
+  "source": "/tmp/phase4_fpga_firmware_absolute.log",
+  "firmware": "mobilenet_v1_int6_fpga_eos_s3_renode.elf",
+  "dispatch_markers": [],
+  "status": "NOT RUN",
+  "reason": "Bounded Renode run reached TFLM operator registration but emitted no FPGA_DISPATCHES or DONE marker.",
+  "bus_transaction_count_from_renode": "NOT RUN"
+}

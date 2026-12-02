@@ -1,0 +1,7 @@
+{
+  "label": "Analytical",
+  "status": "NOT RUN",
+  "reason": "Exploration points are recorded, but numeric surfaces require CPU coefficients and cost parameters.",
+  "plots": "NOT RUN",
+  "exploration_range": "Assumption: exploration range, not a prediction"
+}

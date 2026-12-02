@@ -1,0 +1,5 @@
+// Legacy fixture only; not the canonical model image. Canonical format: docs/INT6_FORMAT.md
+0A1  // w1 = 000010 (+2),   w0 = 100001 (-31)
+FCC  // w1 = 111111 (-1),   w0 = 001100 (+12)
+800  // w1 = 100000 (-32),  w0 = 000000 (0)
+03F  // w1 = 000000 (0),    w0 = 111111 (-1)

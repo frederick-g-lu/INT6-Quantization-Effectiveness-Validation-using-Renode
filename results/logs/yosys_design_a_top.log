@@ -1,0 +1,1628 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66 (git sha1 86f2ddebc-dirty, g++ 16.1.1 -march=x86-64 -mtune=generic -O2 -fno-plt -fexceptions -fstack-clash-protection -fcf-protection -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/yosys/src=/usr/src/debug/yosys -fPIC -O3) [startdir/yosys at makepkg]
+
+-- Running command `read_verilog -sv /home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_top.sv /home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv; synth -top design_a_top; stat' --
+
+1. Executing Verilog-2005 frontend: /home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_top.sv
+Parsing SystemVerilog input from `/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_top.sv' to AST representation.
+Generating RTLIL representation for module `\design_a_top'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv
+Parsing SystemVerilog input from `/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv' to AST representation.
+Generating RTLIL representation for module `\design_a_fused_mac_lane'.
+Successfully finished Verilog frontend.
+
+3. Executing SYNTH pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \design_a_top
+Used module:     \design_a_fused_mac_lane
+Parameter \LANES = 4
+
+3.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\design_a_fused_mac_lane'.
+Parameter \LANES = 4
+Generating RTLIL representation for module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+
+3.1.3. Analyzing design hierarchy..
+Top module:  \design_a_top
+Used module:     $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+
+3.1.4. Analyzing design hierarchy..
+Top module:  \design_a_top
+Used module:     $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+Removing unused module `\design_a_fused_mac_lane'.
+Removed 1 unused modules.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 4 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$proc$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$11'.
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.\i' from process `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$proc$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$11'.
+No latch inferred for signal `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.\result' from process `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$proc$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$11'.
+No latch inferred for signal `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.\sum' from process `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$proc$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$11'.
+No latch inferred for signal `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.\weight' from process `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$proc$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$11'.
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$proc$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$11'.
+Cleaned up 0 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+3.5. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100...
+Checking module design_a_top...
+Found and reported 0 problems.
+
+3.6. Executing OPT pass (performing simple optimizations).
+
+3.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 8 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \design_a_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+  Optimizing cells in module \design_a_top.
+Performed a total of 0 changes.
+
+3.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 8 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+3.7. Executing FSM pass (extract and optimize FSM).
+
+3.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+3.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+3.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+3.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+3.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+3.8. Executing OPT pass (performing simple optimizations).
+
+3.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 8 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \design_a_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+  Optimizing cells in module \design_a_top.
+Performed a total of 0 changes.
+
+3.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 8 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+3.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 8) from port A of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$12 ($mul).
+Removed top 18 bits (of 32) from port Y of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$12 ($mul).
+Removed top 18 bits (of 32) from port B of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$13 ($add).
+Removed top 2 bits (of 8) from port A of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$14 ($mul).
+Removed top 18 bits (of 32) from port Y of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$14 ($mul).
+Removed top 18 bits (of 32) from port B of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$15 ($add).
+Removed top 2 bits (of 8) from port A of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$16 ($mul).
+Removed top 18 bits (of 32) from port Y of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$16 ($mul).
+Removed top 18 bits (of 32) from port B of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$17 ($add).
+Removed top 2 bits (of 8) from port A of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$18 ($mul).
+Removed top 18 bits (of 32) from port Y of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$18 ($mul).
+Removed top 18 bits (of 32) from port B of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$19 ($add).
+
+3.10. Executing PEEPOPT pass (run peephole optimizers).
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100:
+  creating $macc model for $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$19 ($add).
+  creating $macc model for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$18 ($mul).
+  creating $macc model for $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$17 ($add).
+  creating $macc model for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$16 ($mul).
+  creating $macc model for $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$15 ($add).
+  creating $macc model for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$14 ($mul).
+  creating $macc model for $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$13 ($add).
+  creating $macc model for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$12 ($mul).
+  merging $macc model for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$12 into $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$13.
+  merging $macc model for $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$13 into $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$15.
+  merging $macc model for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$14 into $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$15.
+  merging $macc model for $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$15 into $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$17.
+  merging $macc model for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$16 into $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$17.
+  merging $macc model for $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$17 into $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$19.
+  merging $macc model for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$18 into $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$19.
+  creating $macc cell for $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$19: $auto$alumacc.cc:382:replace_macc$20
+  created 0 $alu and 1 $macc cells.
+Extracting $alu and $macc cells in module design_a_top:
+  created 0 $alu and 0 $macc cells.
+
+3.13. Executing SHARE pass (SAT-based resource sharing).
+Found 4 cells in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100 that may be considered for resource sharing.
+  Analyzing resource sharing options for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$12 ($mul):
+    Found cell that is never activated: $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$17
+    Found cell that is never activated: $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$15
+    Found cell that is never activated: $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$13
+    Found cell that is never activated: $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$12
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$14 ($mul):
+    Found cell that is never activated: $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$14
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$16 ($mul):
+    Found cell that is never activated: $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$16
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$18 ($mul):
+    Found cell that is never activated: $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$18
+    Cell is never active. Sharing is pointless, we simply remove it.
+Removing 7 cells in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100:
+  Removing cell $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$18 ($mul).
+  Removing cell $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$16 ($mul).
+  Removing cell $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$14 ($mul).
+  Removing cell $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$12 ($mul).
+  Removing cell $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$13 ($add).
+  Removing cell $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$15 ($add).
+  Removing cell $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$17 ($add).
+
+3.14. Executing OPT pass (performing simple optimizations).
+
+3.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 1 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \design_a_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+  Optimizing cells in module \design_a_top.
+Performed a total of 0 changes.
+
+3.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 1 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+3.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \design_a_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+  Optimizing cells in module \design_a_top.
+Performed a total of 0 changes.
+
+3.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 1 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.15. Executing MEMORY pass.
+
+3.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+3.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+3.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+3.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.17. Executing OPT pass (performing simple optimizations).
+
+3.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 1 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.17.5. Finished fast OPT passes.
+
+3.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+3.19. Executing OPT pass (performing simple optimizations).
+
+3.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 1 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \design_a_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+  Optimizing cells in module \design_a_top.
+Performed a total of 0 changes.
+
+3.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 1 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.19.6. Executing OPT_SHARE pass.
+
+3.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.19.10. Finished fast OPT passes. (There is nothing left to do.)
+
+3.20. Executing TECHMAP pass (map to technology primitives).
+
+3.20.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.20.2. Continuing TECHMAP pass.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \activation * \weights [23:18] (8x6 bits, signed)
+  add \activation * \weights [17:12] (8x6 bits, signed)
+  add \activation * \weights [11:6] (8x6 bits, signed)
+  add \activation * \weights [5:0] (8x6 bits, signed)
+  add \accumulator (32 bits, signed)
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~592 debug messages>
+
+3.21. Executing OPT pass (performing simple optimizations).
+
+3.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+<suppressed ~1001 debug messages>
+Optimizing module design_a_top.
+
+3.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 4594 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 4054 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 3802 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 3474 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 3234 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 3078 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2896 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2751 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2663 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2561 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2476 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2410 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2346 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2298 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2282 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2252 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2222 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2207 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2179 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+<suppressed ~7245 debug messages>
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 2415 cells.
+
+3.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+Removed 59 unused cells and 332 unused wires.
+<suppressed ~60 debug messages>
+
+3.21.5. Finished fast OPT passes.
+
+3.22. Executing ABC pass (technology mapping using ABC).
+
+3.22.1. Extracting gate netlist of module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100' to `<abc-temp-dir>/input.blif'..
+
+3.22.1.1. Executed ABC.
+Extracted 2120 gates and 2184 wires to a netlist network with 64 inputs and 32 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      271
+ABC RESULTS:            ANDNOT cells:       46
+ABC RESULTS:               MUX cells:       15
+ABC RESULTS:              NAND cells:      864
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        4
+ABC RESULTS:                OR cells:       18
+ABC RESULTS:             ORNOT cells:       45
+ABC RESULTS:              XNOR cells:      105
+ABC RESULTS:               XOR cells:      613
+ABC RESULTS:        internal signals:     2088
+ABC RESULTS:           input signals:       64
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+3.22.2. Extracting gate netlist of module `\design_a_top' to `<abc-temp-dir>/input.blif'..
+
+3.22.2.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+Removing global temp directory.
+
+3.23. Executing OPT pass (performing simple optimizations).
+
+3.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 1983 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+Removed 0 unused cells and 349 unused wires.
+<suppressed ~1 debug messages>
+
+3.23.5. Finished fast OPT passes.
+
+3.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `design_a_top'. Setting top module to design_a_top.
+
+3.24.1. Analyzing design hierarchy..
+Top module:  \design_a_top
+Used module:     $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+
+3.24.2. Analyzing design hierarchy..
+Top module:  \design_a_top
+Used module:     $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+Removed 0 unused modules.
+
+3.25. Printing statistics.
+
+=== $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1958 wires
+     2119 wire bits
+        7 public wires
+      168 public wire bits
+        4 ports
+       96 port bits
+     1983 cells
+       46   $_ANDNOT_
+      271   $_AND_
+       15   $_MUX_
+      864   $_NAND_
+        2   $_NOR_
+        4   $_NOT_
+       45   $_ORNOT_
+       18   $_OR_
+      105   $_XNOR_
+      613   $_XOR_
+
+=== design_a_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+      104 wire bits
+        4 public wires
+      104 public wire bits
+        4 ports
+      104 port bits
+        1 submodules
+        1   $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1983 design_a_top
+     1983 $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+
+        +----------Count including submodules.
+        | 
+     1962 wires
+     2223 wire bits
+       11 public wires
+      272 public wire bits
+        8 ports
+      200 port bits
+        - memories
+        - memory bits
+        - processes
+     1983 cells
+       46   $_ANDNOT_
+      271   $_AND_
+       15   $_MUX_
+      864   $_NAND_
+        2   $_NOR_
+        4   $_NOT_
+       45   $_ORNOT_
+       18   $_OR_
+      105   $_XNOR_
+      613   $_XOR_
+        1 submodules
+        1   $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+
+3.26. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100...
+Checking module design_a_top...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1958 wires
+     2119 wire bits
+        7 public wires
+      168 public wire bits
+        4 ports
+       96 port bits
+     1983 cells
+       46   $_ANDNOT_
+      271   $_AND_
+       15   $_MUX_
+      864   $_NAND_
+        2   $_NOR_
+        4   $_NOT_
+       45   $_ORNOT_
+       18   $_OR_
+      105   $_XNOR_
+      613   $_XOR_
+
+=== design_a_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+      104 wire bits
+        4 public wires
+      104 public wire bits
+        4 ports
+      104 port bits
+        1 submodules
+        1   $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1983 design_a_top
+     1983 $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+
+        +----------Count including submodules.
+        | 
+     1962 wires
+     2223 wire bits
+       11 public wires
+      272 public wire bits
+        8 ports
+      200 port bits
+        - memories
+        - memory bits
+        - processes
+     1983 cells
+       46   $_ANDNOT_
+      271   $_AND_
+       15   $_MUX_
+      864   $_NAND_
+        2   $_NOR_
+        4   $_NOT_
+       45   $_ORNOT_
+       18   $_OR_
+      105   $_XNOR_
+      613   $_XOR_
+        1 submodules
+        1   $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+
+End of script. Logfile hash: 7ecea364c9, time: 0.30s, user: 0.11s, system: 0.01s, MEM: 38.91 MB peak
+Yosys 0.66 (git sha1 86f2ddebc-dirty, g++ 16.1.1 -march=x86-64 -mtune=generic -O2 -fno-plt -fexceptions -fstack-clash-protection -fcf-protection -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/yosys/src=/usr/src/debug/yosys -fPIC -O3) [startdir/yosys at makepkg]
+Time spent: 66% 1x abc (0 sec), 6% 16x opt_expr (0 sec), ...
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66 (git sha1 86f2ddebc-dirty, g++ 16.1.1 -march=x86-64 -mtune=generic -O2 -fno-plt -fexceptions -fstack-clash-protection -fcf-protection -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/yosys/src=/usr/src/debug/yosys -fPIC -O3) [startdir/yosys at makepkg]
+
+-- Running command `read_verilog -sv /home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_top.sv /home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv; synth -lut 4 -top design_a_top; stat' --
+
+1. Executing Verilog-2005 frontend: /home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_top.sv
+Parsing SystemVerilog input from `/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_top.sv' to AST representation.
+Generating RTLIL representation for module `\design_a_top'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv
+Parsing SystemVerilog input from `/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv' to AST representation.
+Generating RTLIL representation for module `\design_a_fused_mac_lane'.
+Successfully finished Verilog frontend.
+
+3. Executing SYNTH pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \design_a_top
+Used module:     \design_a_fused_mac_lane
+Parameter \LANES = 4
+
+3.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\design_a_fused_mac_lane'.
+Parameter \LANES = 4
+Generating RTLIL representation for module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+
+3.1.3. Analyzing design hierarchy..
+Top module:  \design_a_top
+Used module:     $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+
+3.1.4. Analyzing design hierarchy..
+Top module:  \design_a_top
+Used module:     $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+Removing unused module `\design_a_fused_mac_lane'.
+Removed 1 unused modules.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 4 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$proc$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$11'.
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.\i' from process `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$proc$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$11'.
+No latch inferred for signal `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.\result' from process `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$proc$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$11'.
+No latch inferred for signal `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.\sum' from process `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$proc$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$11'.
+No latch inferred for signal `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.\weight' from process `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$proc$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$11'.
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$proc$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$11'.
+Cleaned up 0 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+3.5. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100...
+Checking module design_a_top...
+Found and reported 0 problems.
+
+3.6. Executing OPT pass (performing simple optimizations).
+
+3.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 8 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \design_a_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+  Optimizing cells in module \design_a_top.
+Performed a total of 0 changes.
+
+3.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 8 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+3.7. Executing FSM pass (extract and optimize FSM).
+
+3.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+3.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+3.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+3.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+3.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+3.8. Executing OPT pass (performing simple optimizations).
+
+3.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 8 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \design_a_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+  Optimizing cells in module \design_a_top.
+Performed a total of 0 changes.
+
+3.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 8 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+3.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 8) from port A of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$12 ($mul).
+Removed top 18 bits (of 32) from port Y of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$12 ($mul).
+Removed top 18 bits (of 32) from port B of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$13 ($add).
+Removed top 2 bits (of 8) from port A of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$14 ($mul).
+Removed top 18 bits (of 32) from port Y of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$14 ($mul).
+Removed top 18 bits (of 32) from port B of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$15 ($add).
+Removed top 2 bits (of 8) from port A of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$16 ($mul).
+Removed top 18 bits (of 32) from port Y of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$16 ($mul).
+Removed top 18 bits (of 32) from port B of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$17 ($add).
+Removed top 2 bits (of 8) from port A of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$18 ($mul).
+Removed top 18 bits (of 32) from port Y of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$18 ($mul).
+Removed top 18 bits (of 32) from port B of cell $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.$add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$19 ($add).
+
+3.10. Executing PEEPOPT pass (run peephole optimizers).
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.12. Executing TECHMAP pass (map to technology primitives).
+
+3.12.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/cmp2lut.v
+Parsing Verilog input from `/usr/bin/../share/yosys/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+3.12.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/cmp2lcu.v
+Parsing Verilog input from `/usr/bin/../share/yosys/cmp2lcu.v' to AST representation.
+Generating RTLIL representation for module `\_80_lcu_cmp_'.
+Generating RTLIL representation for module `$__CMP2LCU'.
+Successfully finished Verilog frontend.
+
+3.12.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~7 debug messages>
+
+3.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100:
+  creating $macc model for $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$19 ($add).
+  creating $macc model for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$18 ($mul).
+  creating $macc model for $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$17 ($add).
+  creating $macc model for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$16 ($mul).
+  creating $macc model for $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$15 ($add).
+  creating $macc model for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$14 ($mul).
+  creating $macc model for $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$13 ($add).
+  creating $macc model for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$12 ($mul).
+  merging $macc model for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$12 into $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$13.
+  merging $macc model for $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$13 into $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$15.
+  merging $macc model for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$14 into $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$15.
+  merging $macc model for $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$15 into $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$17.
+  merging $macc model for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$16 into $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$17.
+  merging $macc model for $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$17 into $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$19.
+  merging $macc model for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$18 into $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$19.
+  creating $macc cell for $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$19: $auto$alumacc.cc:382:replace_macc$22
+  created 0 $alu and 1 $macc cells.
+Extracting $alu and $macc cells in module design_a_top:
+  created 0 $alu and 0 $macc cells.
+
+3.14. Executing SHARE pass (SAT-based resource sharing).
+Found 4 cells in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100 that may be considered for resource sharing.
+  Analyzing resource sharing options for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$12 ($mul):
+    Found cell that is never activated: $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$17
+    Found cell that is never activated: $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$15
+    Found cell that is never activated: $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$13
+    Found cell that is never activated: $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$12
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$14 ($mul):
+    Found cell that is never activated: $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$14
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$16 ($mul):
+    Found cell that is never activated: $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$16
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$18 ($mul):
+    Found cell that is never activated: $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$18
+    Cell is never active. Sharing is pointless, we simply remove it.
+Removing 7 cells in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100:
+  Removing cell $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$18 ($mul).
+  Removing cell $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$16 ($mul).
+  Removing cell $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$14 ($mul).
+  Removing cell $mul$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$12 ($mul).
+  Removing cell $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$13 ($add).
+  Removing cell $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$15 ($add).
+  Removing cell $add$/home/xgyu/github/INT6-Quantization-Effectiveness-Validation-using-Renode/tflm_project/rtl/design_a_fused_mac_lane.sv:3$17 ($add).
+
+3.15. Executing OPT pass (performing simple optimizations).
+
+3.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 1 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \design_a_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+  Optimizing cells in module \design_a_top.
+Performed a total of 0 changes.
+
+3.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 1 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+3.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \design_a_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+  Optimizing cells in module \design_a_top.
+Performed a total of 0 changes.
+
+3.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 1 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.15.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.16. Executing MEMORY pass.
+
+3.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+3.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+3.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+3.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.18. Executing OPT pass (performing simple optimizations).
+
+3.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 1 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.18.5. Finished fast OPT passes.
+
+3.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+3.20. Executing OPT pass (performing simple optimizations).
+
+3.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 1 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \design_a_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+  Optimizing cells in module \design_a_top.
+Performed a total of 0 changes.
+
+3.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 1 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.20.6. Executing OPT_SHARE pass.
+
+3.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+
+3.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.20.10. Finished fast OPT passes. (There is nothing left to do.)
+
+3.21. Executing TECHMAP pass (map to technology primitives).
+
+3.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.21.2. Continuing TECHMAP pass.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \activation * \weights [23:18] (8x6 bits, signed)
+  add \activation * \weights [17:12] (8x6 bits, signed)
+  add \activation * \weights [11:6] (8x6 bits, signed)
+  add \activation * \weights [5:0] (8x6 bits, signed)
+  add \accumulator (32 bits, signed)
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~592 debug messages>
+
+3.22. Executing OPT pass (performing simple optimizations).
+
+3.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+<suppressed ~1001 debug messages>
+Optimizing module design_a_top.
+
+3.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 4594 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 4054 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 3802 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 3474 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 3234 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 3078 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2896 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2751 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2663 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2561 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2476 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2410 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2346 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2298 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2282 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2252 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2222 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2207 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 2179 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+<suppressed ~7245 debug messages>
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 2415 cells.
+
+3.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+Removed 59 unused cells and 332 unused wires.
+<suppressed ~60 debug messages>
+
+3.22.5. Finished fast OPT passes.
+
+3.23. Executing ABC pass (technology mapping using ABC).
+
+3.23.1. Extracting gate netlist of module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100' to `<abc-temp-dir>/input.blif'..
+
+3.23.1.1. Executed ABC.
+Extracted 2120 gates and 2184 wires to a netlist network with 64 inputs and 32 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lut <abc-temp-dir>/lutdefs.txt 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + dch -f 
+ABC: + if 
+ABC: + mfs2 
+ABC: + lutpack -S 1 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.23.1.2. Re-integrating ABC results.
+ABC RESULTS:              $lut cells:      917
+ABC RESULTS:        internal signals:     2088
+ABC RESULTS:           input signals:       64
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+3.23.2. Extracting gate netlist of module `\design_a_top' to `<abc-temp-dir>/input.blif'..
+
+3.23.2.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+Removing global temp directory.
+
+3.24. Executing OPT pass (performing simple optimizations).
+
+3.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100.
+Optimizing module design_a_top.
+
+3.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Computing hashes of 917 cells of `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\design_a_top'.
+Computing hashes of 1 cells of `\design_a_top'.
+Finding duplicate cells in `\design_a_top'.
+Removed a total of 0 cells.
+
+3.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \design_a_top..
+Removed 0 unused cells and 349 unused wires.
+<suppressed ~1 debug messages>
+
+3.24.5. Finished fast OPT passes.
+
+3.25. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `design_a_top'. Setting top module to design_a_top.
+
+3.25.1. Analyzing design hierarchy..
+Top module:  \design_a_top
+Used module:     $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+
+3.25.2. Analyzing design hierarchy..
+Top module:  \design_a_top
+Used module:     $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+Removed 0 unused modules.
+
+3.26. Printing statistics.
+
+=== $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      892 wires
+     1053 wire bits
+        7 public wires
+      168 public wire bits
+        4 ports
+       96 port bits
+      917 cells
+      917   $lut
+
+=== design_a_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+      104 wire bits
+        4 public wires
+      104 public wire bits
+        4 ports
+      104 port bits
+        1 submodules
+        1   $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      917 design_a_top
+      917 $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+
+        +----------Count including submodules.
+        | 
+      896 wires
+     1157 wire bits
+       11 public wires
+      272 public wire bits
+        8 ports
+      200 port bits
+        - memories
+        - memory bits
+        - processes
+      917 cells
+      917   $lut
+        1 submodules
+        1   $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+
+3.27. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100...
+Checking module design_a_top...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      892 wires
+     1053 wire bits
+        7 public wires
+      168 public wire bits
+        4 ports
+       96 port bits
+      917 cells
+      917   $lut
+
+=== design_a_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+      104 wire bits
+        4 public wires
+      104 public wire bits
+        4 ports
+      104 port bits
+        1 submodules
+        1   $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      917 design_a_top
+      917 $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+
+        +----------Count including submodules.
+        | 
+      896 wires
+     1157 wire bits
+       11 public wires
+      272 public wire bits
+        8 ports
+      200 port bits
+        - memories
+        - memory bits
+        - processes
+      917 cells
+      917   $lut
+        1 submodules
+        1   $paramod\design_a_fused_mac_lane\LANES=s32'00000000000000000000000000000100
+
+End of script. Logfile hash: 48cca230bd, time: 0.44s, user: 0.10s, system: 0.02s, MEM: 39.48 MB peak
+Yosys 0.66 (git sha1 86f2ddebc-dirty, g++ 16.1.1 -march=x86-64 -mtune=generic -O2 -fno-plt -fexceptions -fstack-clash-protection -fcf-protection -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/yosys/src=/usr/src/debug/yosys -fPIC -O3) [startdir/yosys at makepkg]
+Time spent: 78% 1x abc (0 sec), 4% 13x opt_merge (0 sec), ...

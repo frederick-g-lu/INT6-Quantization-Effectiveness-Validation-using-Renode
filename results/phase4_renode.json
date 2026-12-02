@@ -1,0 +1,8 @@
+{
+  "label": "Modeled",
+  "status": "PASS",
+  "operation": "S2 translator",
+  "codes": "64 raw codes",
+  "source": "Renode PythonPeripheral",
+  "output": "results/phase4_renode.json"
+}

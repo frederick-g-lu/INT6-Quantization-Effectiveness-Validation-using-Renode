@@ -1,0 +1,997 @@
+{
+  "label": "Analytical",
+  "source_manifest": "tflm_project/results_v1/mobilenet_v1_int6_weight_manifest.json",
+  "layers": [
+    {
+      "name": "conv_stem",
+      "widths": {
+        "0.25": {
+          "shape": [
+            8,
+            3,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 162,
+          "expanded_int8_weight_bytes": 216
+        },
+        "0.5": {
+          "shape": [
+            16,
+            3,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 324,
+          "expanded_int8_weight_bytes": 432
+        },
+        "1.0": {
+          "shape": [
+            32,
+            3,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 648,
+          "expanded_int8_weight_bytes": 864
+        }
+      }
+    },
+    {
+      "name": "blocks.0.0.conv_dw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            8,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 54,
+          "expanded_int8_weight_bytes": 72
+        },
+        "0.5": {
+          "shape": [
+            16,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 108,
+          "expanded_int8_weight_bytes": 144
+        },
+        "1.0": {
+          "shape": [
+            32,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 216,
+          "expanded_int8_weight_bytes": 288
+        }
+      }
+    },
+    {
+      "name": "blocks.0.0.conv_pw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            16,
+            8,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 96,
+          "expanded_int8_weight_bytes": 128
+        },
+        "0.5": {
+          "shape": [
+            32,
+            16,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 384,
+          "expanded_int8_weight_bytes": 512
+        },
+        "1.0": {
+          "shape": [
+            64,
+            32,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 1536,
+          "expanded_int8_weight_bytes": 2048
+        }
+      }
+    },
+    {
+      "name": "blocks.1.0.conv_dw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            16,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 108,
+          "expanded_int8_weight_bytes": 144
+        },
+        "0.5": {
+          "shape": [
+            32,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 216,
+          "expanded_int8_weight_bytes": 288
+        },
+        "1.0": {
+          "shape": [
+            64,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 432,
+          "expanded_int8_weight_bytes": 576
+        }
+      }
+    },
+    {
+      "name": "blocks.1.0.conv_pw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            32,
+            16,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 384,
+          "expanded_int8_weight_bytes": 512
+        },
+        "0.5": {
+          "shape": [
+            64,
+            32,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 1536,
+          "expanded_int8_weight_bytes": 2048
+        },
+        "1.0": {
+          "shape": [
+            128,
+            64,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 6144,
+          "expanded_int8_weight_bytes": 8192
+        }
+      }
+    },
+    {
+      "name": "blocks.1.1.conv_dw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            32,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 216,
+          "expanded_int8_weight_bytes": 288
+        },
+        "0.5": {
+          "shape": [
+            64,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 432,
+          "expanded_int8_weight_bytes": 576
+        },
+        "1.0": {
+          "shape": [
+            128,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 864,
+          "expanded_int8_weight_bytes": 1152
+        }
+      }
+    },
+    {
+      "name": "blocks.1.1.conv_pw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            32,
+            32,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 768,
+          "expanded_int8_weight_bytes": 1024
+        },
+        "0.5": {
+          "shape": [
+            64,
+            64,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 3072,
+          "expanded_int8_weight_bytes": 4096
+        },
+        "1.0": {
+          "shape": [
+            128,
+            128,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 12288,
+          "expanded_int8_weight_bytes": 16384
+        }
+      }
+    },
+    {
+      "name": "blocks.2.0.conv_dw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            32,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 216,
+          "expanded_int8_weight_bytes": 288
+        },
+        "0.5": {
+          "shape": [
+            64,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 432,
+          "expanded_int8_weight_bytes": 576
+        },
+        "1.0": {
+          "shape": [
+            128,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 864,
+          "expanded_int8_weight_bytes": 1152
+        }
+      }
+    },
+    {
+      "name": "blocks.2.0.conv_pw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            64,
+            32,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 1536,
+          "expanded_int8_weight_bytes": 2048
+        },
+        "0.5": {
+          "shape": [
+            128,
+            64,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 6144,
+          "expanded_int8_weight_bytes": 8192
+        },
+        "1.0": {
+          "shape": [
+            256,
+            128,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 24576,
+          "expanded_int8_weight_bytes": 32768
+        }
+      }
+    },
+    {
+      "name": "blocks.2.1.conv_dw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            64,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 432,
+          "expanded_int8_weight_bytes": 576
+        },
+        "0.5": {
+          "shape": [
+            128,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 864,
+          "expanded_int8_weight_bytes": 1152
+        },
+        "1.0": {
+          "shape": [
+            256,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 1728,
+          "expanded_int8_weight_bytes": 2304
+        }
+      }
+    },
+    {
+      "name": "blocks.2.1.conv_pw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            64,
+            64,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 3072,
+          "expanded_int8_weight_bytes": 4096
+        },
+        "0.5": {
+          "shape": [
+            128,
+            128,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 12288,
+          "expanded_int8_weight_bytes": 16384
+        },
+        "1.0": {
+          "shape": [
+            256,
+            256,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 49152,
+          "expanded_int8_weight_bytes": 65536
+        }
+      }
+    },
+    {
+      "name": "blocks.3.0.conv_dw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            64,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 432,
+          "expanded_int8_weight_bytes": 576
+        },
+        "0.5": {
+          "shape": [
+            128,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 864,
+          "expanded_int8_weight_bytes": 1152
+        },
+        "1.0": {
+          "shape": [
+            256,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 1728,
+          "expanded_int8_weight_bytes": 2304
+        }
+      }
+    },
+    {
+      "name": "blocks.3.0.conv_pw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            128,
+            64,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 6144,
+          "expanded_int8_weight_bytes": 8192
+        },
+        "0.5": {
+          "shape": [
+            256,
+            128,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 24576,
+          "expanded_int8_weight_bytes": 32768
+        },
+        "1.0": {
+          "shape": [
+            512,
+            256,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 98304,
+          "expanded_int8_weight_bytes": 131072
+        }
+      }
+    },
+    {
+      "name": "blocks.3.1.conv_dw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            128,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 864,
+          "expanded_int8_weight_bytes": 1152
+        },
+        "0.5": {
+          "shape": [
+            256,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 1728,
+          "expanded_int8_weight_bytes": 2304
+        },
+        "1.0": {
+          "shape": [
+            512,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 3456,
+          "expanded_int8_weight_bytes": 4608
+        }
+      }
+    },
+    {
+      "name": "blocks.3.1.conv_pw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            128,
+            128,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 12288,
+          "expanded_int8_weight_bytes": 16384
+        },
+        "0.5": {
+          "shape": [
+            256,
+            256,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 49152,
+          "expanded_int8_weight_bytes": 65536
+        },
+        "1.0": {
+          "shape": [
+            512,
+            512,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 196608,
+          "expanded_int8_weight_bytes": 262144
+        }
+      }
+    },
+    {
+      "name": "blocks.3.2.conv_dw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            128,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 864,
+          "expanded_int8_weight_bytes": 1152
+        },
+        "0.5": {
+          "shape": [
+            256,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 1728,
+          "expanded_int8_weight_bytes": 2304
+        },
+        "1.0": {
+          "shape": [
+            512,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 3456,
+          "expanded_int8_weight_bytes": 4608
+        }
+      }
+    },
+    {
+      "name": "blocks.3.2.conv_pw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            128,
+            128,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 12288,
+          "expanded_int8_weight_bytes": 16384
+        },
+        "0.5": {
+          "shape": [
+            256,
+            256,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 49152,
+          "expanded_int8_weight_bytes": 65536
+        },
+        "1.0": {
+          "shape": [
+            512,
+            512,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 196608,
+          "expanded_int8_weight_bytes": 262144
+        }
+      }
+    },
+    {
+      "name": "blocks.3.3.conv_dw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            128,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 864,
+          "expanded_int8_weight_bytes": 1152
+        },
+        "0.5": {
+          "shape": [
+            256,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 1728,
+          "expanded_int8_weight_bytes": 2304
+        },
+        "1.0": {
+          "shape": [
+            512,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 3456,
+          "expanded_int8_weight_bytes": 4608
+        }
+      }
+    },
+    {
+      "name": "blocks.3.3.conv_pw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            128,
+            128,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 12288,
+          "expanded_int8_weight_bytes": 16384
+        },
+        "0.5": {
+          "shape": [
+            256,
+            256,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 49152,
+          "expanded_int8_weight_bytes": 65536
+        },
+        "1.0": {
+          "shape": [
+            512,
+            512,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 196608,
+          "expanded_int8_weight_bytes": 262144
+        }
+      }
+    },
+    {
+      "name": "blocks.3.4.conv_dw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            128,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 864,
+          "expanded_int8_weight_bytes": 1152
+        },
+        "0.5": {
+          "shape": [
+            256,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 1728,
+          "expanded_int8_weight_bytes": 2304
+        },
+        "1.0": {
+          "shape": [
+            512,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 3456,
+          "expanded_int8_weight_bytes": 4608
+        }
+      }
+    },
+    {
+      "name": "blocks.3.4.conv_pw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            128,
+            128,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 12288,
+          "expanded_int8_weight_bytes": 16384
+        },
+        "0.5": {
+          "shape": [
+            256,
+            256,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 49152,
+          "expanded_int8_weight_bytes": 65536
+        },
+        "1.0": {
+          "shape": [
+            512,
+            512,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 196608,
+          "expanded_int8_weight_bytes": 262144
+        }
+      }
+    },
+    {
+      "name": "blocks.3.5.conv_dw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            128,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 864,
+          "expanded_int8_weight_bytes": 1152
+        },
+        "0.5": {
+          "shape": [
+            256,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 1728,
+          "expanded_int8_weight_bytes": 2304
+        },
+        "1.0": {
+          "shape": [
+            512,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 3456,
+          "expanded_int8_weight_bytes": 4608
+        }
+      }
+    },
+    {
+      "name": "blocks.3.5.conv_pw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            128,
+            128,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 12288,
+          "expanded_int8_weight_bytes": 16384
+        },
+        "0.5": {
+          "shape": [
+            256,
+            256,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 49152,
+          "expanded_int8_weight_bytes": 65536
+        },
+        "1.0": {
+          "shape": [
+            512,
+            512,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 196608,
+          "expanded_int8_weight_bytes": 262144
+        }
+      }
+    },
+    {
+      "name": "blocks.4.0.conv_dw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            128,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 864,
+          "expanded_int8_weight_bytes": 1152
+        },
+        "0.5": {
+          "shape": [
+            256,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 1728,
+          "expanded_int8_weight_bytes": 2304
+        },
+        "1.0": {
+          "shape": [
+            512,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 3456,
+          "expanded_int8_weight_bytes": 4608
+        }
+      }
+    },
+    {
+      "name": "blocks.4.0.conv_pw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            256,
+            128,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 24576,
+          "expanded_int8_weight_bytes": 32768
+        },
+        "0.5": {
+          "shape": [
+            512,
+            256,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 98304,
+          "expanded_int8_weight_bytes": 131072
+        },
+        "1.0": {
+          "shape": [
+            1024,
+            512,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 393216,
+          "expanded_int8_weight_bytes": 524288
+        }
+      }
+    },
+    {
+      "name": "blocks.4.1.conv_dw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            256,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 1728,
+          "expanded_int8_weight_bytes": 2304
+        },
+        "0.5": {
+          "shape": [
+            512,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 3456,
+          "expanded_int8_weight_bytes": 4608
+        },
+        "1.0": {
+          "shape": [
+            1024,
+            1,
+            3,
+            3
+          ],
+          "packed_int6_weight_bytes": 6912,
+          "expanded_int8_weight_bytes": 9216
+        }
+      }
+    },
+    {
+      "name": "blocks.4.1.conv_pw",
+      "widths": {
+        "0.25": {
+          "shape": [
+            256,
+            256,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 49152,
+          "expanded_int8_weight_bytes": 65536
+        },
+        "0.5": {
+          "shape": [
+            512,
+            512,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 196608,
+          "expanded_int8_weight_bytes": 262144
+        },
+        "1.0": {
+          "shape": [
+            1024,
+            1024,
+            1,
+            1
+          ],
+          "packed_int6_weight_bytes": 786432,
+          "expanded_int8_weight_bytes": 1048576
+        }
+      }
+    },
+    {
+      "name": "classifier",
+      "widths": {
+        "0.25": {
+          "shape": [
+            1000,
+            256
+          ],
+          "packed_int6_weight_bytes": 192000,
+          "expanded_int8_weight_bytes": 256000
+        },
+        "0.5": {
+          "shape": [
+            1000,
+            512
+          ],
+          "packed_int6_weight_bytes": 384000,
+          "expanded_int8_weight_bytes": 512000
+        },
+        "1.0": {
+          "shape": [
+            1000,
+            1024
+          ],
+          "packed_int6_weight_bytes": 768000,
+          "expanded_int8_weight_bytes": 1024000
+        }
+      }
+    }
+  ],
+  "totals": {
+    "0.25": {
+      "packed_int6_weight_bytes": 347700,
+      "expanded_int8_weight_bytes": 463600
+    },
+    "0.5": {
+      "packed_int6_weight_bytes": 989736,
+      "expanded_int8_weight_bytes": 1319648
+    },
+    "1.0": {
+      "packed_int6_weight_bytes": 3156816,
+      "expanded_int8_weight_bytes": 4209088
+    }
+  },
+  "target_sram_fit": "UNKNOWN",
+  "target_sram_source": "docs/OPEN_QUESTIONS.md",
+  "idealized_s2_bound": "S2 per-inference cost equals S4 per-inference cost when transfer cost is zero and fabric cost is minimum; S2 cannot beat S4 on latency."
+}

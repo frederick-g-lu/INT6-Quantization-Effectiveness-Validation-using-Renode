@@ -1,0 +1,292 @@
+
+tflm_project/benchmarks/phase4_fpga_microbenchmark.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+60000000 <vector_table>:
+60000000:	10 8b 01 20 45 00 00 60 41 00 00 60 41 00 00 60     ... E..`A..`A..`
+60000010:	41 00 00 60 41 00 00 60 41 00 00 60 00 00 00 00     A..`A..`A..`....
+	...
+6000002c:	41 00 00 60 41 00 00 60 00 00 00 00 41 00 00 60     A..`A..`....A..`
+6000003c:	41 00 00 60                                         A..`
+
+60000040 <Default_Handler>:
+60000040:	e7fe      	b.n	60000040 <Default_Handler>
+60000042:	bf00      	nop
+
+60000044 <Reset_Handler>:
+60000044:	b508      	push	{r3, lr}
+60000046:	4a14      	ldr	r2, [pc, #80]	@ (60000098 <Reset_Handler+0x54>)
+60000048:	4b14      	ldr	r3, [pc, #80]	@ (6000009c <Reset_Handler+0x58>)
+6000004a:	4293      	cmp	r3, r2
+6000004c:	d208      	bcs.n	60000060 <Reset_Handler+0x1c>
+6000004e:	3a01      	subs	r2, #1
+60000050:	1ad2      	subs	r2, r2, r3
+60000052:	f022 0203 	bic.w	r2, r2, #3
+60000056:	4912      	ldr	r1, [pc, #72]	@ (600000a0 <Reset_Handler+0x5c>)
+60000058:	3204      	adds	r2, #4
+6000005a:	4618      	mov	r0, r3
+6000005c:	f000 f8f6 	bl	6000024c <memcpy>
+60000060:	4a10      	ldr	r2, [pc, #64]	@ (600000a4 <Reset_Handler+0x60>)
+60000062:	4b11      	ldr	r3, [pc, #68]	@ (600000a8 <Reset_Handler+0x64>)
+60000064:	4293      	cmp	r3, r2
+60000066:	d208      	bcs.n	6000007a <Reset_Handler+0x36>
+60000068:	3a01      	subs	r2, #1
+6000006a:	1ad2      	subs	r2, r2, r3
+6000006c:	f022 0203 	bic.w	r2, r2, #3
+60000070:	3204      	adds	r2, #4
+60000072:	2100      	movs	r1, #0
+60000074:	4618      	mov	r0, r3
+60000076:	f000 f8e1 	bl	6000023c <memset>
+6000007a:	f04f 22e0 	mov.w	r2, #3758153728	@ 0xe000e000
+6000007e:	f8d2 3d88 	ldr.w	r3, [r2, #3464]	@ 0xd88
+60000082:	f443 0370 	orr.w	r3, r3, #15728640	@ 0xf00000
+60000086:	f8c2 3d88 	str.w	r3, [r2, #3464]	@ 0xd88
+6000008a:	f3bf 8f4f 	dsb	sy
+6000008e:	f3bf 8f6f 	isb	sy
+60000092:	f000 f83d 	bl	60000110 <main>
+60000096:	e7fe      	b.n	60000096 <Reset_Handler+0x52>
+60000098:	20000000 	.word	0x20000000
+6000009c:	20000000 	.word	0x20000000
+600000a0:	600002b0 	.word	0x600002b0
+600000a4:	20000b10 	.word	0x20000b10
+600000a8:	20000000 	.word	0x20000000
+
+600000ac <eos_s3_uart_init>:
+#include "eos_s3_uart.h"
+
+void eos_s3_uart_init(void)
+{
+    UARTCR = 0x0;
+600000ac:	4a09      	ldr	r2, [pc, #36]	@ (600000d4 <eos_s3_uart_init+0x28>)
+600000ae:	2300      	movs	r3, #0
+{
+600000b0:	b410      	push	{r4}
+    UARTCR = 0x0;
+600000b2:	6313      	str	r3, [r2, #48]	@ 0x30
+    while (UARTFR & UARTFR_BUSY) {}
+600000b4:	6993      	ldr	r3, [r2, #24]
+600000b6:	071b      	lsls	r3, r3, #28
+600000b8:	d4fc      	bmi.n	600000b4 <eos_s3_uart_init+0x8>
+    UARTIBRD  = 33;
+600000ba:	2421      	movs	r4, #33	@ 0x21
+    UARTFBRD  = 21;
+600000bc:	2015      	movs	r0, #21
+    UARTLCR_H = UARTLCR_WLEN8 | UARTLCR_FEN;
+600000be:	2170      	movs	r1, #112	@ 0x70
+    UARTCR    = UARTCR_UARTEN | UARTCR_TXE | UARTCR_RXE;
+600000c0:	f240 3301 	movw	r3, #769	@ 0x301
+    UARTIBRD  = 33;
+600000c4:	6254      	str	r4, [r2, #36]	@ 0x24
+    UARTFBRD  = 21;
+600000c6:	6290      	str	r0, [r2, #40]	@ 0x28
+}
+600000c8:	f85d 4b04 	ldr.w	r4, [sp], #4
+    UARTLCR_H = UARTLCR_WLEN8 | UARTLCR_FEN;
+600000cc:	62d1      	str	r1, [r2, #44]	@ 0x2c
+    UARTCR    = UARTCR_UARTEN | UARTCR_TXE | UARTCR_RXE;
+600000ce:	6313      	str	r3, [r2, #48]	@ 0x30
+}
+600000d0:	4770      	bx	lr
+600000d2:	bf00      	nop
+600000d4:	40010000 	.word	0x40010000
+
+600000d8 <eos_s3_uart_puts>:
+    UARTDR = (uint32_t)c;
+}
+
+void eos_s3_uart_puts(const char* s)
+{
+    while (*s) {
+600000d8:	7803      	ldrb	r3, [r0, #0]
+600000da:	b1ab      	cbz	r3, 60000108 <eos_s3_uart_puts+0x30>
+    while (UARTFR & UARTFR_TXFF) {}
+600000dc:	4a0b      	ldr	r2, [pc, #44]	@ (6000010c <eos_s3_uart_puts+0x34>)
+{
+600000de:	b410      	push	{r4}
+    UARTDR = (uint32_t)c;
+600000e0:	240d      	movs	r4, #13
+        if (*s == '\n') eos_s3_uart_putc('\r');
+600000e2:	2b0a      	cmp	r3, #10
+600000e4:	d00b      	beq.n	600000fe <eos_s3_uart_puts+0x26>
+        eos_s3_uart_putc(*s++);
+600000e6:	f810 1b01 	ldrb.w	r1, [r0], #1
+    while (UARTFR & UARTFR_TXFF) {}
+600000ea:	6993      	ldr	r3, [r2, #24]
+600000ec:	069b      	lsls	r3, r3, #26
+600000ee:	d4fc      	bmi.n	600000ea <eos_s3_uart_puts+0x12>
+    UARTDR = (uint32_t)c;
+600000f0:	6011      	str	r1, [r2, #0]
+    while (*s) {
+600000f2:	7803      	ldrb	r3, [r0, #0]
+600000f4:	2b00      	cmp	r3, #0
+600000f6:	d1f4      	bne.n	600000e2 <eos_s3_uart_puts+0xa>
+    }
+}
+600000f8:	f85d 4b04 	ldr.w	r4, [sp], #4
+600000fc:	4770      	bx	lr
+    while (UARTFR & UARTFR_TXFF) {}
+600000fe:	6993      	ldr	r3, [r2, #24]
+60000100:	0699      	lsls	r1, r3, #26
+60000102:	d4fc      	bmi.n	600000fe <eos_s3_uart_puts+0x26>
+    UARTDR = (uint32_t)c;
+60000104:	6014      	str	r4, [r2, #0]
+}
+60000106:	e7ee      	b.n	600000e6 <eos_s3_uart_puts+0xe>
+60000108:	4770      	bx	lr
+6000010a:	bf00      	nop
+6000010c:	40010000 	.word	0x40010000
+
+60000110 <main>:
+60000110:	e92d 47f0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, lr}
+60000114:	4d41      	ldr	r5, [pc, #260]	@ (6000021c <main+0x10c>)
+60000116:	f7ff ffc9 	bl	600000ac <eos_s3_uart_init>
+6000011a:	2300      	movs	r3, #0
+6000011c:	1e6a      	subs	r2, r5, #1
+6000011e:	f003 013f 	and.w	r1, r3, #63	@ 0x3f
+60000122:	3301      	adds	r3, #1
+60000124:	f5b3 7f40 	cmp.w	r3, #768	@ 0x300
+60000128:	f802 1f01 	strb.w	r1, [r2, #1]!
+6000012c:	d1f7      	bne.n	6000011e <main+0xe>
+6000012e:	4e3c      	ldr	r6, [pc, #240]	@ (60000220 <main+0x110>)
+60000130:	2300      	movs	r3, #0
+60000132:	1e72      	subs	r2, r6, #1
+60000134:	f003 017f 	and.w	r1, r3, #127	@ 0x7f
+60000138:	3301      	adds	r3, #1
+6000013a:	f5b3 6f80 	cmp.w	r3, #1024	@ 0x400
+6000013e:	f802 1f01 	strb.w	r1, [r2, #1]!
+60000142:	d1f7      	bne.n	60000134 <main+0x24>
+60000144:	4c37      	ldr	r4, [pc, #220]	@ (60000224 <main+0x114>)
+60000146:	4838      	ldr	r0, [pc, #224]	@ (60000228 <main+0x118>)
+60000148:	f8df 80ec 	ldr.w	r8, [pc, #236]	@ 60000238 <main+0x128>
+6000014c:	2700      	movs	r7, #0
+6000014e:	6027      	str	r7, [r4, #0]
+60000150:	6067      	str	r7, [r4, #4]
+60000152:	60a7      	str	r7, [r4, #8]
+60000154:	60e7      	str	r7, [r4, #12]
+60000156:	f7ff ffbf 	bl	600000d8 <eos_s3_uart_puts>
+6000015a:	4934      	ldr	r1, [pc, #208]	@ (6000022c <main+0x11c>)
+6000015c:	4a34      	ldr	r2, [pc, #208]	@ (60000230 <main+0x120>)
+6000015e:	f101 0e18 	add.w	lr, r1, #24
+60000162:	2001      	movs	r0, #1
+60000164:	f04f 0c03 	mov.w	ip, #3
+60000168:	f851 ab04 	ldr.w	sl, [r1], #4
+6000016c:	6057      	str	r7, [r2, #4]
+6000016e:	6823      	ldr	r3, [r4, #0]
+60000170:	3301      	adds	r3, #1
+60000172:	6023      	str	r3, [r4, #0]
+60000174:	6095      	str	r5, [r2, #8]
+60000176:	6823      	ldr	r3, [r4, #0]
+60000178:	3301      	adds	r3, #1
+6000017a:	6023      	str	r3, [r4, #0]
+6000017c:	f8c2 800c 	str.w	r8, [r2, #12]
+60000180:	6823      	ldr	r3, [r4, #0]
+60000182:	3301      	adds	r3, #1
+60000184:	6023      	str	r3, [r4, #0]
+60000186:	f8c2 a010 	str.w	sl, [r2, #16]
+6000018a:	6823      	ldr	r3, [r4, #0]
+6000018c:	3301      	adds	r3, #1
+6000018e:	6023      	str	r3, [r4, #0]
+60000190:	6010      	str	r0, [r2, #0]
+60000192:	6823      	ldr	r3, [r4, #0]
+60000194:	3301      	adds	r3, #1
+60000196:	6023      	str	r3, [r4, #0]
+60000198:	68a3      	ldr	r3, [r4, #8]
+6000019a:	3301      	adds	r3, #1
+6000019c:	60a3      	str	r3, [r4, #8]
+6000019e:	6993      	ldr	r3, [r2, #24]
+600001a0:	2b01      	cmp	r3, #1
+600001a2:	d0f9      	beq.n	60000198 <main+0x88>
+600001a4:	68e3      	ldr	r3, [r4, #12]
+600001a6:	3301      	adds	r3, #1
+600001a8:	60e3      	str	r3, [r4, #12]
+600001aa:	6953      	ldr	r3, [r2, #20]
+600001ac:	f8c2 c004 	str.w	ip, [r2, #4]
+600001b0:	f8d4 9000 	ldr.w	r9, [r4]
+600001b4:	f109 0901 	add.w	r9, r9, #1
+600001b8:	f8c4 9000 	str.w	r9, [r4]
+600001bc:	6215      	str	r5, [r2, #32]
+600001be:	f8d4 9000 	ldr.w	r9, [r4]
+600001c2:	f109 0901 	add.w	r9, r9, #1
+600001c6:	f8c4 9000 	str.w	r9, [r4]
+600001ca:	6256      	str	r6, [r2, #36]	@ 0x24
+600001cc:	f8d4 9000 	ldr.w	r9, [r4]
+600001d0:	f10a 0a03 	add.w	sl, sl, #3
+600001d4:	ea4f 039a 	mov.w	r3, sl, lsr #2
+600001d8:	f109 0901 	add.w	r9, r9, #1
+600001dc:	f8c4 9000 	str.w	r9, [r4]
+600001e0:	6293      	str	r3, [r2, #40]	@ 0x28
+600001e2:	6823      	ldr	r3, [r4, #0]
+600001e4:	3301      	adds	r3, #1
+600001e6:	6023      	str	r3, [r4, #0]
+600001e8:	62d7      	str	r7, [r2, #44]	@ 0x2c
+600001ea:	6823      	ldr	r3, [r4, #0]
+600001ec:	3301      	adds	r3, #1
+600001ee:	6023      	str	r3, [r4, #0]
+600001f0:	6010      	str	r0, [r2, #0]
+600001f2:	6823      	ldr	r3, [r4, #0]
+600001f4:	3301      	adds	r3, #1
+600001f6:	6023      	str	r3, [r4, #0]
+600001f8:	68a3      	ldr	r3, [r4, #8]
+600001fa:	3301      	adds	r3, #1
+600001fc:	60a3      	str	r3, [r4, #8]
+600001fe:	6993      	ldr	r3, [r2, #24]
+60000200:	2b01      	cmp	r3, #1
+60000202:	d0f9      	beq.n	600001f8 <main+0xe8>
+60000204:	68e3      	ldr	r3, [r4, #12]
+60000206:	3301      	adds	r3, #1
+60000208:	60e3      	str	r3, [r4, #12]
+6000020a:	4571      	cmp	r1, lr
+6000020c:	6b13      	ldr	r3, [r2, #48]	@ 0x30
+6000020e:	d1ab      	bne.n	60000168 <main+0x58>
+60000210:	4808      	ldr	r0, [pc, #32]	@ (60000234 <main+0x124>)
+60000212:	f7ff ff61 	bl	600000d8 <eos_s3_uart_puts>
+60000216:	2000      	movs	r0, #0
+60000218:	e8bd 87f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, pc}
+6000021c:	20000800 	.word	0x20000800
+60000220:	20000000 	.word	0x20000000
+60000224:	20000b00 	.word	0x20000b00
+60000228:	60000268 	.word	0x60000268
+6000022c:	60000298 	.word	0x60000298
+60000230:	40020000 	.word	0x40020000
+60000234:	60000280 	.word	0x60000280
+60000238:	20000400 	.word	0x20000400
+
+6000023c <memset>:
+6000023c:	4402      	add	r2, r0
+6000023e:	4603      	mov	r3, r0
+60000240:	4293      	cmp	r3, r2
+60000242:	d100      	bne.n	60000246 <memset+0xa>
+60000244:	4770      	bx	lr
+60000246:	f803 1b01 	strb.w	r1, [r3], #1
+6000024a:	e7f9      	b.n	60000240 <memset+0x4>
+
+6000024c <memcpy>:
+6000024c:	440a      	add	r2, r1
+6000024e:	4291      	cmp	r1, r2
+60000250:	f100 33ff 	add.w	r3, r0, #4294967295	@ 0xffffffff
+60000254:	d100      	bne.n	60000258 <memcpy+0xc>
+60000256:	4770      	bx	lr
+60000258:	b510      	push	{r4, lr}
+6000025a:	f811 4b01 	ldrb.w	r4, [r1], #1
+6000025e:	f803 4f01 	strb.w	r4, [r3, #1]!
+60000262:	4291      	cmp	r1, r2
+60000264:	d1f9      	bne.n	6000025a <memcpy+0xe>
+60000266:	bd10      	pop	{r4, pc}
+60000268:	41475046 	.word	0x41475046
+6000026c:	43494d5f 	.word	0x43494d5f
+60000270:	45424f52 	.word	0x45424f52
+60000274:	5f48434e 	.word	0x5f48434e
+60000278:	52415453 	.word	0x52415453
+6000027c:	00000a54 	.word	0x00000a54
+60000280:	41475046 	.word	0x41475046
+60000284:	43494d5f 	.word	0x43494d5f
+60000288:	45424f52 	.word	0x45424f52
+6000028c:	5f48434e 	.word	0x5f48434e
+60000290:	454e4f44 	.word	0x454e4f44
+60000294:	0000000a 	.word	0x0000000a
+
+60000298 <workload_counts>:
+60000298:	0000001b 00000009 00000020 00000200     ........ .......
+600002a8:	00000400 00000400                       ........

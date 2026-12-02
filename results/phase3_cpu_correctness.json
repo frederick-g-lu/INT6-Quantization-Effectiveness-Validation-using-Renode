@@ -1,0 +1,12 @@
+{
+  "label": "Analytical",
+  "status": "PASS",
+  "source": "results/golden_vectors.json",
+  "arms": {
+    "S0_dot_i8": 30,
+    "S1_dot_i6_pkhbt": 30,
+    "S1b_dot_i6_naive": 30,
+    "S2_unpack_plus_dot_i8": 30,
+    "S4_unpack_once_plus_dot_i8": 30
+  }
+}

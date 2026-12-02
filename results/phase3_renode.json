@@ -1,0 +1,48 @@
+{
+  "label": "Modeled",
+  "status": "PASS",
+  "golden_vector_count": 30,
+  "golden_source": "results/golden_vectors.json",
+  "arms": [
+    {
+      "arm": "S0",
+      "elf": "tflm_project/benchmarks/phase3_S0.elf",
+      "uart": "/tmp/phase3_S0_uart.log",
+      "marker": "PASS",
+      "status": "PASS",
+      "log": "results/logs/phase3_S0_renode.log"
+    },
+    {
+      "arm": "S1",
+      "elf": "tflm_project/benchmarks/phase3_S1.elf",
+      "uart": "/tmp/phase3_S1_uart.log",
+      "marker": "PASS",
+      "status": "PASS",
+      "log": "results/logs/phase3_S1_renode.log"
+    },
+    {
+      "arm": "S1b",
+      "elf": "tflm_project/benchmarks/phase3_S1b.elf",
+      "uart": "/tmp/phase3_S1b_uart.log",
+      "marker": "PASS",
+      "status": "PASS",
+      "log": "results/logs/phase3_S1b_renode.log"
+    },
+    {
+      "arm": "S2",
+      "elf": "tflm_project/benchmarks/phase3_S2.elf",
+      "uart": "/tmp/phase3_S2_uart.log",
+      "marker": "PASS",
+      "status": "PASS",
+      "log": "results/logs/phase3_S2_renode.log"
+    },
+    {
+      "arm": "intrinsic_known_answer",
+      "elf": "tflm_project/benchmarks/intrinsic_known_answer.elf",
+      "uart": "/tmp/phase3_intrinsic_known_answer_uart.log",
+      "marker": "PASS",
+      "status": "PASS",
+      "log": "results/logs/phase3_intrinsic_known_answer_renode.log"
+    }
+  ]
+}

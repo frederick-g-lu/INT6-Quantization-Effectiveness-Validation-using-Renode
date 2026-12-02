@@ -1,0 +1,296 @@
+{
+  "label": "Analytical",
+  "status": "PASS_WITH_WHOLE_NETWORK_PENDING",
+  "input_size": {
+    "value": 128,
+    "unit": "pixels",
+    "source": "config/project.yaml"
+  },
+  "widths": {
+    "0.25": {
+      "layer_types": {
+        "stem": {
+          "layer_count": 1,
+          "K_values": [
+            27
+          ],
+          "G_values": [
+            7
+          ],
+          "weight_mac_count": 216
+        },
+        "depthwise": {
+          "layer_count": 13,
+          "K_values": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "G_values": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "weight_mac_count": 11160
+        },
+        "pointwise": {
+          "layer_count": 13,
+          "K_values": [
+            8,
+            16,
+            32,
+            32,
+            64,
+            64,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            256
+          ],
+          "G_values": [
+            2,
+            4,
+            8,
+            8,
+            16,
+            16,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            64
+          ],
+          "weight_mac_count": 196224
+        },
+        "fc": {
+          "layer_count": 1,
+          "K_values": [
+            256
+          ],
+          "G_values": [
+            64
+          ],
+          "weight_mac_count": 256000
+        }
+      },
+      "whole_network_latency": "PENDING_SOURCE",
+      "whole_network_energy": "PENDING_SOURCE",
+      "reason": "Activation spatial MAC totals are absent from the manifest."
+    },
+    "0.5": {
+      "layer_types": {
+        "stem": {
+          "layer_count": 1,
+          "K_values": [
+            27
+          ],
+          "G_values": [
+            7
+          ],
+          "weight_mac_count": 432
+        },
+        "depthwise": {
+          "layer_count": 13,
+          "K_values": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "G_values": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "weight_mac_count": 22320
+        },
+        "pointwise": {
+          "layer_count": 13,
+          "K_values": [
+            16,
+            32,
+            64,
+            64,
+            128,
+            128,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            512
+          ],
+          "G_values": [
+            4,
+            8,
+            16,
+            16,
+            32,
+            32,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            128
+          ],
+          "weight_mac_count": 784896
+        },
+        "fc": {
+          "layer_count": 1,
+          "K_values": [
+            512
+          ],
+          "G_values": [
+            128
+          ],
+          "weight_mac_count": 512000
+        }
+      },
+      "whole_network_latency": "PENDING_SOURCE",
+      "whole_network_energy": "PENDING_SOURCE",
+      "reason": "Activation spatial MAC totals are absent from the manifest."
+    },
+    "1.0": {
+      "layer_types": {
+        "stem": {
+          "layer_count": 1,
+          "K_values": [
+            27
+          ],
+          "G_values": [
+            7
+          ],
+          "weight_mac_count": 864
+        },
+        "depthwise": {
+          "layer_count": 13,
+          "K_values": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "G_values": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "weight_mac_count": 44640
+        },
+        "pointwise": {
+          "layer_count": 13,
+          "K_values": [
+            32,
+            64,
+            128,
+            128,
+            256,
+            256,
+            512,
+            512,
+            512,
+            512,
+            512,
+            512,
+            1024
+          ],
+          "G_values": [
+            8,
+            16,
+            32,
+            32,
+            64,
+            64,
+            128,
+            128,
+            128,
+            128,
+            128,
+            128,
+            256
+          ],
+          "weight_mac_count": 3139584
+        },
+        "fc": {
+          "layer_count": 1,
+          "K_values": [
+            1024
+          ],
+          "G_values": [
+            256
+          ],
+          "weight_mac_count": 1024000
+        }
+      },
+      "whole_network_latency": "PENDING_SOURCE",
+      "whole_network_energy": "PENDING_SOURCE",
+      "reason": "Activation spatial MAC totals are absent from the manifest."
+    }
+  }
+}

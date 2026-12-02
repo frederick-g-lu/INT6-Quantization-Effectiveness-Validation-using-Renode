@@ -1,0 +1,631 @@
+{
+  "label": "Analytical",
+  "status": "PENDING_SOURCE",
+  "source": [
+    "results/instr_counts.json",
+    "results/bus_ops.json",
+    "config/cost_model.yaml"
+  ],
+  "t_min_seconds": {
+    "value": 1e-07,
+    "label": "Analytical",
+    "source": "User summary attributing the EOS S3 TRM r1.01a clock table; TRM file is not saved in docs/sources/; datasheet PDF is unreadable; transcription: docs/sources/eos-s3-bridge-wishbone.txt",
+    "arithmetic": "1 / 10 MHz = 100 ns"
+  },
+  "firmware_renode_clock_requirement": "f_cpu used in firmware/Renode configuration must be reported with every result",
+  "t_min_status": "SOURCED_UNVERIFIED",
+  "t_min_interpretation": "Lower bound on one fabric access, valid only if configured C40 <= 10 MHz and the bridge needs >= 1 Wishbone cycle per access.",
+  "firmware_c40_hz": null,
+  "cpu_side_driver_loop_instructions": {
+    "S2": {
+      "static_instructions_per_call": 30,
+      "source": "results/phase3_fpga_microbenchmark_instruction_counts.json"
+    },
+    "S3": {
+      "static_instructions_per_call": 35,
+      "source": "results/phase3_fpga_microbenchmark_instruction_counts.json"
+    }
+  },
+  "workloads": {
+    "stem": {
+      "K": 27,
+      "groups": 7,
+      "accesses_per_group": {
+        "Model_W_S2": "(7 + 2*7)/7",
+        "Model_W_S3": "(8 + 2*7)/7",
+        "Model_W_S3_dense": "(8 + 1.75*7)/7",
+        "Model_M_S2": "7/7",
+        "Model_M_S3": "8/7"
+      },
+      "cpu_cycles_per_group": {
+        "S2": "PENDING_SOURCE",
+        "S3": "PENDING_SOURCE"
+      },
+      "cpu_side_driver_loop_instructions": {
+        "S2": {
+          "dynamic_executed_instructions_per_workload": "PENDING_SOURCE",
+          "static_objdump_call_body_reference": 30,
+          "includes": "setup, pointer/data-loop instructions, status polling iterations, register writes, and result/read-back operations; per-workload ExecutedInstructions was not captured"
+        },
+        "S3": {
+          "dynamic_executed_instructions_per_workload": "PENDING_SOURCE",
+          "static_objdump_call_body_reference": 35,
+          "includes": "setup, pointer/data-loop instructions, status polling iterations, register writes, and result/read-back operations; per-workload ExecutedInstructions was not captured"
+        }
+      },
+      "cpu_instruction_counts_per_group": {
+        "S0": 24,
+        "S1": 55,
+        "S1_pkhbt": 31,
+        "S1b": 88,
+        "unpack": 84,
+        "label": "Analytical instruction count, not CPU cycles"
+      },
+      "best_cpu_C_instruction_count": 31,
+      "best_cpu_cycles_per_group": "PENDING_SOURCE",
+      "Model_W_sensitivity": {
+        "10": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 10,
+          "S2_f_cpu_break_even_hz": 33333333.333333336,
+          "S3_f_cpu_break_even_hz": 31818181.81818182,
+          "S3_dense_f_cpu_break_even_hz": 34567901.2345679,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "12": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 12,
+          "S2_f_cpu_break_even_hz": 40000000.0,
+          "S3_f_cpu_break_even_hz": 38181818.18181818,
+          "S3_dense_f_cpu_break_even_hz": 41481481.481481485,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "16": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 16,
+          "S2_f_cpu_break_even_hz": 53333333.333333336,
+          "S3_f_cpu_break_even_hz": 50909090.909090914,
+          "S3_dense_f_cpu_break_even_hz": 55308641.97530865,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "22": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 22,
+          "S2_f_cpu_break_even_hz": 73333333.33333334,
+          "S3_f_cpu_break_even_hz": 70000000.0,
+          "S3_dense_f_cpu_break_even_hz": 76049382.71604939,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        }
+      },
+      "f_cpu_break_even": {
+        "S2": {
+          "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+          "cycle_value": "PENDING_SOURCE",
+          "sensitivity_table": "Model_W_sensitivity"
+        },
+        "S3": {
+          "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+          "cycle_value": "PENDING_SOURCE",
+          "sensitivity_table": "Model_W_sensitivity"
+        },
+        "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+        "reason": "Branch, mixed-other, and unpack instruction timing is not fully quoted; S3 CPU disassembly is absent."
+      },
+      "cycle_based_thresholds": "PENDING_SOURCE",
+      "verdict": {
+        "S2": "PENDING_SOURCE",
+        "S3": "PENDING_SOURCE"
+      },
+      "direction": {
+        "S2": "UNKNOWN",
+        "S3": "UNKNOWN"
+      },
+      "latency": "PENDING_SOURCE",
+      "break_even_length": "PENDING_SOURCE"
+    },
+    "depthwise": {
+      "K": 9,
+      "groups": 3,
+      "accesses_per_group": {
+        "Model_W_S2": "(7 + 2*3)/3",
+        "Model_W_S3": "(8 + 2*3)/3",
+        "Model_W_S3_dense": "(8 + 1.75*3)/3",
+        "Model_M_S2": "7/3",
+        "Model_M_S3": "8/3"
+      },
+      "cpu_cycles_per_group": {
+        "S2": "PENDING_SOURCE",
+        "S3": "PENDING_SOURCE"
+      },
+      "cpu_side_driver_loop_instructions": {
+        "S2": {
+          "dynamic_executed_instructions_per_workload": "PENDING_SOURCE",
+          "static_objdump_call_body_reference": 30,
+          "includes": "setup, pointer/data-loop instructions, status polling iterations, register writes, and result/read-back operations; per-workload ExecutedInstructions was not captured"
+        },
+        "S3": {
+          "dynamic_executed_instructions_per_workload": "PENDING_SOURCE",
+          "static_objdump_call_body_reference": 35,
+          "includes": "setup, pointer/data-loop instructions, status polling iterations, register writes, and result/read-back operations; per-workload ExecutedInstructions was not captured"
+        }
+      },
+      "cpu_instruction_counts_per_group": {
+        "S0": 24,
+        "S1": 55,
+        "S1_pkhbt": 31,
+        "S1b": 88,
+        "unpack": 84,
+        "label": "Analytical instruction count, not CPU cycles"
+      },
+      "best_cpu_C_instruction_count": 31,
+      "best_cpu_cycles_per_group": "PENDING_SOURCE",
+      "Model_W_sensitivity": {
+        "10": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 10,
+          "S2_f_cpu_break_even_hz": 23076923.07692308,
+          "S3_f_cpu_break_even_hz": 21428571.42857143,
+          "S3_dense_f_cpu_break_even_hz": 22641509.433962263,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "12": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 12,
+          "S2_f_cpu_break_even_hz": 27692307.692307696,
+          "S3_f_cpu_break_even_hz": 25714285.714285713,
+          "S3_dense_f_cpu_break_even_hz": 27169811.320754714,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "16": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 16,
+          "S2_f_cpu_break_even_hz": 36923076.92307693,
+          "S3_f_cpu_break_even_hz": 34285714.28571428,
+          "S3_dense_f_cpu_break_even_hz": 36226415.094339624,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "22": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 22,
+          "S2_f_cpu_break_even_hz": 50769230.769230776,
+          "S3_f_cpu_break_even_hz": 47142857.14285714,
+          "S3_dense_f_cpu_break_even_hz": 49811320.75471698,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        }
+      },
+      "f_cpu_break_even": {
+        "S2": {
+          "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+          "cycle_value": "PENDING_SOURCE",
+          "sensitivity_table": "Model_W_sensitivity"
+        },
+        "S3": {
+          "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+          "cycle_value": "PENDING_SOURCE",
+          "sensitivity_table": "Model_W_sensitivity"
+        },
+        "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+        "reason": "Branch, mixed-other, and unpack instruction timing is not fully quoted; S3 CPU disassembly is absent."
+      },
+      "cycle_based_thresholds": "PENDING_SOURCE",
+      "verdict": {
+        "S2": "PENDING_SOURCE",
+        "S3": "PENDING_SOURCE"
+      },
+      "direction": {
+        "S2": "UNKNOWN",
+        "S3": "UNKNOWN"
+      },
+      "latency": "PENDING_SOURCE",
+      "break_even_length": "PENDING_SOURCE"
+    },
+    "pointwise_small": {
+      "K": 32,
+      "groups": 8,
+      "accesses_per_group": {
+        "Model_W_S2": "(7 + 2*8)/8",
+        "Model_W_S3": "(8 + 2*8)/8",
+        "Model_W_S3_dense": "(8 + 1.75*8)/8",
+        "Model_M_S2": "7/8",
+        "Model_M_S3": "8/8"
+      },
+      "cpu_cycles_per_group": {
+        "S2": "PENDING_SOURCE",
+        "S3": "PENDING_SOURCE"
+      },
+      "cpu_side_driver_loop_instructions": {
+        "S2": {
+          "dynamic_executed_instructions_per_workload": "PENDING_SOURCE",
+          "static_objdump_call_body_reference": 30,
+          "includes": "setup, pointer/data-loop instructions, status polling iterations, register writes, and result/read-back operations; per-workload ExecutedInstructions was not captured"
+        },
+        "S3": {
+          "dynamic_executed_instructions_per_workload": "PENDING_SOURCE",
+          "static_objdump_call_body_reference": 35,
+          "includes": "setup, pointer/data-loop instructions, status polling iterations, register writes, and result/read-back operations; per-workload ExecutedInstructions was not captured"
+        }
+      },
+      "cpu_instruction_counts_per_group": {
+        "S0": 24,
+        "S1": 55,
+        "S1_pkhbt": 31,
+        "S1b": 88,
+        "unpack": 84,
+        "label": "Analytical instruction count, not CPU cycles"
+      },
+      "best_cpu_C_instruction_count": 31,
+      "best_cpu_cycles_per_group": "PENDING_SOURCE",
+      "Model_W_sensitivity": {
+        "10": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 10,
+          "S2_f_cpu_break_even_hz": 34782608.69565217,
+          "S3_f_cpu_break_even_hz": 33333333.333333336,
+          "S3_dense_f_cpu_break_even_hz": 36363636.36363636,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "12": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 12,
+          "S2_f_cpu_break_even_hz": 41739130.43478261,
+          "S3_f_cpu_break_even_hz": 40000000.0,
+          "S3_dense_f_cpu_break_even_hz": 43636363.63636363,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "16": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 16,
+          "S2_f_cpu_break_even_hz": 55652173.91304348,
+          "S3_f_cpu_break_even_hz": 53333333.333333336,
+          "S3_dense_f_cpu_break_even_hz": 58181818.18181818,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "22": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 22,
+          "S2_f_cpu_break_even_hz": 76521739.13043478,
+          "S3_f_cpu_break_even_hz": 73333333.33333334,
+          "S3_dense_f_cpu_break_even_hz": 80000000.0,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        }
+      },
+      "f_cpu_break_even": {
+        "S2": {
+          "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+          "cycle_value": "PENDING_SOURCE",
+          "sensitivity_table": "Model_W_sensitivity"
+        },
+        "S3": {
+          "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+          "cycle_value": "PENDING_SOURCE",
+          "sensitivity_table": "Model_W_sensitivity"
+        },
+        "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+        "reason": "Branch, mixed-other, and unpack instruction timing is not fully quoted; S3 CPU disassembly is absent."
+      },
+      "cycle_based_thresholds": "PENDING_SOURCE",
+      "verdict": {
+        "S2": "PENDING_SOURCE",
+        "S3": "PENDING_SOURCE"
+      },
+      "direction": {
+        "S2": "UNKNOWN",
+        "S3": "UNKNOWN"
+      },
+      "latency": "PENDING_SOURCE",
+      "break_even_length": "PENDING_SOURCE"
+    },
+    "pointwise_medium": {
+      "K": 512,
+      "groups": 128,
+      "accesses_per_group": {
+        "Model_W_S2": "(7 + 2*128)/128",
+        "Model_W_S3": "(8 + 2*128)/128",
+        "Model_W_S3_dense": "(8 + 1.75*128)/128",
+        "Model_M_S2": "7/128",
+        "Model_M_S3": "8/128"
+      },
+      "cpu_cycles_per_group": {
+        "S2": "PENDING_SOURCE",
+        "S3": "PENDING_SOURCE"
+      },
+      "cpu_side_driver_loop_instructions": {
+        "S2": {
+          "dynamic_executed_instructions_per_workload": "PENDING_SOURCE",
+          "static_objdump_call_body_reference": 30,
+          "includes": "setup, pointer/data-loop instructions, status polling iterations, register writes, and result/read-back operations; per-workload ExecutedInstructions was not captured"
+        },
+        "S3": {
+          "dynamic_executed_instructions_per_workload": "PENDING_SOURCE",
+          "static_objdump_call_body_reference": 35,
+          "includes": "setup, pointer/data-loop instructions, status polling iterations, register writes, and result/read-back operations; per-workload ExecutedInstructions was not captured"
+        }
+      },
+      "cpu_instruction_counts_per_group": {
+        "S0": 24,
+        "S1": 55,
+        "S1_pkhbt": 31,
+        "S1b": 88,
+        "unpack": 84,
+        "label": "Analytical instruction count, not CPU cycles"
+      },
+      "best_cpu_C_instruction_count": 31,
+      "best_cpu_cycles_per_group": "PENDING_SOURCE",
+      "Model_W_sensitivity": {
+        "10": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 10,
+          "S2_f_cpu_break_even_hz": 48669201.52091255,
+          "S3_f_cpu_break_even_hz": 48484848.48484849,
+          "S3_dense_f_cpu_break_even_hz": 55172413.79310346,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "12": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 12,
+          "S2_f_cpu_break_even_hz": 58403041.82509506,
+          "S3_f_cpu_break_even_hz": 58181818.18181819,
+          "S3_dense_f_cpu_break_even_hz": 66206896.55172414,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "16": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 16,
+          "S2_f_cpu_break_even_hz": 77870722.43346009,
+          "S3_f_cpu_break_even_hz": 77575757.57575758,
+          "S3_dense_f_cpu_break_even_hz": 88275862.06896552,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "22": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 22,
+          "S2_f_cpu_break_even_hz": 107072243.34600762,
+          "S3_f_cpu_break_even_hz": 106666666.66666667,
+          "S3_dense_f_cpu_break_even_hz": 121379310.34482759,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        }
+      },
+      "f_cpu_break_even": {
+        "S2": {
+          "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+          "cycle_value": "PENDING_SOURCE",
+          "sensitivity_table": "Model_W_sensitivity"
+        },
+        "S3": {
+          "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+          "cycle_value": "PENDING_SOURCE",
+          "sensitivity_table": "Model_W_sensitivity"
+        },
+        "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+        "reason": "Branch, mixed-other, and unpack instruction timing is not fully quoted; S3 CPU disassembly is absent."
+      },
+      "cycle_based_thresholds": "PENDING_SOURCE",
+      "verdict": {
+        "S2": "PENDING_SOURCE",
+        "S3": "PENDING_SOURCE"
+      },
+      "direction": {
+        "S2": "UNKNOWN",
+        "S3": "UNKNOWN"
+      },
+      "latency": "PENDING_SOURCE",
+      "break_even_length": "PENDING_SOURCE"
+    },
+    "pointwise_large": {
+      "K": 1024,
+      "groups": 256,
+      "accesses_per_group": {
+        "Model_W_S2": "(7 + 2*256)/256",
+        "Model_W_S3": "(8 + 2*256)/256",
+        "Model_W_S3_dense": "(8 + 1.75*256)/256",
+        "Model_M_S2": "7/256",
+        "Model_M_S3": "8/256"
+      },
+      "cpu_cycles_per_group": {
+        "S2": "PENDING_SOURCE",
+        "S3": "PENDING_SOURCE"
+      },
+      "cpu_side_driver_loop_instructions": {
+        "S2": {
+          "dynamic_executed_instructions_per_workload": "PENDING_SOURCE",
+          "static_objdump_call_body_reference": 30,
+          "includes": "setup, pointer/data-loop instructions, status polling iterations, register writes, and result/read-back operations; per-workload ExecutedInstructions was not captured"
+        },
+        "S3": {
+          "dynamic_executed_instructions_per_workload": "PENDING_SOURCE",
+          "static_objdump_call_body_reference": 35,
+          "includes": "setup, pointer/data-loop instructions, status polling iterations, register writes, and result/read-back operations; per-workload ExecutedInstructions was not captured"
+        }
+      },
+      "cpu_instruction_counts_per_group": {
+        "S0": 24,
+        "S1": 55,
+        "S1_pkhbt": 31,
+        "S1b": 88,
+        "unpack": 84,
+        "label": "Analytical instruction count, not CPU cycles"
+      },
+      "best_cpu_C_instruction_count": 31,
+      "best_cpu_cycles_per_group": "PENDING_SOURCE",
+      "Model_W_sensitivity": {
+        "10": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 10,
+          "S2_f_cpu_break_even_hz": 49325626.20423893,
+          "S3_f_cpu_break_even_hz": 49230769.23076923,
+          "S3_dense_f_cpu_break_even_hz": 56140350.87719299,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "12": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 12,
+          "S2_f_cpu_break_even_hz": 59190751.44508671,
+          "S3_f_cpu_break_even_hz": 59076923.07692308,
+          "S3_dense_f_cpu_break_even_hz": 67368421.05263159,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "16": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 16,
+          "S2_f_cpu_break_even_hz": 78921001.92678228,
+          "S3_f_cpu_break_even_hz": 78769230.76923077,
+          "S3_dense_f_cpu_break_even_hz": 89824561.40350878,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "22": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 22,
+          "S2_f_cpu_break_even_hz": 108516377.64932564,
+          "S3_f_cpu_break_even_hz": 108307692.30769232,
+          "S3_dense_f_cpu_break_even_hz": 123508771.92982458,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        }
+      },
+      "f_cpu_break_even": {
+        "S2": {
+          "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+          "cycle_value": "PENDING_SOURCE",
+          "sensitivity_table": "Model_W_sensitivity"
+        },
+        "S3": {
+          "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+          "cycle_value": "PENDING_SOURCE",
+          "sensitivity_table": "Model_W_sensitivity"
+        },
+        "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+        "reason": "Branch, mixed-other, and unpack instruction timing is not fully quoted; S3 CPU disassembly is absent."
+      },
+      "cycle_based_thresholds": "PENDING_SOURCE",
+      "verdict": {
+        "S2": "PENDING_SOURCE",
+        "S3": "PENDING_SOURCE"
+      },
+      "direction": {
+        "S2": "UNKNOWN",
+        "S3": "UNKNOWN"
+      },
+      "latency": "PENDING_SOURCE",
+      "break_even_length": "PENDING_SOURCE"
+    },
+    "fc": {
+      "K": 1024,
+      "groups": 256,
+      "accesses_per_group": {
+        "Model_W_S2": "(7 + 2*256)/256",
+        "Model_W_S3": "(8 + 2*256)/256",
+        "Model_W_S3_dense": "(8 + 1.75*256)/256",
+        "Model_M_S2": "7/256",
+        "Model_M_S3": "8/256"
+      },
+      "cpu_cycles_per_group": {
+        "S2": "PENDING_SOURCE",
+        "S3": "PENDING_SOURCE"
+      },
+      "cpu_side_driver_loop_instructions": {
+        "S2": {
+          "dynamic_executed_instructions_per_workload": "PENDING_SOURCE",
+          "static_objdump_call_body_reference": 30,
+          "includes": "setup, pointer/data-loop instructions, status polling iterations, register writes, and result/read-back operations; per-workload ExecutedInstructions was not captured"
+        },
+        "S3": {
+          "dynamic_executed_instructions_per_workload": "PENDING_SOURCE",
+          "static_objdump_call_body_reference": 35,
+          "includes": "setup, pointer/data-loop instructions, status polling iterations, register writes, and result/read-back operations; per-workload ExecutedInstructions was not captured"
+        }
+      },
+      "cpu_instruction_counts_per_group": {
+        "S0": 24,
+        "S1": 55,
+        "S1_pkhbt": 31,
+        "S1b": 88,
+        "unpack": 84,
+        "label": "Analytical instruction count, not CPU cycles"
+      },
+      "best_cpu_C_instruction_count": 31,
+      "best_cpu_cycles_per_group": "PENDING_SOURCE",
+      "Model_W_sensitivity": {
+        "10": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 10,
+          "S2_f_cpu_break_even_hz": 49325626.20423893,
+          "S3_f_cpu_break_even_hz": 49230769.23076923,
+          "S3_dense_f_cpu_break_even_hz": 56140350.87719299,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "12": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 12,
+          "S2_f_cpu_break_even_hz": 59190751.44508671,
+          "S3_f_cpu_break_even_hz": 59076923.07692308,
+          "S3_dense_f_cpu_break_even_hz": 67368421.05263159,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "16": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 16,
+          "S2_f_cpu_break_even_hz": 78921001.92678228,
+          "S3_f_cpu_break_even_hz": 78769230.76923077,
+          "S3_dense_f_cpu_break_even_hz": 89824561.40350878,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        },
+        "22": {
+          "label": "Assumption (C)",
+          "C_instruction_equivalent": 22,
+          "S2_f_cpu_break_even_hz": 108516377.64932564,
+          "S3_f_cpu_break_even_hz": 108307692.30769232,
+          "S3_dense_f_cpu_break_even_hz": 123508771.92982458,
+          "direction": "FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.",
+          "formula": "f_cpu_break_even = C / (n_access_per_group x t_min)"
+        }
+      },
+      "f_cpu_break_even": {
+        "S2": {
+          "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+          "cycle_value": "PENDING_SOURCE",
+          "sensitivity_table": "Model_W_sensitivity"
+        },
+        "S3": {
+          "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+          "cycle_value": "PENDING_SOURCE",
+          "sensitivity_table": "Model_W_sensitivity"
+        },
+        "formula": "f_cpu_break_even = cycles_cpu_per_group / (n_access_per_group x t_min)",
+        "reason": "Branch, mixed-other, and unpack instruction timing is not fully quoted; S3 CPU disassembly is absent."
+      },
+      "cycle_based_thresholds": "PENDING_SOURCE",
+      "verdict": {
+        "S2": "PENDING_SOURCE",
+        "S3": "PENDING_SOURCE"
+      },
+      "direction": {
+        "S2": "UNKNOWN",
+        "S3": "UNKNOWN"
+      },
+      "latency": "PENDING_SOURCE",
+      "break_even_length": "PENDING_SOURCE"
+    }
+  }
+}

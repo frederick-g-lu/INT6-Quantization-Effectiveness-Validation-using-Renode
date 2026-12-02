@@ -1,0 +1,3 @@
+yosys_synth_quicklogic_exit=0
+which_vpr_exit=1
+qorc_f4pga_find_exit=0

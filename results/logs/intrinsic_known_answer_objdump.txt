@@ -1,0 +1,423 @@
+
+tflm_project/benchmarks/intrinsic_known_answer.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+60000000 <vector_table>:
+60000000:	00 80 01 20 45 00 00 60 41 00 00 60 41 00 00 60     ... E..`A..`A..`
+60000010:	41 00 00 60 41 00 00 60 41 00 00 60 00 00 00 00     A..`A..`A..`....
+	...
+6000002c:	41 00 00 60 41 00 00 60 00 00 00 00 41 00 00 60     A..`A..`....A..`
+6000003c:	41 00 00 60                                         A..`
+
+60000040 <Default_Handler>:
+60000040:	e7fe      	b.n	60000040 <Default_Handler>
+60000042:	bf00      	nop
+
+60000044 <Reset_Handler>:
+60000044:	b508      	push	{r3, lr}
+60000046:	4a14      	ldr	r2, [pc, #80]	@ (60000098 <Reset_Handler+0x54>)
+60000048:	4b14      	ldr	r3, [pc, #80]	@ (6000009c <Reset_Handler+0x58>)
+6000004a:	4293      	cmp	r3, r2
+6000004c:	d208      	bcs.n	60000060 <Reset_Handler+0x1c>
+6000004e:	3a01      	subs	r2, #1
+60000050:	1ad2      	subs	r2, r2, r3
+60000052:	f022 0203 	bic.w	r2, r2, #3
+60000056:	4912      	ldr	r1, [pc, #72]	@ (600000a0 <Reset_Handler+0x5c>)
+60000058:	3204      	adds	r2, #4
+6000005a:	4618      	mov	r0, r3
+6000005c:	f000 f922 	bl	600002a4 <memcpy>
+60000060:	4a10      	ldr	r2, [pc, #64]	@ (600000a4 <Reset_Handler+0x60>)
+60000062:	4b11      	ldr	r3, [pc, #68]	@ (600000a8 <Reset_Handler+0x64>)
+60000064:	4293      	cmp	r3, r2
+60000066:	d208      	bcs.n	6000007a <Reset_Handler+0x36>
+60000068:	3a01      	subs	r2, #1
+6000006a:	1ad2      	subs	r2, r2, r3
+6000006c:	f022 0203 	bic.w	r2, r2, #3
+60000070:	3204      	adds	r2, #4
+60000072:	2100      	movs	r1, #0
+60000074:	4618      	mov	r0, r3
+60000076:	f000 f90d 	bl	60000294 <memset>
+6000007a:	f04f 22e0 	mov.w	r2, #3758153728	@ 0xe000e000
+6000007e:	f8d2 3d88 	ldr.w	r3, [r2, #3464]	@ 0xd88
+60000082:	f443 0370 	orr.w	r3, r3, #15728640	@ 0xf00000
+60000086:	f8c2 3d88 	str.w	r3, [r2, #3464]	@ 0xd88
+6000008a:	f3bf 8f4f 	dsb	sy
+6000008e:	f3bf 8f6f 	isb	sy
+60000092:	f000 f85f 	bl	60000154 <main>
+60000096:	e7fe      	b.n	60000096 <Reset_Handler+0x52>
+60000098:	20000000 	.word	0x20000000
+6000009c:	20000000 	.word	0x20000000
+600000a0:	6000039c 	.word	0x6000039c
+600000a4:	20000000 	.word	0x20000000
+600000a8:	20000000 	.word	0x20000000
+
+600000ac <eos_s3_uart_init>:
+#include "eos_s3_uart.h"
+
+void eos_s3_uart_init(void)
+{
+    UARTCR = 0x0;
+600000ac:	4a09      	ldr	r2, [pc, #36]	@ (600000d4 <eos_s3_uart_init+0x28>)
+600000ae:	2300      	movs	r3, #0
+{
+600000b0:	b410      	push	{r4}
+    UARTCR = 0x0;
+600000b2:	6313      	str	r3, [r2, #48]	@ 0x30
+    while (UARTFR & UARTFR_BUSY) {}
+600000b4:	6993      	ldr	r3, [r2, #24]
+600000b6:	071b      	lsls	r3, r3, #28
+600000b8:	d4fc      	bmi.n	600000b4 <eos_s3_uart_init+0x8>
+    UARTIBRD  = 33;
+600000ba:	2421      	movs	r4, #33	@ 0x21
+    UARTFBRD  = 21;
+600000bc:	2015      	movs	r0, #21
+    UARTLCR_H = UARTLCR_WLEN8 | UARTLCR_FEN;
+600000be:	2170      	movs	r1, #112	@ 0x70
+    UARTCR    = UARTCR_UARTEN | UARTCR_TXE | UARTCR_RXE;
+600000c0:	f240 3301 	movw	r3, #769	@ 0x301
+    UARTIBRD  = 33;
+600000c4:	6254      	str	r4, [r2, #36]	@ 0x24
+    UARTFBRD  = 21;
+600000c6:	6290      	str	r0, [r2, #40]	@ 0x28
+}
+600000c8:	f85d 4b04 	ldr.w	r4, [sp], #4
+    UARTLCR_H = UARTLCR_WLEN8 | UARTLCR_FEN;
+600000cc:	62d1      	str	r1, [r2, #44]	@ 0x2c
+    UARTCR    = UARTCR_UARTEN | UARTCR_TXE | UARTCR_RXE;
+600000ce:	6313      	str	r3, [r2, #48]	@ 0x30
+}
+600000d0:	4770      	bx	lr
+600000d2:	bf00      	nop
+600000d4:	40010000 	.word	0x40010000
+
+600000d8 <eos_s3_uart_putc>:
+
+void eos_s3_uart_putc(char c)
+{
+    while (UARTFR & UARTFR_TXFF) {}
+600000d8:	4a02      	ldr	r2, [pc, #8]	@ (600000e4 <eos_s3_uart_putc+0xc>)
+600000da:	6993      	ldr	r3, [r2, #24]
+600000dc:	069b      	lsls	r3, r3, #26
+600000de:	d4fc      	bmi.n	600000da <eos_s3_uart_putc+0x2>
+    UARTDR = (uint32_t)c;
+600000e0:	6010      	str	r0, [r2, #0]
+}
+600000e2:	4770      	bx	lr
+600000e4:	40010000 	.word	0x40010000
+
+600000e8 <eos_s3_uart_puts>:
+
+void eos_s3_uart_puts(const char* s)
+{
+    while (*s) {
+600000e8:	7803      	ldrb	r3, [r0, #0]
+600000ea:	b1ab      	cbz	r3, 60000118 <eos_s3_uart_puts+0x30>
+    while (UARTFR & UARTFR_TXFF) {}
+600000ec:	4a0b      	ldr	r2, [pc, #44]	@ (6000011c <eos_s3_uart_puts+0x34>)
+{
+600000ee:	b410      	push	{r4}
+    UARTDR = (uint32_t)c;
+600000f0:	240d      	movs	r4, #13
+        if (*s == '\n') eos_s3_uart_putc('\r');
+600000f2:	2b0a      	cmp	r3, #10
+600000f4:	d00b      	beq.n	6000010e <eos_s3_uart_puts+0x26>
+        eos_s3_uart_putc(*s++);
+600000f6:	f810 1b01 	ldrb.w	r1, [r0], #1
+    while (UARTFR & UARTFR_TXFF) {}
+600000fa:	6993      	ldr	r3, [r2, #24]
+600000fc:	069b      	lsls	r3, r3, #26
+600000fe:	d4fc      	bmi.n	600000fa <eos_s3_uart_puts+0x12>
+    UARTDR = (uint32_t)c;
+60000100:	6011      	str	r1, [r2, #0]
+    while (*s) {
+60000102:	7803      	ldrb	r3, [r0, #0]
+60000104:	2b00      	cmp	r3, #0
+60000106:	d1f4      	bne.n	600000f2 <eos_s3_uart_puts+0xa>
+    }
+}
+60000108:	f85d 4b04 	ldr.w	r4, [sp], #4
+6000010c:	4770      	bx	lr
+    while (UARTFR & UARTFR_TXFF) {}
+6000010e:	6993      	ldr	r3, [r2, #24]
+60000110:	0699      	lsls	r1, r3, #26
+60000112:	d4fc      	bmi.n	6000010e <eos_s3_uart_puts+0x26>
+    UARTDR = (uint32_t)c;
+60000114:	6014      	str	r4, [r2, #0]
+}
+60000116:	e7ee      	b.n	600000f6 <eos_s3_uart_puts+0xe>
+60000118:	4770      	bx	lr
+6000011a:	bf00      	nop
+6000011c:	40010000 	.word	0x40010000
+
+60000120 <put_hex32>:
+                     : "=r"(result)
+                     : "r"(0x0003fffeu), "r"(0x0004fffdu), "r"(5));
+    return result;
+}
+
+static void put_hex32(uint32_t value) {
+60000120:	b570      	push	{r4, r5, r6, lr}
+60000122:	4e0b      	ldr	r6, [pc, #44]	@ (60000150 <put_hex32+0x30>)
+60000124:	4605      	mov	r5, r0
+    static const char digits[] = "0123456789abcdef";
+    unsigned int shift;
+    for (shift = 28; shift > 0; shift -= 4) eos_s3_uart_putc(digits[(value >> shift) & 0xfu]);
+60000126:	241c      	movs	r4, #28
+60000128:	fa25 f304 	lsr.w	r3, r5, r4
+6000012c:	f003 030f 	and.w	r3, r3, #15
+60000130:	5cf0      	ldrb	r0, [r6, r3]
+60000132:	f7ff ffd1 	bl	600000d8 <eos_s3_uart_putc>
+60000136:	3c04      	subs	r4, #4
+60000138:	d1f6      	bne.n	60000128 <put_hex32+0x8>
+    eos_s3_uart_putc(digits[value & 0xfu]);
+6000013a:	f005 050f 	and.w	r5, r5, #15
+6000013e:	5d70      	ldrb	r0, [r6, r5]
+60000140:	f7ff ffca 	bl	600000d8 <eos_s3_uart_putc>
+    eos_s3_uart_putc('\n');
+}
+60000144:	e8bd 4070 	ldmia.w	sp!, {r4, r5, r6, lr}
+    eos_s3_uart_putc('\n');
+60000148:	200a      	movs	r0, #10
+6000014a:	f7ff bfc5 	b.w	600000d8 <eos_s3_uart_putc>
+6000014e:	bf00      	nop
+60000150:	60000388 	.word	0x60000388
+
+60000154 <main>:
+
+int main(void) {
+60000154:	b570      	push	{r4, r5, r6, lr}
+    __asm__ volatile("sxtb16 %0, %1" : "=r"(result) : "r"(0x0080ff7fu));
+60000156:	4b40      	ldr	r3, [pc, #256]	@ (60000258 <main+0x104>)
+60000158:	fa2f f383 	sxtb16	r3, r3
+    __asm__ volatile("sxtb16 %0, %1, ror #8" : "=r"(result) : "r"(0x00007f00u));
+6000015c:	f44f 44fe 	mov.w	r4, #32512	@ 0x7f00
+60000160:	fa2f f494 	sxtb16	r4, r4, ror #8
+    __asm__ volatile("pkhbt %0, %1, %2, lsl #16"
+60000164:	4d3d      	ldr	r5, [pc, #244]	@ (6000025c <main+0x108>)
+60000166:	4a3e      	ldr	r2, [pc, #248]	@ (60000260 <main+0x10c>)
+60000168:	eac5 4502 	pkhbt	r5, r5, r2, lsl #16
+    __asm__ volatile("smlad %0, %1, %2, %3"
+6000016c:	4e3d      	ldr	r6, [pc, #244]	@ (60000264 <main+0x110>)
+6000016e:	493e      	ldr	r1, [pc, #248]	@ (60000268 <main+0x114>)
+60000170:	2005      	movs	r0, #5
+60000172:	fb26 0601 	smlad	r6, r6, r1, r0
+    uint32_t pkhbt_result = test_pkhbt();
+    uint32_t sxtb16_pass = sxtb16_result == 0xff80007fu;
+    uint32_t sxtb16_ror8_pass = sxtb16_ror8_result == 0x0000007fu;
+    uint32_t pkhbt_pass = pkhbt_result == 0xbeef1234u;
+    uint32_t smlad_pass = test_smlad() == 23;
+    uint32_t pass = sxtb16_pass && sxtb16_ror8_pass && pkhbt_pass && smlad_pass;
+60000176:	4a3d      	ldr	r2, [pc, #244]	@ (6000026c <main+0x118>)
+60000178:	4293      	cmp	r3, r2
+6000017a:	d024      	beq.n	600001c6 <main+0x72>
+    eos_s3_uart_init();
+6000017c:	f7ff ff96 	bl	600000ac <eos_s3_uart_init>
+    if (!sxtb16_ror8_pass) { eos_s3_uart_puts("SXTB16_ROR8_VALUE="); put_hex32(sxtb16_ror8_result); }
+60000180:	2c7f      	cmp	r4, #127	@ 0x7f
+60000182:	d014      	beq.n	600001ae <main+0x5a>
+60000184:	483a      	ldr	r0, [pc, #232]	@ (60000270 <main+0x11c>)
+60000186:	f7ff ffaf 	bl	600000e8 <eos_s3_uart_puts>
+6000018a:	4620      	mov	r0, r4
+6000018c:	f7ff ffc8 	bl	60000120 <put_hex32>
+    if (!pkhbt_pass) { eos_s3_uart_puts("PKHBT_VALUE="); put_hex32(pkhbt_result); }
+60000190:	4b38      	ldr	r3, [pc, #224]	@ (60000274 <main+0x120>)
+60000192:	429d      	cmp	r5, r3
+60000194:	d125      	bne.n	600001e2 <main+0x8e>
+    if (!sxtb16_pass) eos_s3_uart_puts("INTRINSIC_SXTB16_FAIL\n");
+60000196:	4838      	ldr	r0, [pc, #224]	@ (60000278 <main+0x124>)
+60000198:	f7ff ffa6 	bl	600000e8 <eos_s3_uart_puts>
+    if (!sxtb16_ror8_pass) eos_s3_uart_puts("INTRINSIC_SXTB16_ROR8_FAIL\n");
+6000019c:	4837      	ldr	r0, [pc, #220]	@ (6000027c <main+0x128>)
+6000019e:	f7ff ffa3 	bl	600000e8 <eos_s3_uart_puts>
+    if (!pkhbt_pass) eos_s3_uart_puts("INTRINSIC_PKHBT_FAIL\n");
+    if (!smlad_pass) eos_s3_uart_puts("INTRINSIC_SMLAD_FAIL\n");
+600001a2:	2e17      	cmp	r6, #23
+600001a4:	d10b      	bne.n	600001be <main+0x6a>
+    eos_s3_uart_puts(pass ? "INTRINSIC_KNOWN_ANSWER_PASS\n" : "INTRINSIC_KNOWN_ANSWER_FAIL\n");
+600001a6:	4836      	ldr	r0, [pc, #216]	@ (60000280 <main+0x12c>)
+600001a8:	f7ff ff9e 	bl	600000e8 <eos_s3_uart_puts>
+    while (1) {}
+600001ac:	e7fe      	b.n	600001ac <main+0x58>
+    if (!pkhbt_pass) { eos_s3_uart_puts("PKHBT_VALUE="); put_hex32(pkhbt_result); }
+600001ae:	4b31      	ldr	r3, [pc, #196]	@ (60000274 <main+0x120>)
+600001b0:	429d      	cmp	r5, r3
+600001b2:	d13a      	bne.n	6000022a <main+0xd6>
+    if (!sxtb16_pass) eos_s3_uart_puts("INTRINSIC_SXTB16_FAIL\n");
+600001b4:	4830      	ldr	r0, [pc, #192]	@ (60000278 <main+0x124>)
+600001b6:	f7ff ff97 	bl	600000e8 <eos_s3_uart_puts>
+    if (!smlad_pass) eos_s3_uart_puts("INTRINSIC_SMLAD_FAIL\n");
+600001ba:	2e17      	cmp	r6, #23
+600001bc:	d0f3      	beq.n	600001a6 <main+0x52>
+600001be:	4831      	ldr	r0, [pc, #196]	@ (60000284 <main+0x130>)
+600001c0:	f7ff ff92 	bl	600000e8 <eos_s3_uart_puts>
+    eos_s3_uart_puts(pass ? "INTRINSIC_KNOWN_ANSWER_PASS\n" : "INTRINSIC_KNOWN_ANSWER_FAIL\n");
+600001c4:	e7ef      	b.n	600001a6 <main+0x52>
+    uint32_t pass = sxtb16_pass && sxtb16_ror8_pass && pkhbt_pass && smlad_pass;
+600001c6:	2c7f      	cmp	r4, #127	@ 0x7f
+600001c8:	d11d      	bne.n	60000206 <main+0xb2>
+600001ca:	4b2a      	ldr	r3, [pc, #168]	@ (60000274 <main+0x120>)
+600001cc:	429d      	cmp	r5, r3
+600001ce:	d036      	beq.n	6000023e <main+0xea>
+    eos_s3_uart_init();
+600001d0:	f7ff ff6c 	bl	600000ac <eos_s3_uart_init>
+    if (!pkhbt_pass) { eos_s3_uart_puts("PKHBT_VALUE="); put_hex32(pkhbt_result); }
+600001d4:	482c      	ldr	r0, [pc, #176]	@ (60000288 <main+0x134>)
+600001d6:	f7ff ff87 	bl	600000e8 <eos_s3_uart_puts>
+600001da:	4628      	mov	r0, r5
+600001dc:	f7ff ffa0 	bl	60000120 <put_hex32>
+    if (!sxtb16_ror8_pass) eos_s3_uart_puts("INTRINSIC_SXTB16_ROR8_FAIL\n");
+600001e0:	e00b      	b.n	600001fa <main+0xa6>
+    if (!pkhbt_pass) { eos_s3_uart_puts("PKHBT_VALUE="); put_hex32(pkhbt_result); }
+600001e2:	4829      	ldr	r0, [pc, #164]	@ (60000288 <main+0x134>)
+600001e4:	f7ff ff80 	bl	600000e8 <eos_s3_uart_puts>
+600001e8:	4628      	mov	r0, r5
+600001ea:	f7ff ff99 	bl	60000120 <put_hex32>
+    if (!sxtb16_pass) eos_s3_uart_puts("INTRINSIC_SXTB16_FAIL\n");
+600001ee:	4822      	ldr	r0, [pc, #136]	@ (60000278 <main+0x124>)
+600001f0:	f7ff ff7a 	bl	600000e8 <eos_s3_uart_puts>
+    if (!sxtb16_ror8_pass) eos_s3_uart_puts("INTRINSIC_SXTB16_ROR8_FAIL\n");
+600001f4:	4821      	ldr	r0, [pc, #132]	@ (6000027c <main+0x128>)
+600001f6:	f7ff ff77 	bl	600000e8 <eos_s3_uart_puts>
+    if (!pkhbt_pass) eos_s3_uart_puts("INTRINSIC_PKHBT_FAIL\n");
+600001fa:	4824      	ldr	r0, [pc, #144]	@ (6000028c <main+0x138>)
+600001fc:	f7ff ff74 	bl	600000e8 <eos_s3_uart_puts>
+    if (!smlad_pass) eos_s3_uart_puts("INTRINSIC_SMLAD_FAIL\n");
+60000200:	2e17      	cmp	r6, #23
+60000202:	d0d0      	beq.n	600001a6 <main+0x52>
+60000204:	e7db      	b.n	600001be <main+0x6a>
+    eos_s3_uart_init();
+60000206:	f7ff ff51 	bl	600000ac <eos_s3_uart_init>
+    if (!sxtb16_ror8_pass) { eos_s3_uart_puts("SXTB16_ROR8_VALUE="); put_hex32(sxtb16_ror8_result); }
+6000020a:	4819      	ldr	r0, [pc, #100]	@ (60000270 <main+0x11c>)
+6000020c:	f7ff ff6c 	bl	600000e8 <eos_s3_uart_puts>
+60000210:	4620      	mov	r0, r4
+60000212:	f7ff ff85 	bl	60000120 <put_hex32>
+    if (!pkhbt_pass) { eos_s3_uart_puts("PKHBT_VALUE="); put_hex32(pkhbt_result); }
+60000216:	4b17      	ldr	r3, [pc, #92]	@ (60000274 <main+0x120>)
+60000218:	429d      	cmp	r5, r3
+6000021a:	d0bf      	beq.n	6000019c <main+0x48>
+6000021c:	481a      	ldr	r0, [pc, #104]	@ (60000288 <main+0x134>)
+6000021e:	f7ff ff63 	bl	600000e8 <eos_s3_uart_puts>
+60000222:	4628      	mov	r0, r5
+60000224:	f7ff ff7c 	bl	60000120 <put_hex32>
+    if (!sxtb16_pass) eos_s3_uart_puts("INTRINSIC_SXTB16_FAIL\n");
+60000228:	e7e4      	b.n	600001f4 <main+0xa0>
+    if (!pkhbt_pass) { eos_s3_uart_puts("PKHBT_VALUE="); put_hex32(pkhbt_result); }
+6000022a:	4817      	ldr	r0, [pc, #92]	@ (60000288 <main+0x134>)
+6000022c:	f7ff ff5c 	bl	600000e8 <eos_s3_uart_puts>
+60000230:	4628      	mov	r0, r5
+60000232:	f7ff ff75 	bl	60000120 <put_hex32>
+    if (!sxtb16_pass) eos_s3_uart_puts("INTRINSIC_SXTB16_FAIL\n");
+60000236:	4810      	ldr	r0, [pc, #64]	@ (60000278 <main+0x124>)
+60000238:	f7ff ff56 	bl	600000e8 <eos_s3_uart_puts>
+    if (!sxtb16_ror8_pass) eos_s3_uart_puts("INTRINSIC_SXTB16_ROR8_FAIL\n");
+6000023c:	e7dd      	b.n	600001fa <main+0xa6>
+    uint32_t pass = sxtb16_pass && sxtb16_ror8_pass && pkhbt_pass && smlad_pass;
+6000023e:	2e17      	cmp	r6, #23
+60000240:	d005      	beq.n	6000024e <main+0xfa>
+    eos_s3_uart_init();
+60000242:	f7ff ff33 	bl	600000ac <eos_s3_uart_init>
+    if (!smlad_pass) eos_s3_uart_puts("INTRINSIC_SMLAD_FAIL\n");
+60000246:	480f      	ldr	r0, [pc, #60]	@ (60000284 <main+0x130>)
+60000248:	f7ff ff4e 	bl	600000e8 <eos_s3_uart_puts>
+    eos_s3_uart_puts(pass ? "INTRINSIC_KNOWN_ANSWER_PASS\n" : "INTRINSIC_KNOWN_ANSWER_FAIL\n");
+6000024c:	e7ab      	b.n	600001a6 <main+0x52>
+    eos_s3_uart_init();
+6000024e:	f7ff ff2d 	bl	600000ac <eos_s3_uart_init>
+    eos_s3_uart_puts(pass ? "INTRINSIC_KNOWN_ANSWER_PASS\n" : "INTRINSIC_KNOWN_ANSWER_FAIL\n");
+60000252:	480f      	ldr	r0, [pc, #60]	@ (60000290 <main+0x13c>)
+60000254:	e7a8      	b.n	600001a8 <main+0x54>
+60000256:	bf00      	nop
+60000258:	0080ff7f 	.word	0x0080ff7f
+6000025c:	aaaa1234 	.word	0xaaaa1234
+60000260:	5678beef 	.word	0x5678beef
+60000264:	0003fffe 	.word	0x0003fffe
+60000268:	0004fffd 	.word	0x0004fffd
+6000026c:	ff80007f 	.word	0xff80007f
+60000270:	60000300 	.word	0x60000300
+60000274:	beef1234 	.word	0xbeef1234
+60000278:	6000033c 	.word	0x6000033c
+6000027c:	60000354 	.word	0x60000354
+60000280:	600002e0 	.word	0x600002e0
+60000284:	60000324 	.word	0x60000324
+60000288:	60000314 	.word	0x60000314
+6000028c:	60000370 	.word	0x60000370
+60000290:	600002c0 	.word	0x600002c0
+
+60000294 <memset>:
+60000294:	4402      	add	r2, r0
+60000296:	4603      	mov	r3, r0
+60000298:	4293      	cmp	r3, r2
+6000029a:	d100      	bne.n	6000029e <memset+0xa>
+6000029c:	4770      	bx	lr
+6000029e:	f803 1b01 	strb.w	r1, [r3], #1
+600002a2:	e7f9      	b.n	60000298 <memset+0x4>
+
+600002a4 <memcpy>:
+600002a4:	440a      	add	r2, r1
+600002a6:	4291      	cmp	r1, r2
+600002a8:	f100 33ff 	add.w	r3, r0, #4294967295	@ 0xffffffff
+600002ac:	d100      	bne.n	600002b0 <memcpy+0xc>
+600002ae:	4770      	bx	lr
+600002b0:	b510      	push	{r4, lr}
+600002b2:	f811 4b01 	ldrb.w	r4, [r1], #1
+600002b6:	f803 4f01 	strb.w	r4, [r3, #1]!
+600002ba:	4291      	cmp	r1, r2
+600002bc:	d1f9      	bne.n	600002b2 <memcpy+0xe>
+600002be:	bd10      	pop	{r4, pc}
+600002c0:	52544e49 	.word	0x52544e49
+600002c4:	49534e49 	.word	0x49534e49
+600002c8:	4e4b5f43 	.word	0x4e4b5f43
+600002cc:	5f4e574f 	.word	0x5f4e574f
+600002d0:	57534e41 	.word	0x57534e41
+600002d4:	505f5245 	.word	0x505f5245
+600002d8:	0a535341 	.word	0x0a535341
+600002dc:	00000000 	.word	0x00000000
+600002e0:	52544e49 	.word	0x52544e49
+600002e4:	49534e49 	.word	0x49534e49
+600002e8:	4e4b5f43 	.word	0x4e4b5f43
+600002ec:	5f4e574f 	.word	0x5f4e574f
+600002f0:	57534e41 	.word	0x57534e41
+600002f4:	465f5245 	.word	0x465f5245
+600002f8:	0a4c4941 	.word	0x0a4c4941
+600002fc:	00000000 	.word	0x00000000
+60000300:	42545853 	.word	0x42545853
+60000304:	525f3631 	.word	0x525f3631
+60000308:	5f38524f 	.word	0x5f38524f
+6000030c:	554c4156 	.word	0x554c4156
+60000310:	00003d45 	.word	0x00003d45
+60000314:	42484b50 	.word	0x42484b50
+60000318:	41565f54 	.word	0x41565f54
+6000031c:	3d45554c 	.word	0x3d45554c
+60000320:	00000000 	.word	0x00000000
+60000324:	52544e49 	.word	0x52544e49
+60000328:	49534e49 	.word	0x49534e49
+6000032c:	4d535f43 	.word	0x4d535f43
+60000330:	5f44414c 	.word	0x5f44414c
+60000334:	4c494146 	.word	0x4c494146
+60000338:	0000000a 	.word	0x0000000a
+6000033c:	52544e49 	.word	0x52544e49
+60000340:	49534e49 	.word	0x49534e49
+60000344:	58535f43 	.word	0x58535f43
+60000348:	36314254 	.word	0x36314254
+6000034c:	4941465f 	.word	0x4941465f
+60000350:	00000a4c 	.word	0x00000a4c
+60000354:	52544e49 	.word	0x52544e49
+60000358:	49534e49 	.word	0x49534e49
+6000035c:	58535f43 	.word	0x58535f43
+60000360:	36314254 	.word	0x36314254
+60000364:	524f525f 	.word	0x524f525f
+60000368:	41465f38 	.word	0x41465f38
+6000036c:	000a4c49 	.word	0x000a4c49
+60000370:	52544e49 	.word	0x52544e49
+60000374:	49534e49 	.word	0x49534e49
+60000378:	4b505f43 	.word	0x4b505f43
+6000037c:	5f544248 	.word	0x5f544248
+60000380:	4c494146 	.word	0x4c494146
+60000384:	0000000a 	.word	0x0000000a
+
+60000388 <digits.0>:
+60000388:	33323130 37363534 62613938 66656463     0123456789abcdef
+60000398:	00000000                                ....

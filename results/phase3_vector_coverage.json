@@ -1,0 +1,317 @@
+{
+  "label": "Analytical",
+  "status": "PASS",
+  "source": "results/golden_vectors.json",
+  "vector_count": 30,
+  "required_cases": {
+    "K=9 padded to 12": true,
+    "K=27 padded to 28": true,
+    "pointwise length": true,
+    "K=1024": true,
+    "edge patterns": true,
+    "real model weights": true
+  },
+  "missing_cases": [],
+  "vectors": [
+    {
+      "vector_index": 0,
+      "workload": "stem",
+      "layer": "conv_stem",
+      "K": 27,
+      "content_type": "all -32 signed weights",
+      "packed_code_count": 28,
+      "padding_codes": 1,
+      "padding_included": true
+    },
+    {
+      "vector_index": 1,
+      "workload": "stem",
+      "layer": "conv_stem",
+      "K": 27,
+      "content_type": "all 31 signed weights",
+      "packed_code_count": 28,
+      "padding_codes": 1,
+      "padding_included": true
+    },
+    {
+      "vector_index": 2,
+      "workload": "stem",
+      "layer": "conv_stem",
+      "K": 27,
+      "content_type": "alternating edge pattern",
+      "packed_code_count": 28,
+      "padding_codes": 1,
+      "padding_included": true
+    },
+    {
+      "vector_index": 3,
+      "workload": "stem",
+      "layer": "conv_stem",
+      "K": 27,
+      "content_type": "random seed 20261001",
+      "packed_code_count": 28,
+      "padding_codes": 1,
+      "padding_included": true
+    },
+    {
+      "vector_index": 4,
+      "workload": "stem",
+      "layer": "conv_stem",
+      "K": 27,
+      "content_type": "real model layer/filter weights with random activations",
+      "packed_code_count": 28,
+      "padding_codes": 1,
+      "padding_included": true
+    },
+    {
+      "vector_index": 5,
+      "workload": "depthwise",
+      "layer": "blocks.0.0.conv_dw",
+      "K": 9,
+      "content_type": "all -32 signed weights",
+      "packed_code_count": 12,
+      "padding_codes": 3,
+      "padding_included": true
+    },
+    {
+      "vector_index": 6,
+      "workload": "depthwise",
+      "layer": "blocks.0.0.conv_dw",
+      "K": 9,
+      "content_type": "all 31 signed weights",
+      "packed_code_count": 12,
+      "padding_codes": 3,
+      "padding_included": true
+    },
+    {
+      "vector_index": 7,
+      "workload": "depthwise",
+      "layer": "blocks.0.0.conv_dw",
+      "K": 9,
+      "content_type": "alternating edge pattern",
+      "packed_code_count": 12,
+      "padding_codes": 3,
+      "padding_included": true
+    },
+    {
+      "vector_index": 8,
+      "workload": "depthwise",
+      "layer": "blocks.0.0.conv_dw",
+      "K": 9,
+      "content_type": "random seed 20261001",
+      "packed_code_count": 12,
+      "padding_codes": 3,
+      "padding_included": true
+    },
+    {
+      "vector_index": 9,
+      "workload": "depthwise",
+      "layer": "blocks.0.0.conv_dw",
+      "K": 9,
+      "content_type": "real model layer/filter weights with random activations",
+      "packed_code_count": 12,
+      "padding_codes": 3,
+      "padding_included": true
+    },
+    {
+      "vector_index": 10,
+      "workload": "pointwise_small",
+      "layer": "blocks.0.0.conv_pw",
+      "K": 32,
+      "content_type": "all -32 signed weights",
+      "packed_code_count": 32,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 11,
+      "workload": "pointwise_small",
+      "layer": "blocks.0.0.conv_pw",
+      "K": 32,
+      "content_type": "all 31 signed weights",
+      "packed_code_count": 32,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 12,
+      "workload": "pointwise_small",
+      "layer": "blocks.0.0.conv_pw",
+      "K": 32,
+      "content_type": "alternating edge pattern",
+      "packed_code_count": 32,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 13,
+      "workload": "pointwise_small",
+      "layer": "blocks.0.0.conv_pw",
+      "K": 32,
+      "content_type": "random seed 20261001",
+      "packed_code_count": 32,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 14,
+      "workload": "pointwise_small",
+      "layer": "blocks.0.0.conv_pw",
+      "K": 32,
+      "content_type": "real model layer/filter weights with random activations",
+      "packed_code_count": 32,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 15,
+      "workload": "pointwise_medium",
+      "layer": "blocks.3.1.conv_pw",
+      "K": 512,
+      "content_type": "all -32 signed weights",
+      "packed_code_count": 512,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 16,
+      "workload": "pointwise_medium",
+      "layer": "blocks.3.1.conv_pw",
+      "K": 512,
+      "content_type": "all 31 signed weights",
+      "packed_code_count": 512,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 17,
+      "workload": "pointwise_medium",
+      "layer": "blocks.3.1.conv_pw",
+      "K": 512,
+      "content_type": "alternating edge pattern",
+      "packed_code_count": 512,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 18,
+      "workload": "pointwise_medium",
+      "layer": "blocks.3.1.conv_pw",
+      "K": 512,
+      "content_type": "random seed 20261001",
+      "packed_code_count": 512,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 19,
+      "workload": "pointwise_medium",
+      "layer": "blocks.3.1.conv_pw",
+      "K": 512,
+      "content_type": "real model layer/filter weights with random activations",
+      "packed_code_count": 512,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 20,
+      "workload": "pointwise_large",
+      "layer": "blocks.4.1.conv_pw",
+      "K": 1024,
+      "content_type": "all -32 signed weights",
+      "packed_code_count": 1024,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 21,
+      "workload": "pointwise_large",
+      "layer": "blocks.4.1.conv_pw",
+      "K": 1024,
+      "content_type": "all 31 signed weights",
+      "packed_code_count": 1024,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 22,
+      "workload": "pointwise_large",
+      "layer": "blocks.4.1.conv_pw",
+      "K": 1024,
+      "content_type": "alternating edge pattern",
+      "packed_code_count": 1024,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 23,
+      "workload": "pointwise_large",
+      "layer": "blocks.4.1.conv_pw",
+      "K": 1024,
+      "content_type": "random seed 20261001",
+      "packed_code_count": 1024,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 24,
+      "workload": "pointwise_large",
+      "layer": "blocks.4.1.conv_pw",
+      "K": 1024,
+      "content_type": "real model layer/filter weights with random activations",
+      "packed_code_count": 1024,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 25,
+      "workload": "fc",
+      "layer": "classifier",
+      "K": 1024,
+      "content_type": "all -32 signed weights",
+      "packed_code_count": 1024,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 26,
+      "workload": "fc",
+      "layer": "classifier",
+      "K": 1024,
+      "content_type": "all 31 signed weights",
+      "packed_code_count": 1024,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 27,
+      "workload": "fc",
+      "layer": "classifier",
+      "K": 1024,
+      "content_type": "alternating edge pattern",
+      "packed_code_count": 1024,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 28,
+      "workload": "fc",
+      "layer": "classifier",
+      "K": 1024,
+      "content_type": "random seed 20261001",
+      "packed_code_count": 1024,
+      "padding_codes": 0,
+      "padding_included": true
+    },
+    {
+      "vector_index": 29,
+      "workload": "fc",
+      "layer": "classifier",
+      "K": 1024,
+      "content_type": "real model layer/filter weights with random activations",
+      "packed_code_count": 1024,
+      "padding_codes": 0,
+      "padding_included": true
+    }
+  ]
+}

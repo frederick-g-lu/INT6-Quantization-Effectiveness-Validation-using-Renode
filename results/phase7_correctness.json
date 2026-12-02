@@ -1,0 +1,20 @@
+{
+  "label": "Modeled",
+  "status": "NOT RUN",
+  "configuration": {
+    "width_multiplier": 0.25,
+    "input_size": 128
+  },
+  "model_hash": "UNKNOWN",
+  "input_hashes": "UNKNOWN",
+  "output_hashes": "UNKNOWN",
+  "reason": [
+    "Selected model artifact is absent: tflm_project/tflite_v1/mobilenet_v1_0.25_width_128.tflite",
+    "Selected firmware ELF is absent: tflm_project/mobilenet_v1_0.25_width_128_renode.elf",
+    "Reference inference packages are unavailable: tensorflow, tflite_runtime, onnxruntime, and torch.",
+    "Existing Renode scripts target archived full-width artifacts and were not substituted."
+  ],
+  "timing_claim": "NOT RUN; Phase 7 correctness only and no timing evidence",
+  "renode_status": "NOT RUN",
+  "reference_status": "NOT RUN"
+}

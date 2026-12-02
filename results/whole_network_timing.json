@@ -1,0 +1,29 @@
+{
+  "label": "Analytical",
+  "status": "PENDING_SOURCE",
+  "input_size": 128,
+  "widths": {
+    "0.25": {
+      "status": "PENDING_SOURCE",
+      "layer_count_in_manifest": 28,
+      "whole_network_latency": "PENDING_SOURCE",
+      "whole_network_energy_1v": "PENDING_SOURCE",
+      "whole_network_energy_1v1": "PENDING_SOURCE"
+    },
+    "0.5": {
+      "status": "PENDING_SOURCE",
+      "layer_count_in_manifest": 28,
+      "whole_network_latency": "PENDING_SOURCE",
+      "whole_network_energy_1v": "PENDING_SOURCE",
+      "whole_network_energy_1v1": "PENDING_SOURCE"
+    },
+    "1.0": {
+      "status": "PENDING_SOURCE",
+      "layer_count_in_manifest": 28,
+      "whole_network_latency": "PENDING_SOURCE",
+      "whole_network_energy_1v": "PENDING_SOURCE",
+      "whole_network_energy_1v1": "PENDING_SOURCE"
+    }
+  },
+  "reason": "Only sourced parameters may be summed; complete activation spatial MAC totals are absent from the manifest and CPU cycle totals remain incomplete."
+}

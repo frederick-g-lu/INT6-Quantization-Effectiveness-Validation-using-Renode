@@ -1,0 +1,27 @@
+Source note for the README use-case discussion
+
+QuickLogic, “The Rise of Hearables and 8 Challenges the Industry Must
+Overcome: Implementing Hands-free, Voice Wake-Word Control for TWS Earbuds.”
+Vendor whitepaper, 7 pages.
+PDF: https://www.quicklogic.com/wp-content/uploads/2024/11/QL-TWS-Whitepaper-August-14.pdf
+
+Relevant content (paraphrased): pp. 1–3 discuss hands-free wake-word control
+for TWS earbuds, including noisy environments, tight battery capacity, and
+limited PCB space. pp. 4–6 describe the EOS S3 platform’s always-on sound
+detection/audio path, M4 wake-up, configurable FPGA, and a vendor-stated
+always-on listening figure. This whitepaper is used only to motivate an
+application scenario. It is vendor-authored product material, not independent
+empirical evidence for INT6 inference, FPGA bridge latency, or energy savings
+from the proposed accelerator.
+
+QuickLogic, EOS S3 Ultra Low Power multicore MCU datasheet, distributed PDF
+header Version 3.3f; §6.3.2–6.3.3, printed pp. 64–65 (the page footer retains
+an older 3.3e string).
+PDF: https://www.quicklogic.com/wp-content/uploads/2024/11/QL-EOS-S3-Ultra-Low-Power-multicore-MCU-Datasheet-2020.pdf
+
+Section 6.3.2 describes the 32-bit asynchronous AHB-to-Wishbone bridge and
+states that fabric IP cannot initiate direct transfers to the platform.
+Section 6.3.3 describes SDMA as the platform-level route for moving blocks
+between M4-F memory and fabric IP, with interrupt notification on completion.
+These constraints motivate block staging/batching in the proposed audio
+workload; they do not establish measured throughput or energy.

@@ -1,0 +1,187 @@
+# Phase 5 cost table. Null values are deliberate: no independent source exists yet.
+cpu:
+  instruction_class_cycles:
+    value: null
+    unit: cycles per instruction class
+    status: SOURCED_PARTIAL
+    source: "docs/sources/DDI0439B_cortex_m4_r0p0_trm.pdf, Table 3-1, §3.3.1, printed page 3-4; transcription: docs/sources/arm-cortex-m4-trm-timing.txt"
+    zero_wait_state: true
+    quote: "These cycle counts assume a zero-wait-state system."
+    quoted_classes: "MOV/ADD/SUB/logic/shift/reverse = 1; MUL/MLA/MLS = 1; load/store = 2b"
+    unquoted_classes_remain_null: "branch and any class without a quoted row"
+  sram_load_cycles:
+    value: 2
+    unit: cycles per load
+    qualifier: b; neighboring load/store operations may pipeline
+    status: SOURCED
+    source: "docs/sources/DDI0439B_cortex_m4_r0p0_trm.pdf, Table 3-1, §3.3.1, printed page 3-4; transcription: docs/sources/arm-cortex-m4-trm-timing.txt"
+    quote: "LDR, LDRH, LDRB, LDRSH, LDRSB | 2b"
+  sram_store_cycles:
+    value: 2
+    unit: cycles per store
+    qualifier: b; neighboring load/store operations may pipeline
+    status: SOURCED
+    source: "docs/sources/DDI0439B_cortex_m4_r0p0_trm.pdf, Table 3-1, §3.3.1, printed page 3-4; transcription: docs/sources/arm-cortex-m4-trm-timing.txt"
+    quote: "STR, STRH, STRB | 2b"
+  move_cycles:
+    value: 1
+    unit: cycles per instruction
+    status: SOURCED
+    source: "docs/sources/DDI0439B_cortex_m4_r0p0_trm.pdf, Table 3-1, §3.3.1, printed page 3-4; transcription: docs/sources/arm-cortex-m4-trm-timing.txt"
+    quote: "MOV Rd, <op2> | 1"
+  multiply_accumulate_cycles:
+    value: 1
+    unit: cycles per instruction
+    status: SOURCED
+    source: docs/sources/arm-cortex-m4-trm-timing.txt, Table 3-1, §3.3.1, printed page 3-4
+    quote: "MLA Rd, Rn, Rm | 1"
+  branch_cycles:
+    value: null
+    unit: cycles per branch
+    status: SOURCE_NEEDED
+    source: null
+  clock_hz:
+    value: null
+    unit: Hz
+    status: ASSUMPTION_SOURCE_NEEDED
+    source: null
+bridge:
+  write_cycles:
+    value: null
+    unit: cycles per bridge write
+    status: ASSUMPTION_SOURCE_NEEDED
+    source: docs/OPEN_QUESTIONS.md
+  read_cycles:
+    value: null
+    unit: cycles per bridge read
+    status: ASSUMPTION_SOURCE_NEEDED
+    source: docs/OPEN_QUESTIONS.md
+  poll_interval_cycles:
+    value: null
+    unit: cycles
+    status: ASSUMPTION_SOURCE_NEEDED
+    source: docs/OPEN_QUESTIONS.md
+  wishbone_clock_hz:
+    value: 10000000
+    unit: Hz
+    status: SOURCED_UNVERIFIED
+    source: "User summary attributing the EOS S3 TRM r1.01a clock table; TRM file is not saved in docs/sources/; datasheet PDF is unreadable; transcription: docs/sources/eos-s3-bridge-wishbone.txt"
+    quote: "AHB2WB for FPGA | 10 MHz | C40"
+    verification_note: "The 10 MHz C40 limit is unverified against the damaged/unavailable source PDFs."
+  firmware_c40_hz:
+    value: null
+    unit: Hz
+    status: UNKNOWN
+    source: null
+    note: "Firmware-configured C40 is not established."
+  minimum_access_time_seconds:
+    value: 0.0000001
+    unit: seconds
+    label: Analytical
+    status: SOURCED_UNVERIFIED
+    source: "User summary attributing the EOS S3 TRM r1.01a clock table; TRM file is not saved in docs/sources/; datasheet PDF is unreadable; transcription: docs/sources/eos-s3-bridge-wishbone.txt"
+    arithmetic: T_WB_min = 1 / 10 MHz = 100 ns
+    interpretation: "Lower bound on one fabric access, valid only if configured C40 <= 10 MHz and the bridge needs >= 1 Wishbone cycle per access."
+fabric:
+  clock_hz:
+    value: null
+    unit: Hz
+    status: ASSUMPTION_SOURCE_NEEDED
+    source: docs/OPEN_QUESTIONS.md
+  cycles_per_group:
+    value: 1
+    unit: cycles per accepted group
+    status: RTL_SIMULATED
+    source: tflm_project/results_v1/int6_dot_product_experiment.md
+setup:
+  call_setup_cycles:
+    value: null
+    unit: cycles per call
+    status: ASSUMPTION_SOURCE_NEEDED
+    source: null
+energy:
+  m4_coremark_current_1v_80mhz:
+    value: 75
+    unit: uA/MHz
+    label: Measured
+    status: SOURCED
+    source: docs/sources/eos_s3_datasheet_v3.3d_p108-109.txt, Table 49, page 109
+    note: Typical measured reference-board value; CoreMark instruction mix, not this project's kernels.
+  m4_coremark_current_1v1_80mhz:
+    value: 84
+    unit: uA/MHz
+    label: Measured
+    status: SOURCED
+    source: docs/sources/eos_s3_datasheet_v3.3d_p108-109.txt, Table 49, page 109
+    note: Typical measured reference-board value; CoreMark instruction mix, not this project's kernels.
+  m4_coremark_current_1v_40mhz:
+    value: 77
+    unit: uA/MHz
+    label: Measured
+    status: SOURCED
+    source: docs/sources/eos_s3_datasheet_v3.3d_p108-109.txt, Table 49, page 109
+    note: Typical measured reference-board value; CoreMark instruction mix, not this project's kernels.
+  m4_coremark_current_1v1_40mhz:
+    value: 86
+    unit: uA/MHz
+    label: Measured
+    status: SOURCED
+    source: docs/sources/eos_s3_datasheet_v3.3d_p108-109.txt, Table 49, page 109
+    note: Typical measured reference-board value; CoreMark instruction mix, not this project's kernels.
+  m4f_power_1v:
+    value: 75
+    unit: uW/MHz
+    label: Measured
+    status: SOURCED
+    source: docs/sources/eos_s3_datasheet_v3.3d_p108-109.txt, Table 50, page 109
+    note: Typical measured reference-board value; CoreMark instruction mix, not this project's kernels.
+  avdd_1v8_coremark_hsoc_20mhz:
+    value: 31
+    unit: uW
+    label: Measured
+    status: SOURCED
+    source: docs/sources/eos_s3_datasheet_v3.3d_p108-109.txt, Table 47, page 108
+    note: CoreMark with HSOSC at 20 MHz; separate AVDD 1.8 V term.
+  derived_cpu_cycle_energy_1v:
+    value: 75
+    unit: pJ/cycle
+    label: Analytical
+    status: DERIVED
+    source: config/cost_model.yaml and docs/sources/eos_s3_datasheet_v3.3d_p108-109.txt, Table 49, page 109
+    arithmetic: 75 uA/MHz x 1.0 V = 75 pJ/cycle
+  derived_cpu_cycle_energy_1v1:
+    value: 92.4
+    unit: pJ/cycle
+    label: Analytical
+    status: DERIVED
+    source: config/cost_model.yaml and docs/sources/eos_s3_datasheet_v3.3d_p108-109.txt, Table 49, page 109
+    arithmetic: 84 uA/MHz x 1.1 V = 92.4 pJ/cycle
+  fabric_dynamic_energy_per_cycle:
+    value: null
+    unit: energy per fabric cycle
+    label: Assumption
+    status: NEEDS_HUMAN_SOURCE
+    source: null
+  bus_transfer_energy:
+    value: null
+    unit: energy per bus transfer
+    label: Assumption
+    status: NEEDS_HUMAN_SOURCE
+    source: null
+  cpu_stall_power_fraction_phi:
+    value: null
+    unit: fraction
+    label: Assumption
+    status: NEEDS_HUMAN_SOURCE
+    source: null
+  flash_read_energy:
+    value: null
+    unit: energy per flash read
+    label: Assumption
+    status: NEEDS_HUMAN_SOURCE
+    source: null
+sweeps:
+  bridge_write_cycles: {range: null, status: NOT RUN, justification: No sourced bridge latency or justified range}
+  bridge_read_cycles: {range: null, status: NOT RUN, justification: No sourced bridge latency or justified range}
+  fabric_clock_hz: {range: null, status: NOT RUN, justification: No sourced fabric clock}
+  cpu_wait_states: {range: null, status: NOT RUN, justification: No sourced CPU wait-state range}

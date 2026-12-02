@@ -1,0 +1,20 @@
+{
+  "label": "Analytical",
+  "status": "PENDING_SOURCE",
+  "arm": "S3",
+  "f_cpu_used_hz": null,
+  "t_min_seconds": 1e-07,
+  "n_access_per_group": null,
+  "verified_driver_accesses_per_call": 8,
+  "disassembly_instruction_count_total": "PENDING_SOURCE",
+  "cpu_cycles_per_group": null,
+  "break_even_f_cpu_hz": null,
+  "formula": "f_cpu = cycles_cpu_per_group / (n_access_per_group x t_min)",
+  "reason": "Provide t_min_seconds and CPU cycles per group from sourced timing evidence.",
+  "firmware_renode_clock_requirement": "The f_cpu used in firmware/Renode configuration must be reported with every result.",
+  "source_files": [
+    "results/bus_ops.json",
+    "results/cpu_cycles.json",
+    "t_min is PENDING_SOURCE unless supplied from docs/sources/"
+  ]
+}

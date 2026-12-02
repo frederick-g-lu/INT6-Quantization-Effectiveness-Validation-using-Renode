@@ -1,0 +1,209 @@
+{
+  "canonical_hardware_format": "24-bit: w0[5:0], w1[11:6], w2[17:12], w3[23:18]; little-endian bytes",
+  "selected_format_bits": 24,
+  "number_of_quantized_layers": 28,
+  "total_int6_codes": 4209088,
+  "total_packed_bytes": 3156816,
+  "total_hex_words": 1052272,
+  "padding_codes": 0,
+  "padding_bits": 0,
+  "sha256_raw_codes": "02933cdc5fa3653df9eba8913f8660f00b06fc7e206a6e720022b1197d93e4a8",
+  "word_mapping": [
+    {
+      "layer_index": 0,
+      "name": "conv_stem",
+      "first_code_index": 0,
+      "num_elements": 864,
+      "first_hex_word": 0
+    },
+    {
+      "layer_index": 1,
+      "name": "blocks.0.0.conv_dw",
+      "first_code_index": 864,
+      "num_elements": 288,
+      "first_hex_word": 216
+    },
+    {
+      "layer_index": 2,
+      "name": "blocks.0.0.conv_pw",
+      "first_code_index": 1152,
+      "num_elements": 2048,
+      "first_hex_word": 288
+    },
+    {
+      "layer_index": 3,
+      "name": "blocks.1.0.conv_dw",
+      "first_code_index": 3200,
+      "num_elements": 576,
+      "first_hex_word": 800
+    },
+    {
+      "layer_index": 4,
+      "name": "blocks.1.0.conv_pw",
+      "first_code_index": 3776,
+      "num_elements": 8192,
+      "first_hex_word": 944
+    },
+    {
+      "layer_index": 5,
+      "name": "blocks.1.1.conv_dw",
+      "first_code_index": 11968,
+      "num_elements": 1152,
+      "first_hex_word": 2992
+    },
+    {
+      "layer_index": 6,
+      "name": "blocks.1.1.conv_pw",
+      "first_code_index": 13120,
+      "num_elements": 16384,
+      "first_hex_word": 3280
+    },
+    {
+      "layer_index": 7,
+      "name": "blocks.2.0.conv_dw",
+      "first_code_index": 29504,
+      "num_elements": 1152,
+      "first_hex_word": 7376
+    },
+    {
+      "layer_index": 8,
+      "name": "blocks.2.0.conv_pw",
+      "first_code_index": 30656,
+      "num_elements": 32768,
+      "first_hex_word": 7664
+    },
+    {
+      "layer_index": 9,
+      "name": "blocks.2.1.conv_dw",
+      "first_code_index": 63424,
+      "num_elements": 2304,
+      "first_hex_word": 15856
+    },
+    {
+      "layer_index": 10,
+      "name": "blocks.2.1.conv_pw",
+      "first_code_index": 65728,
+      "num_elements": 65536,
+      "first_hex_word": 16432
+    },
+    {
+      "layer_index": 11,
+      "name": "blocks.3.0.conv_dw",
+      "first_code_index": 131264,
+      "num_elements": 2304,
+      "first_hex_word": 32816
+    },
+    {
+      "layer_index": 12,
+      "name": "blocks.3.0.conv_pw",
+      "first_code_index": 133568,
+      "num_elements": 131072,
+      "first_hex_word": 33392
+    },
+    {
+      "layer_index": 13,
+      "name": "blocks.3.1.conv_dw",
+      "first_code_index": 264640,
+      "num_elements": 4608,
+      "first_hex_word": 66160
+    },
+    {
+      "layer_index": 14,
+      "name": "blocks.3.1.conv_pw",
+      "first_code_index": 269248,
+      "num_elements": 262144,
+      "first_hex_word": 67312
+    },
+    {
+      "layer_index": 15,
+      "name": "blocks.3.2.conv_dw",
+      "first_code_index": 531392,
+      "num_elements": 4608,
+      "first_hex_word": 132848
+    },
+    {
+      "layer_index": 16,
+      "name": "blocks.3.2.conv_pw",
+      "first_code_index": 536000,
+      "num_elements": 262144,
+      "first_hex_word": 134000
+    },
+    {
+      "layer_index": 17,
+      "name": "blocks.3.3.conv_dw",
+      "first_code_index": 798144,
+      "num_elements": 4608,
+      "first_hex_word": 199536
+    },
+    {
+      "layer_index": 18,
+      "name": "blocks.3.3.conv_pw",
+      "first_code_index": 802752,
+      "num_elements": 262144,
+      "first_hex_word": 200688
+    },
+    {
+      "layer_index": 19,
+      "name": "blocks.3.4.conv_dw",
+      "first_code_index": 1064896,
+      "num_elements": 4608,
+      "first_hex_word": 266224
+    },
+    {
+      "layer_index": 20,
+      "name": "blocks.3.4.conv_pw",
+      "first_code_index": 1069504,
+      "num_elements": 262144,
+      "first_hex_word": 267376
+    },
+    {
+      "layer_index": 21,
+      "name": "blocks.3.5.conv_dw",
+      "first_code_index": 1331648,
+      "num_elements": 4608,
+      "first_hex_word": 332912
+    },
+    {
+      "layer_index": 22,
+      "name": "blocks.3.5.conv_pw",
+      "first_code_index": 1336256,
+      "num_elements": 262144,
+      "first_hex_word": 334064
+    },
+    {
+      "layer_index": 23,
+      "name": "blocks.4.0.conv_dw",
+      "first_code_index": 1598400,
+      "num_elements": 4608,
+      "first_hex_word": 399600
+    },
+    {
+      "layer_index": 24,
+      "name": "blocks.4.0.conv_pw",
+      "first_code_index": 1603008,
+      "num_elements": 524288,
+      "first_hex_word": 400752
+    },
+    {
+      "layer_index": 25,
+      "name": "blocks.4.1.conv_dw",
+      "first_code_index": 2127296,
+      "num_elements": 9216,
+      "first_hex_word": 531824
+    },
+    {
+      "layer_index": 26,
+      "name": "blocks.4.1.conv_pw",
+      "first_code_index": 2136512,
+      "num_elements": 1048576,
+      "first_hex_word": 534128
+    },
+    {
+      "layer_index": 27,
+      "name": "classifier",
+      "first_code_index": 3185088,
+      "num_elements": 1024000,
+      "first_hex_word": 796272
+    }
+  ]
+}

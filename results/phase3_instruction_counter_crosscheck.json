@@ -1,0 +1,300 @@
+{
+  "label": "Modeled",
+  "status": "UNRESOLVED",
+  "counter_command": "sysbus.cpu ExecutedInstructions",
+  "interpretation": "instruction counts, not cycles",
+  "comparisons": {
+    "S0": {
+      "status": "PASS",
+      "runs": {
+        "4": {
+          "c_R1": 810,
+          "c_R2": 5820,
+          "per_call": 50.1
+        },
+        "40": {
+          "c_R1": 2980,
+          "c_R2": 29590,
+          "per_call": 266.1
+        }
+      },
+      "expected_disassembly_instructions_per_group": 24,
+      "measured_instructions_per_group": 24.000000000000004,
+      "percentage_difference": 1.4802973661668752e-14
+    },
+    "S1": {
+      "status": "UNRESOLVED_OVER_5_PERCENT",
+      "runs": {
+        "4": {
+          "c_R1": 1340,
+          "c_R2": 11650,
+          "per_call": 103.1
+        },
+        "40": {
+          "c_R1": 8820,
+          "c_R2": 93830,
+          "per_call": 850.1
+        }
+      },
+      "expected_disassembly_instructions_per_group": 55,
+      "measured_instructions_per_group": 83.0,
+      "percentage_difference": 50.90909090909091
+    },
+    "S1_pkhbt": {
+      "status": "PASS",
+      "runs": {
+        "4": {
+          "c_R1": 870,
+          "c_R2": 5880,
+          "per_call": 50.1
+        },
+        "40": {
+          "c_R1": 3670,
+          "c_R2": 36580,
+          "per_call": 329.1
+        }
+      },
+      "expected_disassembly_instructions_per_group": 31,
+      "measured_instructions_per_group": 31.0,
+      "percentage_difference": 0.0
+    },
+    "S1b": {
+      "status": "PASS",
+      "runs": {
+        "4": {
+          "c_R1": 1380,
+          "c_R2": 11990,
+          "per_call": 106.1
+        },
+        "40": {
+          "c_R1": 9310,
+          "c_R2": 99120,
+          "per_call": 898.1
+        }
+      },
+      "expected_disassembly_instructions_per_group": 88,
+      "measured_instructions_per_group": 88.0,
+      "percentage_difference": 0.0
+    },
+    "unpack": {
+      "status": "PASS",
+      "runs": {
+        "4": {
+          "c_R1": 1549,
+          "c_R2": 11159,
+          "per_call": 96.1
+        },
+        "40": {
+          "c_R1": 9119,
+          "c_R2": 94329,
+          "per_call": 852.1
+        }
+      },
+      "expected_disassembly_instructions_per_group": 84,
+      "measured_instructions_per_group": 84.0,
+      "percentage_difference": 0.0
+    }
+  },
+  "raw_runs": [
+    {
+      "arm": "S0",
+      "N": 4,
+      "repeats": 10,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_S0_N4_R10.elf",
+      "marker": "COUNTER_S0_N4_R10_DONE",
+      "executed_instructions": 810,
+      "log": "results/logs/phase3_counter_S0_N4_R10.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "S0",
+      "N": 4,
+      "repeats": 110,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_S0_N4_R110.elf",
+      "marker": "COUNTER_S0_N4_R110_DONE",
+      "executed_instructions": 5820,
+      "log": "results/logs/phase3_counter_S0_N4_R110.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "S0",
+      "N": 40,
+      "repeats": 10,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_S0_N40_R10.elf",
+      "marker": "COUNTER_S0_N40_R10_DONE",
+      "executed_instructions": 2980,
+      "log": "results/logs/phase3_counter_S0_N40_R10.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "S0",
+      "N": 40,
+      "repeats": 110,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_S0_N40_R110.elf",
+      "marker": "COUNTER_S0_N40_R110_DONE",
+      "executed_instructions": 29590,
+      "log": "results/logs/phase3_counter_S0_N40_R110.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "S1",
+      "N": 4,
+      "repeats": 10,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_S1_N4_R10.elf",
+      "marker": "COUNTER_S1_N4_R10_DONE",
+      "executed_instructions": 1340,
+      "log": "results/logs/phase3_counter_S1_N4_R10.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "S1",
+      "N": 4,
+      "repeats": 110,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_S1_N4_R110.elf",
+      "marker": "COUNTER_S1_N4_R110_DONE",
+      "executed_instructions": 11650,
+      "log": "results/logs/phase3_counter_S1_N4_R110.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "S1",
+      "N": 40,
+      "repeats": 10,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_S1_N40_R10.elf",
+      "marker": "COUNTER_S1_N40_R10_DONE",
+      "executed_instructions": 8820,
+      "log": "results/logs/phase3_counter_S1_N40_R10.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "S1",
+      "N": 40,
+      "repeats": 110,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_S1_N40_R110.elf",
+      "marker": "COUNTER_S1_N40_R110_DONE",
+      "executed_instructions": 93830,
+      "log": "results/logs/phase3_counter_S1_N40_R110.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "S1_pkhbt",
+      "N": 4,
+      "repeats": 10,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_S1_pkhbt_N4_R10.elf",
+      "marker": "COUNTER_S1_pkhbt_N4_R10_DONE",
+      "executed_instructions": 870,
+      "log": "results/logs/phase3_counter_S1_pkhbt_N4_R10.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "S1_pkhbt",
+      "N": 4,
+      "repeats": 110,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_S1_pkhbt_N4_R110.elf",
+      "marker": "COUNTER_S1_pkhbt_N4_R110_DONE",
+      "executed_instructions": 5880,
+      "log": "results/logs/phase3_counter_S1_pkhbt_N4_R110.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "S1_pkhbt",
+      "N": 40,
+      "repeats": 10,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_S1_pkhbt_N40_R10.elf",
+      "marker": "COUNTER_S1_pkhbt_N40_R10_DONE",
+      "executed_instructions": 3670,
+      "log": "results/logs/phase3_counter_S1_pkhbt_N40_R10.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "S1_pkhbt",
+      "N": 40,
+      "repeats": 110,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_S1_pkhbt_N40_R110.elf",
+      "marker": "COUNTER_S1_pkhbt_N40_R110_DONE",
+      "executed_instructions": 36580,
+      "log": "results/logs/phase3_counter_S1_pkhbt_N40_R110.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "S1b",
+      "N": 4,
+      "repeats": 10,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_S1b_N4_R10.elf",
+      "marker": "COUNTER_S1b_N4_R10_DONE",
+      "executed_instructions": 1380,
+      "log": "results/logs/phase3_counter_S1b_N4_R10.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "S1b",
+      "N": 4,
+      "repeats": 110,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_S1b_N4_R110.elf",
+      "marker": "COUNTER_S1b_N4_R110_DONE",
+      "executed_instructions": 11990,
+      "log": "results/logs/phase3_counter_S1b_N4_R110.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "S1b",
+      "N": 40,
+      "repeats": 10,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_S1b_N40_R10.elf",
+      "marker": "COUNTER_S1b_N40_R10_DONE",
+      "executed_instructions": 9310,
+      "log": "results/logs/phase3_counter_S1b_N40_R10.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "S1b",
+      "N": 40,
+      "repeats": 110,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_S1b_N40_R110.elf",
+      "marker": "COUNTER_S1b_N40_R110_DONE",
+      "executed_instructions": 99120,
+      "log": "results/logs/phase3_counter_S1b_N40_R110.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "unpack",
+      "N": 4,
+      "repeats": 10,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_unpack_N4_R10.elf",
+      "marker": "COUNTER_unpack_N4_R10_DONE",
+      "executed_instructions": 1549,
+      "log": "results/logs/phase3_counter_unpack_N4_R10.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "unpack",
+      "N": 4,
+      "repeats": 110,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_unpack_N4_R110.elf",
+      "marker": "COUNTER_unpack_N4_R110_DONE",
+      "executed_instructions": 11159,
+      "log": "results/logs/phase3_counter_unpack_N4_R110.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "unpack",
+      "N": 40,
+      "repeats": 10,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_unpack_N40_R10.elf",
+      "marker": "COUNTER_unpack_N40_R10_DONE",
+      "executed_instructions": 9119,
+      "log": "results/logs/phase3_counter_unpack_N40_R10.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    },
+    {
+      "arm": "unpack",
+      "N": 40,
+      "repeats": 110,
+      "elf": "/tmp/phase3_counter_build_djfav__u/counter_unpack_N40_R110.elf",
+      "marker": "COUNTER_unpack_N40_R110_DONE",
+      "executed_instructions": 94329,
+      "log": "results/logs/phase3_counter_unpack_N40_R110.log",
+      "counter_command": "sysbus.cpu ExecutedInstructions"
+    }
+  ]
+}

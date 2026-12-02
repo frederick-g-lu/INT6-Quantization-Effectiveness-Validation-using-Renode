@@ -1,0 +1,79 @@
+C_HIGH,C_LOW,G,K,S2_f_cpu_break_even_hz,S3_dense_f_cpu_break_even_hz,S3_f_cpu_break_even_hz,T_CPU_HIGH_seconds,T_CPU_LOW_seconds,T_F_LOW,arm,clock_hz,clock_label,direction,label,verdict,workload
+27,14,7,27,,,,1.6875e-06,8.75e-07,PENDING_SOURCE,S0,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,stem
+37,19,7,27,,,,2.3125e-06,1.1875e-06,PENDING_SOURCE,S1,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,stem
+27,14,7,27,,,,1.6875e-06,8.75e-07,PENDING_SOURCE,S4,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,stem
+27,14,7,27,,,,6.75e-07,3.5e-07,PENDING_SOURCE,S0,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,stem
+37,19,7,27,,,,9.25e-07,4.75e-07,PENDING_SOURCE,S1,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,stem
+27,14,7,27,,,,6.75e-07,3.5e-07,PENDING_SOURCE,S4,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,stem
+27,14,7,27,,,,3.375e-07,1.75e-07,PENDING_SOURCE,S0,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,stem
+37,19,7,27,,,,4.625e-07,2.375e-07,PENDING_SOURCE,S1,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,stem
+27,14,7,27,,,,3.375e-07,1.75e-07,PENDING_SOURCE,S4,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,stem
+NOT APPLICABLE,10,7,27,33333333.333333336,34567901.2345679,31818181.81818182,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,stem
+NOT APPLICABLE,12,7,27,40000000.0,41481481.481481485,38181818.18181818,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,stem
+NOT APPLICABLE,16,7,27,53333333.333333336,55308641.97530865,50909090.909090914,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,stem
+NOT APPLICABLE,22,7,27,73333333.33333334,76049382.71604939,70000000.0,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,stem
+27,14,3,9,,,,1.6875e-06,8.75e-07,PENDING_SOURCE,S0,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,depthwise
+37,19,3,9,,,,2.3125e-06,1.1875e-06,PENDING_SOURCE,S1,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,depthwise
+27,14,3,9,,,,1.6875e-06,8.75e-07,PENDING_SOURCE,S4,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,depthwise
+27,14,3,9,,,,6.75e-07,3.5e-07,PENDING_SOURCE,S0,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,depthwise
+37,19,3,9,,,,9.25e-07,4.75e-07,PENDING_SOURCE,S1,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,depthwise
+27,14,3,9,,,,6.75e-07,3.5e-07,PENDING_SOURCE,S4,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,depthwise
+27,14,3,9,,,,3.375e-07,1.75e-07,PENDING_SOURCE,S0,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,depthwise
+37,19,3,9,,,,4.625e-07,2.375e-07,PENDING_SOURCE,S1,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,depthwise
+27,14,3,9,,,,3.375e-07,1.75e-07,PENDING_SOURCE,S4,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,depthwise
+NOT APPLICABLE,10,3,9,23076923.07692308,22641509.433962263,21428571.42857143,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,depthwise
+NOT APPLICABLE,12,3,9,27692307.692307696,27169811.320754714,25714285.714285713,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,depthwise
+NOT APPLICABLE,16,3,9,36923076.92307693,36226415.094339624,34285714.28571428,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,depthwise
+NOT APPLICABLE,22,3,9,50769230.769230776,49811320.75471698,47142857.14285714,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,depthwise
+27,14,8,32,,,,1.6875e-06,8.75e-07,PENDING_SOURCE,S0,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_small
+37,19,8,32,,,,2.3125e-06,1.1875e-06,PENDING_SOURCE,S1,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_small
+27,14,8,32,,,,1.6875e-06,8.75e-07,PENDING_SOURCE,S4,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_small
+27,14,8,32,,,,6.75e-07,3.5e-07,PENDING_SOURCE,S0,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_small
+37,19,8,32,,,,9.25e-07,4.75e-07,PENDING_SOURCE,S1,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_small
+27,14,8,32,,,,6.75e-07,3.5e-07,PENDING_SOURCE,S4,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_small
+27,14,8,32,,,,3.375e-07,1.75e-07,PENDING_SOURCE,S0,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_small
+37,19,8,32,,,,4.625e-07,2.375e-07,PENDING_SOURCE,S1,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_small
+27,14,8,32,,,,3.375e-07,1.75e-07,PENDING_SOURCE,S4,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_small
+NOT APPLICABLE,10,8,32,34782608.69565217,36363636.36363636,33333333.333333336,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,pointwise_small
+NOT APPLICABLE,12,8,32,41739130.43478261,43636363.63636363,40000000.0,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,pointwise_small
+NOT APPLICABLE,16,8,32,55652173.91304348,58181818.18181818,53333333.333333336,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,pointwise_small
+NOT APPLICABLE,22,8,32,76521739.13043478,80000000.0,73333333.33333334,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,pointwise_small
+27,14,128,512,,,,1.6875e-06,8.75e-07,PENDING_SOURCE,S0,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_medium
+37,19,128,512,,,,2.3125e-06,1.1875e-06,PENDING_SOURCE,S1,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_medium
+27,14,128,512,,,,1.6875e-06,8.75e-07,PENDING_SOURCE,S4,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_medium
+27,14,128,512,,,,6.75e-07,3.5e-07,PENDING_SOURCE,S0,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_medium
+37,19,128,512,,,,9.25e-07,4.75e-07,PENDING_SOURCE,S1,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_medium
+27,14,128,512,,,,6.75e-07,3.5e-07,PENDING_SOURCE,S4,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_medium
+27,14,128,512,,,,3.375e-07,1.75e-07,PENDING_SOURCE,S0,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_medium
+37,19,128,512,,,,4.625e-07,2.375e-07,PENDING_SOURCE,S1,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_medium
+27,14,128,512,,,,3.375e-07,1.75e-07,PENDING_SOURCE,S4,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_medium
+NOT APPLICABLE,10,128,512,48669201.52091255,55172413.79310346,48484848.48484849,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,pointwise_medium
+NOT APPLICABLE,12,128,512,58403041.82509506,66206896.55172414,58181818.18181819,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,pointwise_medium
+NOT APPLICABLE,16,128,512,77870722.43346009,88275862.06896552,77575757.57575758,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,pointwise_medium
+NOT APPLICABLE,22,128,512,107072243.34600762,121379310.34482759,106666666.66666667,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,pointwise_medium
+27,14,256,1024,,,,1.6875e-06,8.75e-07,PENDING_SOURCE,S0,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_large
+37,19,256,1024,,,,2.3125e-06,1.1875e-06,PENDING_SOURCE,S1,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_large
+27,14,256,1024,,,,1.6875e-06,8.75e-07,PENDING_SOURCE,S4,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_large
+27,14,256,1024,,,,6.75e-07,3.5e-07,PENDING_SOURCE,S0,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_large
+37,19,256,1024,,,,9.25e-07,4.75e-07,PENDING_SOURCE,S1,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_large
+27,14,256,1024,,,,6.75e-07,3.5e-07,PENDING_SOURCE,S4,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_large
+27,14,256,1024,,,,3.375e-07,1.75e-07,PENDING_SOURCE,S0,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_large
+37,19,256,1024,,,,4.625e-07,2.375e-07,PENDING_SOURCE,S1,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_large
+27,14,256,1024,,,,3.375e-07,1.75e-07,PENDING_SOURCE,S4,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,pointwise_large
+NOT APPLICABLE,10,256,1024,49325626.20423893,56140350.87719299,49230769.23076923,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,pointwise_large
+NOT APPLICABLE,12,256,1024,59190751.44508671,67368421.05263159,59076923.07692308,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,pointwise_large
+NOT APPLICABLE,16,256,1024,78921001.92678228,89824561.40350878,78769230.76923077,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,pointwise_large
+NOT APPLICABLE,22,256,1024,108516377.64932564,123508771.92982458,108307692.30769232,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,pointwise_large
+27,14,256,1024,,,,1.6875e-06,8.75e-07,PENDING_SOURCE,S0,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,fc
+37,19,256,1024,,,,2.3125e-06,1.1875e-06,PENDING_SOURCE,S1,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,fc
+27,14,256,1024,,,,1.6875e-06,8.75e-07,PENDING_SOURCE,S4,16000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,fc
+27,14,256,1024,,,,6.75e-07,3.5e-07,PENDING_SOURCE,S0,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,fc
+37,19,256,1024,,,,9.25e-07,4.75e-07,PENDING_SOURCE,S1,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,fc
+27,14,256,1024,,,,6.75e-07,3.5e-07,PENDING_SOURCE,S4,40000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,fc
+27,14,256,1024,,,,3.375e-07,1.75e-07,PENDING_SOURCE,S0,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,fc
+37,19,256,1024,,,,4.625e-07,2.375e-07,PENDING_SOURCE,S1,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,fc
+27,14,256,1024,,,,3.375e-07,1.75e-07,PENDING_SOURCE,S4,80000000,Assumption,UNKNOWN,Analytical bound,NOT DETERMINED,fc
+NOT APPLICABLE,10,256,1024,49325626.20423893,56140350.87719299,49230769.23076923,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,fc
+NOT APPLICABLE,12,256,1024,59190751.44508671,67368421.05263159,59076923.07692308,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,fc
+NOT APPLICABLE,16,256,1024,78921001.92678228,89824561.40350878,78769230.76923077,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,fc
+NOT APPLICABLE,22,256,1024,108516377.64932564,123508771.92982458,108307692.30769232,NOT APPLICABLE,NOT APPLICABLE,PENDING_SOURCE,S2/S3 Model W,NOT APPLICABLE,Assumption,FPGA path can be faster if configured f_cpu < f_cpu_break_even; CPU path is faster if configured f_cpu > f_cpu_break_even.,Assumption (C),NOT DETERMINED,fc

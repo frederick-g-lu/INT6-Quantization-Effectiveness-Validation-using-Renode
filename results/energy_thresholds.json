@@ -1,0 +1,83 @@
+{
+  "label": "Analytical",
+  "absolute_energy": "UNKNOWN",
+  "formulas": {
+    "S0": "C_S0*e_cycle + A_S0_sram*e_sram + F_S0_flash*e_flash",
+    "S1": "C_S1*e_cycle + A_S1_sram*e_sram + F_S1_flash*e_flash",
+    "S1b": "C_S1b*e_cycle + A_S1b_sram*e_sram + F_S1b_flash*e_flash",
+    "S2": "C_S2*e_cycle + A_S2_sram*e_sram + F_S2_flash*e_flash + B_S2*e_bus + P_S2*e_poll + G*e_fabric",
+    "S3": "C_S3*e_cycle + A_S3_sram*e_sram + F_S3_flash*e_flash + B_S3*e_bus + P_S3*e_poll + G*e_fabric",
+    "S4": "C_S4*e_cycle + A_S4_sram*e_sram + F_S4_flash*e_flash"
+  },
+  "threshold_variables": [
+    "e_fabric / e_cycle",
+    "phi"
+  ],
+  "S2_vs_best_cpu": "UNKNOWN: retain ratio threshold in e_fabric/e_cycle and phi until fabric, bus, flash, and stall sources are supplied",
+  "S3_vs_best_cpu": "UNKNOWN: retain ratio threshold in e_fabric/e_cycle and phi until fabric, bus, flash, and stall sources are supplied",
+  "numeric_thresholds": "NOT RUN: Cortex-M4 cycle table and non-CPU event energies unavailable",
+  "real_instruction_counts": {
+    "S0": 35,
+    "S1": 80,
+    "S1_pkhbt": 75,
+    "S1b": 33,
+    "S2-software-parts": 29
+  },
+  "fpga_arm_cpu_instruction_counts": {
+    "S0": 35,
+    "S1": 80,
+    "S1b": 33,
+    "S2": 29,
+    "S3": "PENDING_SOURCE: no dedicated S3 CPU disassembly artifact",
+    "S4": "PENDING_SOURCE: no dedicated S4 disassembly artifact"
+  },
+  "fpga_arm_driver_active_access_counts": {
+    "S2": 7,
+    "S3": 8
+  },
+  "cpu_cycle_energy": {
+    "1.0V_pJ_per_cycle": 75,
+    "1.1V_pJ_per_cycle": 92.4,
+    "label": "Analytical"
+  },
+  "source_bus_counts": {
+    "S2_translator": {
+      "n": "N",
+      "groups": "ceil(N/4)",
+      "register_writes": 5,
+      "status_reads": 1,
+      "result_reads": 1,
+      "buffer_word_writes": "CALLER_DEPENDENT",
+      "verification": "verification pending",
+      "note": "fpga_int6_to_int8 calls fpga_dispatch"
+    },
+    "S3_fused_dot": {
+      "n": "4*G",
+      "groups": "G",
+      "register_writes": 6,
+      "status_reads": 1,
+      "result_reads": 1,
+      "buffer_word_writes": "CALLER_DEPENDENT",
+      "verification": "verification pending"
+    }
+  },
+  "weight_fetch_counts": {
+    "0.25": {
+      "packed_int6_weight_bytes": 347700,
+      "expanded_int8_weight_bytes": 463600
+    },
+    "0.5": {
+      "packed_int6_weight_bytes": 989736,
+      "expanded_int8_weight_bytes": 1319648
+    },
+    "1.0": {
+      "packed_int6_weight_bytes": 3156816,
+      "expanded_int8_weight_bytes": 4209088
+    }
+  },
+  "exploration_range": {
+    "values": "log-spaced 1..100",
+    "label": "Assumption: exploration range, not a prediction",
+    "plot": "NOT RUN: symbolic non-energy parameters prevent a numeric surface"
+  }
+}

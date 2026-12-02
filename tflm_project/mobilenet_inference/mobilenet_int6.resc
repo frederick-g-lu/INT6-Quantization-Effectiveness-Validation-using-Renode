@@ -1,0 +1,14 @@
+# CPU-only INT6 case for the four-way comparison.
+# The firmware must emit the benchmark markers documented by
+# benchmarks/run_four_case_comparison.py.
+
+mach add "EOS"
+machine LoadPlatformDescription @/opt/renode/platforms/boards/eos-s3-quickfeather.repl
+machine LoadPlatformDescriptionFromString "qspi: Memory.MappedMemory @ sysbus 0x60000000 { size: 0x01000000 }"
+machine LoadPlatformDescriptionFromString "sram_ext: Memory.MappedMemory @ sysbus 0x20080000 { size: 0x00180000 }"
+sysbus LoadELF @../build/firmware/elf/mobilenet_v1_int6sim_eos_s3_renode.elf true
+sysbus WriteDoubleWord 0xE000ED08 0x60000000
+uart CreateFileBackend "/tmp/sub8_int6_cpu_uart.log" true
+showAnalyzer uart
+cpu LogFunctionNames true true
+start

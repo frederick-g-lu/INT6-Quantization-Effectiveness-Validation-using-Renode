@@ -1,0 +1,9 @@
+{
+  "label": "Analytical",
+  "status": "PENDING_SOURCE",
+  "source": "results/thresholds_instr_equiv.json",
+  "break_even_length": "PENDING_SOURCE",
+  "cycle_based_thresholds": "PENDING_SOURCE",
+  "reason": "CPU cycles per group are incomplete because branch, mixed-other, and unpack instruction timings are not fully quoted; bridge write/read/setup costs remain null.",
+  "whole_network": "PENDING_SOURCE: activation spatial MAC totals are unavailable"
+}

@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/tflm_project/results_v1/four_case_logs/int8_cpu.log

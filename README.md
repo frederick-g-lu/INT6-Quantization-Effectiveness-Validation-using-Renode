@@ -1,185 +1,222 @@
-# INT6-Quantization-Effectiveness-Validation-using-Renode
-This report on the effectiveness and usefulness of using a hardware software co design of int6 quantization with hardware circuits designed to speed up int6 to int8 translation of a basic MobilenetV2 model compared to solely software uses Renode and Verilog to simulate the outcome of the hypothesis asked.
+# INT6 Quantization and Renode Validation
 
+This repository studies packed INT6 weights and a four-lane dot-product
+accelerator around an EOS S3 / Cortex-M4 workflow. Its main model workload is
+MobileNetV1, a CNN. The current quantization target is **W6A8**: 6-bit weights
+and 8-bit activations. INT6 is an experimental point in the storage/accuracy
+trade-off, not a format required by the Cortex-M4.
 
-Cycle-Accurate Characterization of Quantized MobileNet Inference on a Cortex‑M4F + eFPGA SoC: Toward Compute‑Targeted FPGA Co‑Processing for INT6 Neural Network Inference
-A Technical Report on Simulation-Based Profiling, Amdahl-Law Bottleneck Analysis, and RTL Co-Design for the QuickLogic EOS S3 Platform
+## Run the Python tests
 
-Abstract
-This report documents an end-to-end investigation into the deployment, profiling, and hardware-acceleration analysis of quantized MobileNet convolutional neural networks on the QuickLogic EOS S3 microcontroller (Arm Cortex-M4F core paired with a 2,400-logic-cell embedded FPGA fabric), conducted using the Renode functional simulation framework and TensorFlow Lite for Microcontrollers (TFLM). We first establish a cycle-accurate simulation environment capable of booting and executing TFLM inference workloads on a QuickFeather-equivalent virtual platform, resolving a series of memory-mapping, linker, and runtime-library integration faults along the way. Using this environment, we deploy and profile a MobileNetV1 (α = 0.25, 224×224, INT8) model layer-by-layer via the Arm Cortex-M4 Data Watchpoint and Trace (DWT) cycle counter, obtaining a complete 38-operator execution trace totaling 2,304,442,559 cycles (37,508 ms at 61.44 MHz). Layer-type classification shows that 85.9% of execution time is attributable to pointwise (1×1) CONV_2D operators, which are compute-bound on the Cortex-M4F's scalar reference kernels, while only 13.6% is attributable to DEPTHWISE_CONV_2D operators, which are memory-bound. Applying Amdahl's Law to this empirically measured distribution, we show that INT6 quantization alone—modeled as a 1.33× reduction in memory-bandwidth-bound cycles only—yields a theoretical speedup of approximately 1.03×, in contrast to a naive uniform-clock-scaling simulation that incorrectly predicts 1.33×. This result motivates a reframing of embedded FPGA acceleration away from a general-purpose "INT6-to-INT8 translation" model and toward a quantized-arithmetic co-processor that assists the CPU specifically on compute-bound multiply-accumulate (MAC) work. We characterize the EOS S3's real on-chip programmable logic resources (2,400 logic cells, 64 Kbit RAM, and two hard multiplier instances each configurable as one 32×32 or two 16×16 multiplies) from primary vendor documentation, and develop two candidate RTL co-processor architectures—a LUT-fabric fused unpack-and-multiply-accumulate array (Design A) and a native hard-multiplier utilization scheme (Design C), including an INT6 weight-packing technique for the latter. Exhaustive software validation of the packing arithmetic caught and corrected a boundary-condition defect (asymmetric two's-complement overflow) prior to RTL implementation. We report that, for this chip's specific 16-bit hard-multiplier granularity, weight packing provides no additional throughput over native unpacked multiplication for either INT6 or INT8 operands—a validated negative result. RTL modules for both designs have been authored and a comprehensive verification plan (Icarus Verilog exhaustive testing, Verilator cycle-accurate simulation, Yosys area synthesis) has been specified; execution of this verification suite constitutes ongoing work. We conclude that the dominant opportunity for FPGA acceleration on this platform lies in offloading the arithmetic core of compute-bound convolution layers rather than in accelerating quantization format conversion, and that any claimed speedup figures must be bounded by the fraction of total cycles attributable to true multiply-accumulate work rather than to entire layer execution.
+From the repository root, install the small test dependencies and run:
 
-1. Introduction
-Embedded machine learning inference on microcontroller-class hardware is increasingly deployed using post-training quantization to reduce model size and, ostensibly, execution time. Sub-8-bit quantization schemes (e.g., INT6, INT4) are attractive because they further reduce weight storage and theoretically reduce memory bandwidth pressure. However, most commodity microcontrollers, including the Arm Cortex-M4F evaluated in this work, have no native sub-8-bit arithmetic datapath; a quantized weight below 8 bits must either be unpacked to a byte-aligned representation in software prior to computation, or computed against using bit-manipulation overhead folded into the inference loop. Whether this overhead is worth incurring—and whether dedicated hardware assistance is justified—is an empirical question that depends on where, specifically, a target workload spends its execution cycles.
-This work uses the QuickLogic EOS S3 System-on-Chip as a concrete case study. The EOS S3 pairs an Arm Cortex-M4F processor with an embedded FPGA (eFPGA) fabric on a single die, making it representative of a class of heterogeneous MCU+programmable-logic devices increasingly used for edge AI. We ask three questions:
-Where does a representative quantized CNN (MobileNetV1) actually spend its execution cycles on this class of hardware, at per-operator granularity?
-Does INT6 quantization, by itself, meaningfully reduce inference time on a CPU with no native INT6 datapath, once the true cycle distribution is accounted for (as opposed to a naive uniform clock-scaling assumption)?
-If FPGA acceleration is warranted, what specific hardware resource on this specific chip should it target, and does the chip's actual multiplier architecture confer any INT6-specific advantage?
-1.1 Contributions
-A validated, reproducible Renode-based simulation environment for booting and profiling TFLM inference workloads on an EOS S3 QuickFeather-equivalent virtual platform, including resolution of a series of memory-mapping, ELF-loading, and TFLM/newlib linkage defects documented herein as a methodological reference.
-A complete, cycle-accurate, 38-operator execution trace of MobileNetV1 (INT8) inference, obtained via a custom MicroProfilerInterface implementation driving the Arm DWT cycle counter.
-An Amdahl's-Law-based correction to a naive uniform-clock-scaling INT6 simulation methodology, demonstrating that the naive approach overstates INT6 speedup by approximately 29 percentage points relative to a layer-classification-aware model.
-A hardware resource characterization of the EOS S3's on-chip programmable logic, drawn from primary vendor datasheet and technical reference manual sources, correcting an internal misidentification of the Flexible Fusion Engine (FFE) as the programmable fabric.
-Two candidate RTL co-processor microarchitectures (LUT-fabric and hard-multiplier-native) with an accompanying software-validated (and bug-corrected) INT6 weight-packing scheme, plus a specified but not-yet-executed verification methodology.
-A negative result of independent interest: the EOS S3's native 16-bit hard-multiplier granularity already accommodates both INT6×INT8 and INT8×INT8 operand products without packing, such that a validated packing technique provides no measured throughput advantage in this specific configuration.
+```bash
+python3 -m pip install pytest PyYAML
+python3 -m pytest -q tests
+```
 
-2. Background
-2.1 QuickLogic EOS S3 Platform Architecture
-The EOS S3 (QuickLogic Corporation) is a multi-core, ultra-low-power sensor-processing SoC. Per the vendor datasheet (QuickLogic EOS S3 Ultra Low Power multicore MCU Datasheet, v3.3f), the platform comprises:
-An Arm Cortex-M4F processor subsystem, operable up to 80 MHz, with up to 512 KB of embedded SRAM (organized as four 128 KB sub-blocks) and a hardware single-precision floating-point unit.
-A Flexible Fusion Engine (FFE), a proprietary µDSP-like processor intended for always-on sensor fusion, with 50 KB control memory, 16 KB data memory, and a documented single-cycle MAC capability. The FFE is a fixed-function processing core, not reconfigurable logic.
-A Sensor Manager subsystem for autonomous sensor polling.
-An on-chip programmable logic block (eFPGA), comprising 2,400 effective logic cells, 64 Kbit of dedicated block RAM, 8 RAM FIFO controllers, and 2 GPIO banks, interfaced to the M4-F subsystem via an AHB-to-Wishbone bridge and supporting reconfiguration from the M4-F processor.
-We note explicitly, as an important architectural distinction established during this work, that the FFE and the eFPGA are two separate, independently addressed functional blocks, confirmed by the platform block diagram in the primary datasheet (Figure 2, "EOS S3 Ultra Low Power multicore MCU Platform Block Diagram") and by the vendor's memory address decoding table, which places the FFE's data memory (FFE_DM0) at 0x4004_0000 and the eFPGA fabric interface (Fabric) at a distinct address, 0x4002_0000 (128 KB span). An earlier iteration of this work's Renode co-processor peripheral was mistakenly mapped at the FFE's address rather than the eFPGA fabric's address; this is corrected in the present methodology (Section 5.1) and is documented here so that the correction, and its rationale, are traceable.
-The eFPGA's on-chip programmable logic additionally contains two hard multiplier macro instances, each independently configurable, per the vendor's block-level schematic, as either one signed 32×32-bit multiplier (producing a 64-bit product) or two independent signed 16×16-bit multipliers (each producing a 32-bit product), selected via a Sel_mul_32x32 control signal and gated by a Valid_mul_0 pipeline-enable signal. This gives a maximum native throughput of 2 products/cycle in 32-bit mode or 4 products/cycle in 16-bit mode across the two instances.
-2.2 TensorFlow Lite for Microcontrollers
-TFLM is Google's reduced-footprint inference runtime for microcontroller-class targets. It interprets a FlatBuffer-serialized model graph via a MicroInterpreter, resolving each graph operator against a statically configured MicroMutableOpResolver, and allocates all intermediate activation buffers from a single caller-provided arena using a greedy buffer-lifetime-aware memory planner. Because the memory planner relies on being able to reclaim a tensor's buffer once its last consumer has executed, any operator sequence that requires holding multiple large intermediate tensors live simultaneously (for example, due to a memory-layout-conversion operator interposed in the graph) can substantially inflate the required arena size beyond what the network's raw computational footprint would suggest. This effect is directly observed and analyzed in Section 4.1.
-2.3 Renode Functional Simulation
-Renode (Antmicro) is an open-source, instruction-accurate hardware emulation framework supporting multi-peripheral SoC modeling via a platform description language (REPL) and a Tcl-like monitor scripting interface (RESC). Renode exposes the target CPU's architectural state and permits direct memory-mapped register access from monitor scripts, custom Python-scripted peripherals via a Python.PythonPeripheral binding, and per-instruction execution tracing. All CPU-side timing measurements reported in this work are Renode-simulated cycle counts obtained via the target's own DWT cycle counter peripheral, as would be read by firmware running on real silicon; they are not host-wall-clock measurements.
+The tests check project configuration consistency, matching firmware/Renode
+base addresses, INT6 packing and unpacking, manifest encoding metadata, and
+packed-weight storage calculations for 4, 6, and 8 bits. They also guard the
+quantization sweep's inclusion of W4/W6/W8, transfer sensitivity arithmetic,
+and the case where modeled transfer can exceed the CPU estimate. They use
+checked-in artifacts; they do not run AIMET, measure model accuracy, or build
+firmware.
 
-3. Experimental Environment and Methodology
-3.1 Renode Platform Configuration
-The simulation platform is constructed by layering three components atop QuickLogic's vendor-supplied Renode board description (eos-s3-quickfeather.repl, which in turn includes eos-s3.repl):
-QSPI Flash region, Memory.MappedMemory at base 0x6000_0000, sized 16 MiB. This is a simulation-only allocation exceeding the physical QSPI device's real capacity, injected specifically to accommodate the size of unstripped debug ELF images used during development; it does not represent a claim about deployable flash capacity on real hardware.
-Extended SRAM region (sram_ext), Memory.MappedMemory at base 0x2008_0000, sized between 1.5 MiB and 3.5 MiB across different experiments (Section 4), supplementing the vendor board description's native 512 KiB m4mem region (0x2000_0000–0x2008_0000) to accommodate tensor-arena and stack requirements exceeding the physical device's SRAM.
-A memory-mapped co-processor peripheral (Section 5), implemented as a Renode Python.PythonPeripheral.
-Two engineering defects were identified and resolved during environment bring-up, documented here as they materially affect result reproducibility:
-Vector-table/reset semantics. Renode's machine Reset command requires a registered reset macro that is absent from the stock EOS S3 platform description, causing reset-triggered CPU state initialization to silently fail. This was resolved by reading the compiled ELF's interrupt vector table directly (words 0 and 1, corresponding to initial stack pointer and reset handler address respectively) via objdump, and either explicitly setting cpu SP / cpu PC from these values, or, in later iterations, invoking sysbus LoadELF <path> true, which instructs Renode's Cortex-M model to apply the ELF's vector table automatically.
-VTOR configuration. The Vector Table Offset Register (0xE000_ED08) must be explicitly written with the flash-resident vector table base address (0x6000_0000) for exception dispatch to route correctly during execution; this is not performed automatically by the ELF loader.
-3.2 Firmware Toolchain and Runtime Overrides
-Firmware is compiled with arm-none-eabi-g++/gcc targeting cortex-m4, fpv4-sp-d16, hard-float ABI, linked against newlib-nano (-specs=nosys.specs -specs=nano.specs) to satisfy TFLM's internal dependencies on standard C library functions (strncmp, abort, __assert_func, etc.) that are unavailable under a fully freestanding (-nostdlib) link.
-Three TFLM runtime hooks were identified as incompatible with the Renode simulation target and were overridden with EOS S3/Renode-specific implementations, all validated functionally correct via a standalone bare-metal "hello world" firmware image (a minimal PL011 UART driver with no TFLM dependency) prior to integration:
-tflite::InitializeTarget(): the generic Cortex-M implementation probes DWT/SysTick/cache-coherency registers not fully modeled in the Renode EOS S3 platform, producing a silent Bus Fault prior to any application output. The override performs only PL011 UART initialization.
-DebugLog(): the generic implementation targets the Instrumentation Trace Macrocell (ITM), which is tagged but non-functional in the simulated platform. The override writes directly to the PL011 UART.
-tflite::MicroPrintf(): the linked TFLM build's internal MicroVsnprintf implementation was found to silently fail to substitute %s and %u format specifiers, producing literal, unresolved format strings in captured output. This was diagnosed by cross-referencing against expected numeric error messages (e.g., an AllocateTensors failure reporting requested/available/missing byte counts) and confirmed by direct inspection of the printed output. The override replaces MicroPrintf entirely with an implementation built on newlib-nano's vsnprintf.
-Additionally, two TFLM source objects (tflite::GetBuiltinCode, defined in schema_utils.cc, and tflite::ErrorReporter::Report, defined in error_reporter.cc) were found to be absent from the pre-built TFLM object archive supplied with the working source tree, producing undefined-reference link failures; both were located within the TFLM source tree, compiled, and injected into the static archive as part of the build process.
-3.3 Model Preparation Pipeline
-Two independent quantization pipelines were used and are compared in Section 4:
-INT8 pipeline: MobileNetV1 (tf.keras.applications.MobileNet, α = 0.25, 224×224×3 input, ImageNet-pretrained weights) exported natively via tf.lite.TFLiteConverter.from_keras_model, with full-integer post-training quantization (TFLITE_BUILTINS_INT8 target op set, INT8 input/output, 100-sample representative dataset). This pipeline preserves the model's native TensorFlow NHWC (channel-last) memory layout throughout the export.
-INT6 pipeline: A PyTorch MobileNetV1 (100% width multiplier, obtained via the timm library, substituted for an unavailable α = 0.25 variant) quantized using Qualcomm's AI Model Efficiency Toolkit (AIMET) with 6-bit per-channel weight quantization and 8-bit activation quantization (post_training_tf_enhanced scheme), exported to ONNX, then converted to TFLite via onnx2tf with explicit NHWC layout-conversion flags.
-We note as a significant, explicitly flagged limitation that these two pipelines do not produce architecturally identical models: the INT8 model uses a 25% width multiplier at 224×224 input resolution; the INT6 model, due to library availability constraints encountered during this work, uses a 100% width multiplier at 96×96 input resolution. This confound is discussed further in Section 4.4 and Section 7.
-Programmatic inspection of the resulting TFLite FlatBuffer files (via tf.lite.Interpreter._get_ops_details()) was used, rather than iterative trial-and-error compilation, to determine the exact operator set present in each exported model prior to authoring the corresponding TFLM MicroMutableOpResolver configuration. This inspection revealed a materially important difference between the two pipelines: the INT8 export contains 9 unique operators (CONV_2D, DEPTHWISE_CONV_2D, MEAN, PACK, PAD, RESHAPE, SHAPE, SOFTMAX, STRIDED_SLICE) with no TRANSPOSE and no DELEGATE operators present, whereas the INT6 export retained TRANSPOSE operators (indicating incomplete NCHW-to-NHWC layout conversion despite the onnx2tf conversion step) and DELEGATE operators (indicating XNNPack delegation was active in the exporting TFLite runtime, which is not compatible with TFLM's interpreter).
-3.4 On-Device Profiling Instrumentation
-Per-operator cycle attribution was obtained by implementing a custom C++ subclass of tflite::MicroProfilerInterface, DWTLayerProfiler, which records the Arm DWT cycle counter (DWT_CYCCNT, memory-mapped at 0xE000_1004, enabled via DEMCR.TRCENA and DWT_CTRL.CYCCNTENA) at each operator's BeginEvent/EndEvent boundary as invoked internally by the MicroInterpreter during Invoke(). This profiler instance was passed to the MicroInterpreter constructor, and its recorded event log was printed via the corrected MicroPrintf implementation following inference completion. Total end-to-end inference cycle count was independently measured via a DWT_CYCCNT delta spanning the entire Invoke() call, providing a cross-check against the sum of individual operator events (Section 4.2).
+The separate validators exercise RTL and Renode behavior. They require
+Icarus Verilog or Renode, respectively:
 
-4. Results
-4.1 MobileNetV2 Deployment Failure Analysis
-Initial deployment attempts targeted MobileNetV2 (α = 1.0, 224×224, INT8), using a model exported via a PyTorch→ONNX pipeline consistent with the AIMET-based quantization workflow described in Section 3.3. This model failed to execute under TFLM in two distinct, sequential ways that are informative for the present study:
-First, AllocateTensors() failed with a directly measured, TFLM-reported error of Requested: 1,663,488 bytes, available: 157,892 bytes, missing: 1,505,596 bytes, using a tensor arena sized at 2 MiB. Second, after correcting the operator resolver (13 operators, including PAD, HARD_SWISH, and MEAN absent from an initial, insufficient resolver configuration), the arena requirement persisted at approximately 1.6 MiB.
-Diagnostic analysis attributed this arena inflation to the presence of TRANSPOSE operators in the exported graph, a consequence of the PyTorch-native NCHW tensor layout being converted to TFLite's expected NHWC layout via explicit transpose operators rather than via a layout-aware export path. Because a TRANSPOSE operator cannot be computed in-place, TFLM's greedy memory planner is forced to retain both the pre- and post-transpose tensor buffers live simultaneously at each occurrence, defeating the buffer-reuse optimization that would otherwise bound arena size to approximately the sum of the two largest sequentially-live tensors. This finding directly motivated the switch to MobileNetV1 with a native, transpose-free TensorFlow export path (Section 3.3), which was subsequently confirmed, via the same programmatic operator-set inspection methodology, to be free of TRANSPOSE operators.
-4.2 MobileNetV1 INT8 Deployment and Profiling
-The INT8 MobileNetV1 model (576.2 KB serialized FlatBuffer) was successfully deployed with a 512 KiB (524,288-byte) tensor arena, executing to completion without triggering the AllocateTensors failure path observed for MobileNetV2. Input tensor shape was confirmed as [1, 224, 224, 3] (INT8), output as [1, 1000] (INT8), consistent with the exported model configuration.
-A complete 38-operator execution trace was captured via the DWTLayerProfiler instrumentation described in Section 3.4. The device-reported total inference cycle count, measured as a DWT_CYCCNT delta spanning the entire Invoke() call, was 2,304,524,175 cycles, corresponding to 37,508 ms at the simulation's configured 61.44 MHz clock (systickFrequency parameter inherited from the vendor board description). Independently, the sum of the 38 individual per-operator profiler events totaled 2,304,442,559 cycles, a difference of 81,616 cycles (approximately 0.0035% of total execution time) attributable to interpreter dispatch and bookkeeping overhead occurring between successive BeginEvent/EndEvent windows that is not attributed to any single operator's measured interval. The per-operator sum (2,304,442,559 cycles) is used as the basis for all layer-classification analysis in Section 4.3, as it provides operator-level attribution; the whole-invocation figure (2,304,524,175 cycles) is reported here as the authoritative total end-to-end inference time.
-Table 1 summarizes the aggregated cycle attribution by operator type, computed by summing all instances of each operator across the 38-operator trace.
-Operator
-Instances
-Total Cycles
-% of Total
-Classification
-CONV_2D
-15
-1,979,195,223
-85.88%
-Compute-bound
-DEPTHWISE_CONV_2D
-13
-313,754,518
-13.62%
-Memory-bound
-PAD
-4
-10,114,684
-0.44%
-Memory-bound
-MEAN
-1
-1,087,291
-0.047%
-Memory-bound
-SOFTMAX
-1
-286,727
-0.012%
-Memory-bound
-RESHAPE
-1
-3,007
-<0.001%
-Memory-bound
-STRIDED_SLICE
-1
-819
-<0.001%
-Memory-bound
-PACK
-1
-191
-<0.001%
-Memory-bound
-SHAPE
-1
-99
-<0.001%
-Memory-bound
-Total
-38
-2,304,442,559
-100%
-—
+```bash
+python3 scripts/validate_phase4.py
+python3 scripts/validate_phase4_renode.py
+```
 
-Classification into "compute-bound" and "memory-bound" categories follows the reasoning that pointwise (1×1) convolutions, which dominate CONV_2D cycle count in this α = 0.25 MobileNetV1 configuration, exhibit high arithmetic intensity (many MAC operations relative to bytes moved) and are limited by the Cortex-M4F's scalar reference-kernel arithmetic throughput in the absence of CMSIS-NN SIMD acceleration (Section 7), whereas depthwise convolutions and the enumerated utility operators exhibit low arithmetic intensity and are limited by data movement through the memory hierarchy. This classification is consistent with, and was cross-validated against, per-operator Ops/Byte ratios computed independently during preliminary layer-by-layer inspection (not reproduced in full here for brevity), which showed depthwise convolution layers clustering at Ops/Byte ratios below approximately 10, and pointwise convolution layers clustering above approximately 20, with several exceeding 90.
-The aggregate finding—85.9% of total inference cycles attributable to compute-bound pointwise convolution, versus 13.6% attributable to memory-bound depthwise convolution—is the central empirical result of this work and directly informs the FPGA acceleration reframing in Section 5.
-4.3 Amdahl's Law Analysis of Quantization-Only Speedup
-An initial simulation methodology modeled INT6 execution by uniformly scaling the Renode CPU model's PerformanceInMips parameter by a factor of 1.33 (derived as the reciprocal of the INT6/INT8 bit-width ratio, 8/6 ≈ 1.333, intended to represent reduced memory-bandwidth pressure from narrower weight reads) applied to an otherwise-unmodified INT8 firmware image. This methodology produced an observed inference-time speedup of exactly 1.330×, which we identify as a methodological artifact: PerformanceInMips scales every simulated instruction uniformly, including the 85.9% of cycles that are compute-bound and would derive no benefit from reduced memory bandwidth on real hardware. This naive approach was rejected as invalid and is documented here specifically as a cautionary methodological finding for related work.
-A corrected analysis applies Amdahl's Law at operator granularity, using the empirically measured cycle distribution from Table 1:
-Seffective=1fmemorySmemory+fcomputeScomputeS_{\text{effective}} = \frac{1}{\dfrac{f_{\text{memory}}}{S_{\text{memory}}} + \dfrac{f_{\text{compute}}}{S_{\text{compute}}}}Seffective​=Smemory​fmemory​​+Scompute​fcompute​​1​
-with fmemory=0.1412f_{\text{memory}} = 0.1412 fmemory​=0.1412 (fraction of cycles in memory-bound operators, computed as DEPTHWISE_CONV_2D plus all utility operators from Table 1: 313,754,518+10,114,684+1,087,291+286,727+3,007+819+191+99=325,247,336313{,}754{,}518 + 10{,}114{,}684 + 1{,}087{,}291 + 286{,}727 + 3{,}007 + 819 + 191 + 99 = 325{,}247{,}336 313,754,518+10,114,684+1,087,291+286,727+3,007+819+191+99=325,247,336 cycles, or 14.12% of the 2,304,442,559-cycle total), fcompute=0.8588f_{\text{compute}} = 0.8588 fcompute​=0.8588 (the CONV_2D fraction), Smemory=1.33S_{\text{memory}} = 1.33 Smemory​=1.33 (assumed INT6 memory-bandwidth speedup factor), and Scompute=1.00S_{\text{compute}} = 1.00 Scompute​=1.00 (no assumed speedup for ALU-limited execution, since the Cortex-M4F has no native sub-8-bit arithmetic datapath). This yields:
-Seffective=10.1412/1.33+0.8588/1.00≈1.029×S_{\text{effective}} = \frac{1}{0.1412/1.33 + 0.8588/1.00} \approx 1.029\timesSeffective​=0.1412/1.33+0.8588/1.001​≈1.029×
-This corrected figure—a 1.029× theoretical speedup from INT6 quantization alone, in contrast to the naive model's 1.330×—represents a 23-percentage-point overstatement by the naive uniform-clock-scaling methodology. Incorporating an additional estimated software translation overhead (unpacking INT6-packed weights to INT8 prior to computation, modeled as 4 cycles per weight, an engineering estimate not independently benchmarked via direct DWT instrumentation of the translation routine, applied to an estimated 4,200,000-parameter model, yielding 16,800,000 overhead cycles, or 0.73% of baseline total execution time) reduces the effective speedup further, to approximately 1.03× net or, under conservative assumptions, potentially below unity (i.e., a net slowdown), consistent with values reported in intermediate analysis during this work (1.029×–1.036× depending on whether translation overhead is included).
-This result is the primary quantitative justification for the architectural reframing presented in Section 5: because 85.9% of execution time is compute-bound and derives no benefit from reduced memory bandwidth, and because software-only INT6 unpacking imposes a real (if small) additional overhead with no compensating benefit to the dominant compute-bound fraction, INT6 quantization cannot be expected to meaningfully accelerate inference on this CPU architecture without dedicated hardware assistance targeting the compute-bound arithmetic itself, as opposed to hardware assistance targeting only the format-conversion step.
-4.4 MobileNetV1 INT6 Deployment Status
-We report, with explicit precision, the current status of INT6 model execution as distinct from the analytical projection in Section 4.3. The AIMET-quantized INT6 model (Section 3.3), upon deployment attempt, produced an operator-resolution failure due to the presence of TRANSPOSE (and, upon further inspection, MUL, ADD, FULLY_CONNECTED, and AVERAGE_POOL_2D) operators absent from the resolver configuration validated for the INT8 model. An expanded 16-operator resolver was subsequently authored to address this. Successful end-to-end execution and cycle-level profiling of the actual INT6-quantized model has not been completed within this work. Consequently, all INT6 speedup figures reported in Section 4.3 are Amdahl's-Law-based analytical projections computed by applying an assumed memory-bandwidth speedup factor to the empirically measured INT8 execution trace, and are not direct empirical measurements of the true INT6-quantized model's on-device execution. We regard this distinction as essential to the scientific accuracy of this report and discuss its implications further in Section 7.
+The model-weight RTL bench uses `$readmemh`, so run it from `tflm_project/`:
 
-5. FPGA Co-Processor Architecture and Verification Status
-5.1 Target Hardware Resources
-Following the empirical finding in Section 4.2–4.3 that inference time is dominated by compute-bound pointwise convolution rather than by memory-bandwidth-limited operators, the FPGA co-processor design objective was reframed from a general translation/acceleration model to a quantized-arithmetic co-processor: a CPU-dispatched, memory-mapped accelerator that assists specifically with the multiply-accumulate arithmetic inside convolution operators, leaving control flow, data staging, and non-MAC operators (Table 1's utility operators) resident on the Cortex-M4F.
-Hardware resource targets are drawn from the primary vendor datasheet (Section 2.1): a 2,400-logic-cell, 64-Kbit-RAM eFPGA fabric, addressed via the AHB-to-Wishbone bridge at base address 0x4002_0000 per the vendor's memory address decoding table, containing two hard multiplier instances each configurable as one 32×32-bit or two 16×16-bit signed multiplies. We note that a prior iteration of this work's Renode co-processor peripheral was incorrectly mapped at 0x4004_0000 (the FFE's data memory address); this has been identified as an error and the correct eFPGA fabric address has been established for subsequent hardware-interface design, though the standalone functional Renode peripheral test (Section 5.6) has not yet been re-executed against the corrected address at the time of this report.
-5.2 Architectural Reframing
-Two candidate co-processor microarchitectures were developed to answer the question of which hardware resource—synthesized soft logic, or native hard-multiplier silicon—offers the greater INT6-specific advantage on this chip:
-Design A: A LUT-fabric-synthesized array of fused unpack-and-multiply-accumulate lanes, parameterized by operand bit width, intended to quantify the area-efficiency advantage (in logic cells per MAC lane) of narrower INT6 operands relative to INT8 operands within the fixed 2,400-logic-cell budget.
-Design C: A structural utilization of the chip's native hard multiplier instances, evaluated both in native (unpacked) 16-bit mode and in a packed 32-bit mode intended to test whether operand packing could increase effective throughput beyond the native 4-products/cycle ceiling.
-5.3 Design A: LUT-Fabric Fused Unpack-Multiply-Accumulate Array
-Design A comprises three RTL modules: a combinational bit-slicing unpacker (design_a_unpack, supporting both a 4-weights-per-3-bytes INT6 packing format and a 3-weights-per-3-bytes INT8 unpacked format), a registered fused MAC lane (design_a_fused_mac_lane, parameterized by WEIGHT_BITS), and a top-level array (design_a_top) instantiating N_LANES parallel lanes. The unpacking operation is structurally fused into the same combinational path feeding the multiplier's operand input, such that no discrete clock cycle, and no intermediate memory write of an unpacked INT8 value, is consumed by format conversion—this is the RTL-level realization of the "no separate INT8 conversion step" property motivated by the software-translation-overhead finding in Section 4.3.
-A design review conducted during authorship of this report identified and corrected a defect in an earlier version of design_a_top: because the INT6 packing format yields 4 weights per 3-byte group while the (unpacked) INT8 format yields only 3 weights per 3-byte group, a fixed group size of 4 lanes per unpacker instance, as used in an initial draft, would silently multiply by a hardwired zero on every 4th lane when instantiated in INT8 mode, corrupting any area or throughput comparison between the two configurations. This was corrected by parameterizing the group size (WEIGHTS_PER_GROUP) as a function of WEIGHT_BITS, with an elaboration-time assertion guarding against non-divisible lane counts.
-5.4 Design C: Native Hard-Multiplier Utilization
-design_c_hard_multiplier is a behavioral RTL model of the vendor-documented hard multiplier macro, implementing both its 32×32 and 2×16×16 modes per the block-level schematic obtained from primary datasheet Figure 38, with a single-cycle registered latency. We explicitly note that this single-cycle latency is a stated simulation assumption, not an independently confirmed timing specification from a vendor timing datasheet for the eFPGA multiplier macro; the vendor's documented "single-cycle MAC" claim applies explicitly to the FFE's µDSP core (Section 2.1) and was not found, within the primary datasheet sections retrieved during this work, to apply identically to the eFPGA hard multiplier's timing.
-Two top-level configurations were built atop this model: design_c_native16_top, using both hard multiplier instances in native 16-bit mode (4 independent products/cycle, operand sign-extended into each 16-bit lane with zero additional cycle cost), and design_c_packed32_top, using both instances in 32-bit mode with a weight-packing scheme described in Section 5.5.
-5.5 Weight-Packing Feasibility Analysis
-A vector-by-scalar packing scheme was developed to test whether two weight values could be multiplied against one shared activation value within a single hard-multiplier operation, potentially increasing effective throughput on the 32-bit-mode path. The scheme packs two signed weights w0,w1w_0, w_1 w0​,w1​ into a single wide operand A=(w1≪k)+w0A = (w_1 \ll k) + w_0 A=(w1​≪k)+w0​, computes A×actA \times \text{act} A×act, and recovers both products w0×actw_0 \times \text{act} w0​×act and w1×actw_1 \times \text{act} w1​×act via low-bit sign-extended extraction and exact-division remainder recovery. This construction is algebraically exact for vector-by-scalar packing (a single shared multiplicand), in contrast to vector-by-vector packing of two fully independent operand pairs, which we determined analytically to be infeasible via a single plain multiply due to irreducible cross-term corruption (a1b0+a0b1a_1 b_0 + a_0 b_1 a1​b0​+a0​b1​) between the packed slots.
-A defect in the initial shift-amount derivation was identified and corrected through exhaustive software validation, and we report this correction process explicitly as it materially affects verification rigor. An initial derivation used k=weight_bits+act_bits−1k = \text{weight\_bits} + \text{act\_bits} - 1 k=weight_bits+act_bits−1; exhaustive testing over the full operand space (implemented in Python, testing all 26×26×28=1,048,5762^{6} \times 2^{6} \times 2^{8} = 1{,}048{,}576 26×26×28=1,048,576 signed combinations for the INT6-weight/INT8-activation configuration, and correspondingly 28×28×28=16,777,2162^{8} \times 2^{8} \times 2^{8} = 16{,}777{,}216 28×28×28=16,777,216 combinations for INT8/INT8) revealed a consistent, non-random failure pattern: exactly 64 mismatches for each INT6-involving configuration and 256 mismatches for the INT8/INT8 configuration, corresponding precisely to 2weight_bits2^{\text{weight\_bits}} 2weight_bits—the full range of the packed slot w1w_1 w1​—indicating a failure isolated to one specific (w0,act)(w_0, \text{act}) (w0​,act) boundary combination independent of w1w_1 w1​. This pattern was diagnosed as the standard asymmetric two's-complement overflow hazard (∣INT_MIN∣=INT_MAX+1|{\text{INT\_MIN}}| = {\text{INT\_MAX}} + 1 ∣INT_MIN∣=INT_MAX+1), occurring at w0=wmin⁡w_0 = w_{\min} w0​=wmin​, act=actmin⁡\text{act} = \text{act}_{\min} act=actmin​, where the worst-case product magnitude 2weight_bits+act_bits−22^{\text{weight\_bits}+\text{act\_bits}-2} 2weight_bits+act_bits−2 exceeds by exactly one the maximum value representable in the originally derived (weight_bits+act_bits−1)(\text{weight\_bits}+\text{act\_bits}-1) (weight_bits+act_bits−1)-bit signed field. The corrected derivation, k=weight_bits+act_bitsk = \text{weight\_bits} + \text{act\_bits} k=weight_bits+act_bits (one additional bit of headroom), was re-derived and is pending re-validation via the same exhaustive test harness at the time of this report; it has not yet been confirmed to produce zero mismatches.
-Independent of the correctness question, the required packed-operand widths were computed and confirmed to fit within the 32-bit hard-multiplier mode for all three configurations examined: 19–20 bits required for INT6-weight/INT8-activation (12–13 bits of margin against the 32-bit lane, depending on which shift-amount derivation is used), 23–24 bits for INT8/INT8 (8–9 bits margin), and 17–18 bits for INT6/INT6 (14–15 bits margin). We report as a validated negative finding, established independently of the packing scheme's own correctness, that because both INT6- and INT8-weight products against an 8-bit activation already fit within the chip's native 16-bit hard-multiplier lane without any packing (6 and 8 bits are both less than 16), the packed 32-bit-mode approach offers no throughput advantage over native unpacked 16-bit-mode multiplication for either format on this specific chip: both approaches yield an identical maximum of 4 products/cycle across the two available hard multiplier instances. The chip's specific hard-multiplier granularity (16 bits) does not differentiate INT6 from INT8 at the throughput level; any INT6-specific hardware advantage on this platform must instead derive from soft-logic area efficiency (Design A) rather than from hard-multiplier packing density (Design C).
-5.6 Verification Methodology and Preliminary Findings
-A comprehensive, three-tool verification methodology has been specified for both designs but has not been executed to completion at the time of this report:
-Icarus Verilog, for exhaustive functional correctness testing of bit-width-limited combinational modules (the unpacker, over its full input space; the hard-multiplier model, via directed corner-case and pipeline-hold tests).
-Verilator, for cycle-accurate C++ testbench simulation of integration-level behavior, including replay of the packing scheme's full exhaustive validation space against an independently-reimplemented (not transliterated) C++ reference model, and integration tests using real weight/activation data extracted from the deployed MobileNetV1 model rather than synthetic random vectors.
-Yosys, targeting a generic LUT4 technology library, for Design A area measurement, with explicit acknowledgment that this generic mapping serves as a directional proxy for the vendor's proprietary ArcticPro fabric architecture (8-LUT4 Super Logic Cell clusters with hierarchical routing) rather than an exact area equivalence claim, since no open-source synthesis backend targeting ArcticPro directly is available to this work.
-A design-review-level defect was identified and corrected in Design A's lane-grouping logic (Section 5.3) prior to any simulation being executed, and a boundary-condition defect was identified and corrected in the packing scheme's shift-amount derivation (Section 5.5) via exhaustive software (not yet RTL) testing. No RTL simulation, synthesis, or area measurement has yet been executed for either design as of this report; the specified verification suite constitutes the immediate next phase of this work (Section 8).
+```bash
+cd tflm_project
+iverilog -g2012 -s tb_model_weights -o /tmp/model_weights_tb \
+  rtl/design_a_unpack.sv rtl/design_a_fused_mac_lane.sv \
+  rtl/design_a_top.sv rtl/tb_model_weights.sv
+vvp /tmp/model_weights_tb
+```
 
-6. Discussion
-The central empirical finding of this work—that 85.9% of MobileNetV1 (α = 0.25) INT8 inference cycles on a Cortex-M4F reference-kernel implementation are attributable to compute-bound pointwise convolution, versus 13.6% to memory-bound depthwise convolution—has direct architectural implications that were not evident prior to per-operator DWT instrumentation. A naive assumption that reduced-bit-width quantization proportionally reduces inference time, or a simulation methodology that uniformly scales CPU throughput to approximate this effect, both substantially overstate the achievable benefit of INT6 quantization on this class of hardware (1.33× naive versus 1.03× Amdahl-corrected). This has a direct, testable consequence for FPGA co-processor design: an accelerator that only addresses INT6-to-INT8 format translation, without also addressing the arithmetic throughput of the dominant compute-bound operators, cannot meaningfully accelerate this workload, because format translation overhead (estimated at 0.73% of baseline execution time) is negligible relative to the 85.9% compute-bound fraction it does not touch.
-The subsequent hard-multiplier packing analysis (Section 5.5) extends this same discipline of quantitative skepticism to the FPGA design itself: an intuitively plausible technique (packing narrow INT6 operands more densely into wide hardware multipliers) was found, upon exhaustive analysis of this specific chip's documented 16-bit multiplier granularity, to provide no measurable advantage, because the granularity mismatch that would motivate packing (operand width substantially below the hardware lane width) does not exist at 6-to-16 or 8-to-16 bits. This negative result is reported with equal rigor to the positive findings in this work, consistent with the principle that a defensible engineering or scientific claim requires demonstrating not only where a proposed technique helps, but explicitly checking, and reporting, where it does not.
-Taken together, these findings redirect the expected locus of FPGA benefit on this platform toward soft-logic area efficiency (Design A): a narrower operand width permits more parallel MAC lanes within a fixed 2,400-logic-cell budget, and it is this area-driven parallelism increase—rather than any change in native multiplier throughput per operation—that constitutes the platform-specific, chip-grounded justification for INT6-targeted FPGA acceleration on the EOS S3.
+## Why compare 4, 6, and 8 bits?
 
-7. Limitations
-We enumerate the limitations of this work explicitly and in the interest of full transparency, several of which were identified during the course of the investigation itself:
-No CMSIS-NN baseline. All software reference measurements in this work were obtained against TFLM's generic, unoptimized C reference kernels. CMSIS-NN, which exploits Arm Cortex-M4F DSP SIMD instructions (e.g., SMLAD) to execute multiple INT8 multiply-accumulate operations per instruction, was not integrated into this evaluation. The reported cycle counts and any downstream FPGA speedup projections derived from them should therefore be interpreted as an upper bound relative to unoptimized reference software, not as a comparison against production-grade, SIMD-optimized embedded inference software. This is regarded as the single most significant limitation of the present quantitative results.
-INT6 model architectural mismatch. As detailed in Section 4.4, the AIMET-quantized INT6 model used a different width multiplier (100% versus 25%) and input resolution (96×96 versus 224×224) than the INT8 baseline, due to library-availability constraints encountered during model preparation. No architecturally matched INT6 model has yet been successfully deployed and profiled end-to-end. All INT6 performance figures reported in this work are Amdahl's-Law-based analytical projections applied to the INT8 empirical trace, not direct measurements of true INT6 execution.
-Simulation-only CPU-side results. All CPU-side timing figures are obtained from Renode's instruction-accurate but simulated Cortex-M4F model, using the vendor board description's 61.44 MHz systickFrequency parameter, which is below the device's documented maximum operating frequency of 80 MHz. No measurements were obtained on physical EOS S3 silicon.
-RTL verification incomplete. As detailed in Section 5.6, no RTL simulation, synthesis, or area measurement has been executed for either Design A or Design C. The packing scheme's corrected shift-amount derivation (Section 5.5) has not yet been re-validated by exhaustive re-execution. No performance, area, or power figures for either FPGA design should be considered established results of this work; they represent specified methodology and preliminary design-review findings only.
-No place-and-route, timing closure, or power analysis. Yosys-based area synthesis, where it will be performed, targets a generic LUT4 technology model as a proxy for the vendor's proprietary ArcticPro eFPGA architecture; no physical place-and-route, static timing analysis, or power measurement against real or vendor-characterized silicon has been, or is currently planned to be, performed within the scope of this work.
-Estimated software translation overhead. The 4-cycles-per-weight software INT6 unpacking cost used in the Amdahl analysis (Section 4.3) is an engineering estimate, not a value independently measured via DWT instrumentation of the actual unpacking routine executing on the simulated target.
-Single model, single configuration. All results pertain to one specific model architecture (MobileNetV1), one width multiplier configuration for the empirically profiled case, and one input resolution. Generalization to other CNN architectures, particularly those with residual connections or higher arithmetic-intensity operator mixes, has not been evaluated.
+No bit width is universally best. The choice trades model storage and weight
+traffic against quantization error and the work needed to unpack values for
+the multiply-accumulate kernel.
 
-8. Conclusion and Future Work
-This work establishes a reproducible, cycle-accurate simulation methodology for profiling quantized CNN inference on the QuickLogic EOS S3 platform and uses it to obtain a complete, empirically measured, per-operator execution trace for MobileNetV1 INT8 inference. The central finding—that 85.9% of execution time is attributable to compute-bound pointwise convolution rather than memory-bandwidth-limited operators—directly contradicts the assumption, implicit in a naive uniform-clock-scaling simulation methodology, that INT6 quantization alone would deliver a proportional inference-time speedup; the Amdahl-corrected estimate of approximately 1.03× is a substantially more modest, and we argue substantially more credible, projection. This finding motivates and is directly used to justify a reframing of embedded FPGA acceleration on this platform toward the compute-bound arithmetic core of convolution operators specifically, rather than toward INT6-to-INT8 format conversion in isolation. Preliminary RTL architecture and a validated (following correction of an identified boundary-condition defect) weight-packing feasibility analysis further show that the platform's specific hard-multiplier granularity does not confer an INT6-specific throughput advantage, redirecting the expected locus of benefit toward soft-logic area efficiency.
-Immediate next steps, in priority order, are: (1) re-execution of the corrected packing-scheme exhaustive validation to confirm zero mismatches prior to any RTL reliance on this technique; (2) execution of the full three-tool RTL verification suite (Icarus Verilog, Verilator, Yosys) specified in Section 5.6 for both Design A and Design C; (3) Yosys-derived area measurement of Design A across INT6 and INT8 configurations to quantify the lanes-per-fixed-budget advantage that is this work's core hardware hypothesis; (4) resolution of the INT6 model deployment and end-to-end profiling gap identified in Section 4.4, including reconciliation of the architectural mismatch between the INT8 and INT6 model configurations; and (5) integration of a CMSIS-NN software baseline to establish a defensible lower bound on achievable FPGA speedup relative to optimized, rather than reference, embedded software.
+The checked-in INT6 manifest contains 4,209,088 weights from the archived
+MobileNetV1 width-1.0, 224x224 artifact. Its ideal packed weight sizes are:
 
+| Weight format | Packed bytes | Binary MiB | Storage change vs W8 |
+| --- | ---: | ---: | ---: |
+| W8 | 4,209,088 | 4.014 | baseline |
+| W6 | 3,156,816 | 3.011 | 25% fewer weight bytes |
+| W4 | 2,104,544 | 2.007 | 50% fewer weight bytes |
+
+These are weight payloads only: they exclude encodings, model metadata,
+activations, firmware, and alignment or container overhead. Against the
+nominal 2 MiB QuickFeather flash capacity used by the repository's analytical
+report, even this ideal W4 payload is slightly too large. Therefore this
+archived full-width example does not show that W6 or W4 fits the target. The
+selected width-0.25, 128x128 configuration has no checked-in reduced model or
+firmware ELF yet, so its fit is unmeasured.
+
+W8 does **not** inherently fail on a microcontroller. It can be preferable
+because byte weights are straightforward to store, move, and consume with
+existing kernels and int8 NPUs. W8 becomes a problem when the chosen model's
+weights exceed the device's available flash or when weight reads dominate
+energy or latency. W6 saves one quarter of the weight payload relative to W8,
+while W4 halves it. The repository has no real validation-set result showing
+that W4 loses too much accuracy, so that common trade-off is a hypothesis to
+measure here, not a result.
+
+INT6 is useful as an intermediate experiment: it tests whether a moderate
+storage reduction can justify custom packing and decoding before accepting
+the larger quantization step of W4. It is not a native Cortex-M4 arithmetic
+width. The Cortex-M4 DSP instructions operate on byte and halfword lanes; the
+current accelerator explicitly unpacks four 6-bit weights from three bytes.
+The extra packing and decode work could erase memory or compute gains, which
+is why the project measures the kernel and transfer path separately.
+
+W4 has simpler storage alignment: two nibbles fit in one byte, while four
+INT6 values occupy three bytes. That makes W4 extraction boundaries simpler,
+but it does not give the Cortex-M4 a native 4-bit MAC. Values still need to be
+extracted, sign-extended, and arranged into lanes supported by the multiply
+instructions. Alignment alone does not establish a lower instruction count
+or faster kernel. This repository has no comparable optimized W4 kernel or
+W4 RTL result; a fair answer requires compiling and benchmarking matched W4,
+W6, and W8 kernels on the same target.
+
+The paper linked by the question is Capotondi et al., *CMix-NN: Mixed
+Low-Precision CNN Library for Memory-Constrained Edge Devices*. It describes
+mixed 8-, 4-, and 2-bit operands on Cortex-M-class devices and is relevant
+evidence that software sub-byte kernels can be engineered. It does not study
+INT6, and it is not the power-of-two quantization paper described in the
+question. Its MobileNet results report that homogeneous W4A4 can have much
+lower Top-1 accuracy than its selected mixed-precision configurations; this
+shows why 4-bit accuracy must be measured per model and layer policy. It
+supports testing W4 but does not establish this repository's W4 accuracy or
+performance.
+[IEEE paper](https://ieeexplore.ieee.org/document/9049084) ·
+[author manuscript](https://iris.unimore.it/bitstream/11380/1227269/2/CMix-NN_Mixed_Low-Precision_CNN_Library_for_Memory-Constrained_Edge_Devices.pdf)
+
+## What the measurements mean
+
+The repository reports several different kinds of evidence; they should not
+be read as one end-to-end latency number:
+
+- **Instruction counts and cycle estimates** come from compiled Cortex-M4
+  kernels and analytical instruction-cost assumptions. The available ARM
+  instruction table assumes zero wait states, and some branch/unpack costs and
+  configured clocks are still unresolved. Renode checks functional behavior;
+  it is not cycle-accurate Cortex-M4 silicon timing.
+- **RTL and Renode checks** validate selected dot-product vectors and modeled
+  peripheral transactions. The microbenchmark log records 90 matching Renode
+  peripheral accesses, but per-call access timing and physical bus latency
+  have not been established.
+- **The transfer-time script** is a sensitivity calculation, not a bus or
+  hardware simulation. It assumes 8 call-control accesses plus two modeled
+  accesses per four-term group, an assumed 10 MHz Wishbone clock, and 1, 3,
+  or 5 Wishbone cycles per access. Only the 1-cycle case is an optimistic
+  lower-bound scenario; 3 and 5 are scenarios. CPU times are analytical loop
+  estimates. The model excludes FPGA compute time, driver/setup work, and
+  additional stalls.
+
+Selected output from `python3 scripts/simulate_transfer_wallclock.py`:
+
+| Dot-product terms K | CPU W8 estimate (µs) | CPU W6A8 estimate (µs) | Modeled transfer floor at 1 cycle/access (µs) | Transfer scenario at 3 cycles/access (µs) |
+| ---: | ---: | ---: | ---: | ---: |
+| 9 | 0.638–0.712 | 0.874–0.949 | 1.400 | 4.200 |
+| 27 | 1.488–1.662 | 2.039–2.214 | 2.200 | 6.600 |
+| 512 | 27.200–30.400 | 37.280–40.480 | 26.400 | 79.200 |
+| 1,024 | 54.400–60.800 | 74.560–80.960 | 52.000 | 156.000 |
+
+At K=1,024, even the optimistic transfer-only floor is about as long as the
+estimated W8 CPU loop, before FPGA computation or driver overhead. At three
+cycles per modeled access, transfer alone exceeds either CPU estimate. This
+supports the concern that moving operands can erase an arithmetic speedup; it
+does not predict actual board latency. Exact bridge ACK/read/write/setup
+latencies, batching behavior, and configured clocks are needed for that.
+Reproduce the table with:
+
+```bash
+python3 scripts/simulate_transfer_wallclock.py
+```
+
+## Power, W6A8, and workload scope
+
+Power has been considered in the analytical model, but this checkout contains
+no per-kernel or whole-inference board power measurement. It records EOS S3
+CoreMark reference current and derives CPU energy-per-cycle values from those
+conditions. Those reference values are not measurements of these kernels.
+FPGA dynamic energy, bridge-transfer energy, flash-read energy, and CPU stall
+power are unknown, so absolute accelerator energy and battery-life gains
+cannot be claimed. A hardware result should measure synchronized rail power
+and inference duration for matched inputs, then report energy per inference
+for CPU-only and accelerator runs.
+
+W6A8 is the current experiment: only weights are packed to 6 bits, while
+activations remain 8-bit. This avoids sub-byte activation storage and keeps
+the activation side aligned with byte-oriented software and current int8
+accelerator interfaces. It still requires the weight decoder and does not
+mean that the full layer pipeline is complete or bit-exact: offset correction,
+bias, per-channel requantization, and activation functions also matter.
+
+The model under study is MobileNetV1, a CNN. The four-lane dot-product unit
+itself is a general vector operation and could also serve dense layers, but
+the current measurements do not establish dense-network performance. CNN
+cost depends on layer shape: depthwise layers have short dot products and can
+be dominated by call overhead; pointwise convolutions behave much like dense
+channel products and provide longer dot products; activation reuse and
+spatial output count also affect whole-layer cost. The listed K values are
+representative dot-product lengths, not whole-network timings.
+
+## Comparison with an MCU NPU
+
+Nordic's current Axon documentation says the nRF54LM20B NPU targets quantized
+INT8 models and supports common CNN operations including convolution and
+fully connected layers. Nordic publishes a Visual Wake Words MobileNetV1
+0.25x result of 14.4 ms and 121 µJ on Axon, compared with 223 ms on its 128 MHz
+Cortex-M33 CPU. Those are Nordic's measurements for its platform and
+workload, not an apples-to-apples comparison with this EOS S3 Renode project.
+The comparison matters because an available INT8 NPU can be the better choice
+when the model maps to its supported operators; this repository's W6A8
+accelerator is a custom-RTL study for a different target and has not shown a
+system-level win over such an NPU.
+[Nordic Axon benchmarks](https://www.nordicsemi.com/Products/Technologies/Edge-AI/Axon-NPU?lang=en) ·
+[nRF54LM20B Axon specification](https://docs.nordicsemi.com/r/bundle/ps_nrf54lm20a/page/axons.html?contentId=Pz~24MzWH~Qnh7IkYi65Nw)
+
+## Scope and known limitations
+
+- The checked-in manifest and 4/6/8-bit storage comparison describe the
+  archived width-1.0, 224x224 model. The selected width-0.25, 128x128 model
+  does not have a checked-in converted model or ELF.
+- Quantization scripts use a dummy calibration/input path unless replaced
+  with a representative dataset. Logit divergence and weight MAE/MSE from
+  that path are not validation accuracy.
+- The manifest's AIMET weights use asymmetric affine offsets. The current
+  raw signed INT6 dot-product RTL sign-extends codes and does not implement
+  the complete affine layer pipeline. Matching packed codes alone does not
+  establish end-to-end model equivalence.
+- Absolute latency, board power, energy per inference, FPGA resource fit on
+  EOS S3, and a measured W4 accuracy/performance point remain open.
+
+## Project layout
+
+- `tests/` contains the maintained Python checks.
+- `config/` holds the selected project configuration and analytical cost/energy
+  inputs.
+- `scripts/` contains report generation, validators, and analysis tools.
+- `results/` stores generated analytical reports and validation artifacts.
+- `docs/` contains encoding, kernel, source, status, and open-question notes.
+- `tflm_project/tools/quantization/` contains AIMET/model conversion tools;
+  `tools/encoding/` contains packing and manifest analysis utilities.
+- `tflm_project/src/`, `include/`, and `build/firmware/` contain firmware
+  sources, headers, and build outputs.
+- `tflm_project/mobilenet_inference/`, `rtl/`, and `benchmarks/` contain the
+  Renode platform, RTL, testbenches, and benchmark harnesses.
+- `tflm_project/models_v1*`, `tflite_v1/`, and `results_v1/` contain archived
+  model artifacts and quantization results.

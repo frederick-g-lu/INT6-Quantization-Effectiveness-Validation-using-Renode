@@ -1,0 +1,18 @@
+]0;Renode[39;49m[32m[23:29:24.6890] [INFO] Loaded monitor commands from: /opt/renode/scripts/monitor.py
+[39;49m[0mRenode, version 1.17.0 (1.17.0+20260907gitf1dd1b4af)
+
+[91m(monitor) [0mi @/tmp/phase3_S2_renode_u8sik_hb/phase3.resc
+[39;49m[32m[23:29:24.8217] [INFO] Including script(s): /tmp/phase3_S2_renode_u8sik_hb/phase3.resc
+[39;49m[39;49m[32m[23:29:24.8369] [INFO] System bus created.
+[39;49m[39;49m[32m[23:29:25.4774] [INFO] sysbus: Loading block of 23148 bytes length at 0x60000000.
+[39;49m[39;49m[32m[23:29:25.4890] [INFO] sysbus: Loading block of 65536 bytes length at 0x20000000.
+[39;49m[39;49m[32m[23:29:25.4892] [INFO] sysbus: Loading block of 32768 bytes length at 0x20010000.
+[39;49mStarting emulation...
+[39;49m[32m[23:29:25.5642] [INFO] cpu: Setting initial values: PC = 0x60000045, SP = 0x20018000.
+[39;49m[39;49m[32m[23:29:25.5658] [INFO] EOS: Machine started.
+[39;49m[33m(EOS) [0mquit
+quit
+[92mR[0m[92me[0m[92mn[0m[92mo[0m[92md[0m[92me[0m[92m [0m[92mi[0m[92ms[0m[92m [0m[92mq[0m[92mu[0m[92mi[0m[92mt[0m[92mt[0m[92mi[0m[92mn[0m[92mg[0m[92m[0m[92m
+[0m[92m[0m[0m[0m[39;49m[32m[23:29:26.4866] [INFO] EOS: Machine paused.
+[39;49m[39;49m[32m[23:29:26.5065] [INFO] EOS: Disposed.
+[39;49m

@@ -1,0 +1,49 @@
+{
+  "label": "RTL-simulated",
+  "s2_python_translator": {
+    "status": "PASS",
+    "checks": 70
+  },
+  "s2_rtl_translator": {
+    "status": "PASS",
+    "checks": "64 codes x 4 lanes"
+  },
+  "s3_fused_dot": [
+    {
+      "workload": "stem",
+      "K": 27,
+      "groups": 7,
+      "status": "RTL-simulated"
+    },
+    {
+      "workload": "depthwise",
+      "K": 9,
+      "groups": 3,
+      "status": "RTL-simulated"
+    },
+    {
+      "workload": "pointwise_small",
+      "K": 32,
+      "groups": 8,
+      "status": "RTL-simulated"
+    },
+    {
+      "workload": "pointwise_medium",
+      "K": 512,
+      "groups": 128,
+      "status": "RTL-simulated"
+    },
+    {
+      "workload": "pointwise_large",
+      "K": 1024,
+      "groups": 256,
+      "status": "RTL-simulated"
+    },
+    {
+      "workload": "fc",
+      "K": 1024,
+      "groups": 256,
+      "status": "RTL-simulated"
+    }
+  ]
+}

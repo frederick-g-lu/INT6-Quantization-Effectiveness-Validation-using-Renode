@@ -1,0 +1,32 @@
+{
+  "label": "Analytical",
+  "host_compiler": "/usr/bin/gcc",
+  "host_compiler_version": "gcc (GCC) 16.2.1 20260810",
+  "host_flags": [
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fPIC",
+    "-shared",
+    "-DHOST_TEST"
+  ],
+  "arm_compiler": "arm-none-eabi-gcc",
+  "arm_objdump": "arm-none-eabi-objdump",
+  "arm_flags": [
+    "-mcpu=cortex-m4",
+    "-mthumb",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-O2",
+    "-g3",
+    "-Wall",
+    "-Wextra",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-std=c11"
+  ],
+  "arm_build_status": "PASS: standalone Phase 3 ELFs built",
+  "arm_size": "arm-none-eabi-size"
+}

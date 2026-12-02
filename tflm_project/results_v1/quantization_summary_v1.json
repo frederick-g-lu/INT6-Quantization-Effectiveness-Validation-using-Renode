@@ -7,16 +7,16 @@
   "results": {
     "int8": {
       "theoretical_mb": 4.035926818847656,
-      "mae": 2.303471803665161,
-      "kl": 0.12824873626232147,
+      "mae": 2.576068878173828,
+      "kl": 0.13719679415225983,
       "divergence_ref": "FP32",
       "n_layers": 28,
       "scheme": "post_training_tf_enhanced"
     },
     "int6": {
       "theoretical_mb": 3.026945114135742,
-      "mae": 1.920460820198059,
-      "kl": 0.599239706993103,
+      "mae": 1.863702416419983,
+      "kl": 0.6147980093955994,
       "divergence_ref": "INT8 baseline",
       "n_layers": 28,
       "scheme": "post_training_tf_enhanced"

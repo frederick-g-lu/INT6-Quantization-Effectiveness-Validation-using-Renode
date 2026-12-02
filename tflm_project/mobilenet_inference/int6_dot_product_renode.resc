@@ -1,0 +1,51 @@
+# Boardless Renode known-vector test for the model-shaped INT6 dot product.
+# Run from the repository root:
+#   renode --console --disable-xwt -P -1 \
+#     tflm_project/mobilenet_inference/int6_dot_product_renode.resc
+
+mach add "EOS"
+machine LoadPlatformDescription @tflm_project/mobilenet_inference/eos-s3-fpga-dot-product.repl
+
+# First seven packed words of the canonical conv_stem filter.
+sysbus WriteByte 0x20080000 0xd5
+sysbus WriteByte 0x20080001 0x97
+sysbus WriteByte 0x20080002 0x69
+sysbus WriteByte 0x20080003 0xd3
+sysbus WriteByte 0x20080004 0xc2
+sysbus WriteByte 0x20080005 0x0d
+sysbus WriteByte 0x20080006 0x74
+sysbus WriteByte 0x20080007 0x44
+sysbus WriteByte 0x20080008 0x5d
+sysbus WriteByte 0x20080009 0x55
+sysbus WriteByte 0x2008000a 0x53
+sysbus WriteByte 0x2008000b 0x70
+sysbus WriteByte 0x2008000c 0x37
+sysbus WriteByte 0x2008000d 0x38
+sysbus WriteByte 0x2008000e 0x7d
+sysbus WriteByte 0x2008000f 0x9e
+sysbus WriteByte 0x20080010 0x87
+sysbus WriteByte 0x20080011 0x3d
+sysbus WriteByte 0x20080012 0x1e
+sysbus WriteByte 0x20080013 0xc0
+sysbus WriteByte 0x20080014 0x22
+
+# 27 deterministic INT8 activations plus one zero padding lane.
+sysbus WriteDoubleWord 0x20081000 0xfad5b08b
+sysbus WriteDoubleWord 0x20081004 0x8e69441f
+sysbus WriteDoubleWord 0x20081008 0x22fdd8b3
+sysbus WriteDoubleWord 0x2008100c 0xb6916c47
+sysbus WriteDoubleWord 0x20081010 0x4a2500db
+sysbus WriteDoubleWord 0x20081014 0xdeb9946f
+sysbus WriteDoubleWord 0x20081018 0x004d2803
+
+sysbus WriteDoubleWord 0x40020004 0x3
+sysbus WriteDoubleWord 0x40020020 0x20080000
+sysbus WriteDoubleWord 0x40020024 0x20081000
+sysbus WriteDoubleWord 0x40020028 0x7
+sysbus WriteDoubleWord 0x4002002c 0x0
+sysbus WriteDoubleWord 0x40020000 0x1
+
+sysbus ReadDoubleWord 0x40020018
+sysbus ReadDoubleWord 0x40020030
+sysbus ReadDoubleWord 0x40020014
+quit

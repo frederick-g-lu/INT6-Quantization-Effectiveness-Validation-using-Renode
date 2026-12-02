@@ -1,0 +1,15 @@
+{
+  "label": "Modeled",
+  "status": "PASS",
+  "firmware": "tflm_project/benchmarks/phase4_fpga_microbenchmark.elf",
+  "renode_command": "sysbus LogPeripheralAccess fabric True",
+  "uart_markers": {
+    "start": true,
+    "done": true
+  },
+  "renode_access_matches": 90,
+  "quit_reason": "script_quit",
+  "reason": "Per-call counters require parsing the complete Renode peripheral log.",
+  "renode_log": "/tmp/phase4_fpga_microbenchmark_renode.log",
+  "uart_log": "/tmp/phase4_fpga_microbenchmark_uart.log"
+}

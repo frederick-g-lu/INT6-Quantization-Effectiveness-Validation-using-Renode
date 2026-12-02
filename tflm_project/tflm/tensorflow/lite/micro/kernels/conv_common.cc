@@ -74,7 +74,12 @@ ConvParams ConvParamsQuantized(const TfLiteConvParams& params,
 
 void* ConvInit(TfLiteContext* context, const char* buffer, size_t length) {
   TFLITE_DCHECK(context->AllocatePersistentBuffer != nullptr);
-  return context->AllocatePersistentBuffer(context, sizeof(OpDataConv));
+    auto* data = static_cast<OpDataConv*>(
+            context->AllocatePersistentBuffer(context, sizeof(OpDataConv)));
+#ifdef USE_FPGA
+    data->fpga_buffer_index = -1;
+#endif
+    return data;
 }
 
 TfLiteStatus CalculateOpDataConv(TfLiteContext* context, TfLiteNode* node,
@@ -209,6 +214,16 @@ TfLiteStatus ConvPrepare(TfLiteContext* context, TfLiteNode* node) {
     context->RequestScratchBufferInArena(context, filter_size,
                                          &data->filter_buffer_index);
   }
+
+#ifdef USE_FPGA
+    if (input->type == kTfLiteInt8 && filter->type == kTfLiteInt8) {
+        const int filter_size = filter->dims->data[1] * filter->dims->data[2] *
+                                                        filter->dims->data[3];
+        const int groups = (filter_size + 3) / 4;
+        context->RequestScratchBufferInArena(context, groups * 7,
+                                                                                 &data->fpga_buffer_index);
+    }
+#endif
 
 #ifdef USE_TFLM_COMPRESSION
 

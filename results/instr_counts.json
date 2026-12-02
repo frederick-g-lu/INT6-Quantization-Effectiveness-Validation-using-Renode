@@ -1,0 +1,809 @@
+{
+  "label": "Analytical",
+  "status": "FROM_REAL_OBJDUMP",
+  "source_logs": [
+    "results/logs/phase3_S0_objdump.txt",
+    "results/logs/phase3_S1_objdump.txt",
+    "results/logs/phase3_S1b_objdump.txt",
+    "results/logs/phase3_S2_objdump.txt"
+  ],
+  "method": "arm-none-eabi-objdump -d -S; parse each function symbol; identify backward branches; count instructions from loop target through back edge; classify mnemonics by load/store, branch, multiply-accumulate, unpack, or other.",
+  "compiler_flags": [
+    "-mcpu=cortex-m4",
+    "-mthumb",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-O2",
+    "-g3",
+    "-Wall",
+    "-Wextra",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-std=c11"
+  ],
+  "mac_definition": "MACs per iteration are the count of smlad/smlabb/smlabt/smlatb/smlatt mnemonics in that parsed loop body.",
+  "arms": {
+    "S0": {
+      "implementation": "inline ARM asm: sxtb16 and smlad; no CMSIS/ACLE intrinsic",
+      "instruction_count_total": 40,
+      "instruction_loops": [
+        {
+          "start": "0x6000057e",
+          "end": "0x600005ac",
+          "instruction_count": 14,
+          "instruction_classes": {
+            "other": 5,
+            "load": 2,
+            "unpack": 4,
+            "multiply_accumulate": 2,
+            "branch": 1
+          },
+          "smlad_count": 2,
+          "macs_per_iteration": 4,
+          "body_instructions": [
+            "6000057e:\teb06 030e \tadd.w\tr3, r6, lr",
+            "60000582:\t681b      \tldr\tr3, [r3, #0]",
+            "60000584:\teb05 0c0e \tadd.w\tip, r5, lr",
+            "60000588:\tf8dc c000 \tldr.w\tip, [ip]",
+            "6000058c:\tfa2f f783 \tsxtb16\tr7, r3",
+            "60000590:\tfa2f f393 \tsxtb16\tr3, r3, ror #8",
+            "60000594:\tfa2f f88c \tsxtb16\tr8, ip",
+            "60000598:\tfa2f fc9c \tsxtb16\tip, ip, ror #8",
+            "6000059c:\tfb27 0008 \tsmlad\tr0, r7, r8, r0",
+            "600005a0:\tfb23 000c \tsmlad\tr0, r3, ip, r0",
+            "600005a4:\t4673      \tmov\tr3, lr",
+            "600005a6:\tf10e 0e04 \tadd.w\tlr, lr, #4",
+            "600005aa:\t4572      \tcmp\tr2, lr",
+            "600005ac:\td2e7      \tbcs.n\t6000057e <dot_i8+0x1e>"
+          ],
+          "back_edge": "600005ac:\td2e7      \tbcs.n\t6000057e <dot_i8+0x1e>"
+        },
+        {
+          "start": "0x600005b8",
+          "end": "0x600005c6",
+          "instruction_count": 5,
+          "instruction_classes": {
+            "load": 2,
+            "other": 1,
+            "multiply_accumulate": 1,
+            "branch": 1
+          },
+          "smlad_count": 0,
+          "macs_per_iteration": 1,
+          "body_instructions": [
+            "600005b8:\tf913 5b01 \tldrsb.w\tr5, [r3], #1",
+            "600005bc:\tf911 2b01 \tldrsb.w\tr2, [r1], #1",
+            "600005c0:\t429c      \tcmp\tr4, r3",
+            "600005c2:\tfb05 0002 \tmla\tr0, r5, r2, r0",
+            "600005c6:\td1f7      \tbne.n\t600005b8 <dot_i8+0x58>"
+          ],
+          "back_edge": "600005c6:\td1f7      \tbne.n\t600005b8 <dot_i8+0x58>"
+        },
+        {
+          "start": "0x600005ae",
+          "end": "0x600005ce",
+          "instruction_count": 13,
+          "instruction_classes": {
+            "other": 7,
+            "branch": 3,
+            "load": 2,
+            "multiply_accumulate": 1
+          },
+          "smlad_count": 0,
+          "macs_per_iteration": 1,
+          "body_instructions": [
+            "600005ae:\t429a      \tcmp\tr2, r3",
+            "600005b0:\td90a      \tbls.n\t600005c8 <dot_i8+0x68>",
+            "600005b2:\t4419      \tadd\tr1, r3",
+            "600005b4:\t4423      \tadd\tr3, r4",
+            "600005b6:\t4414      \tadd\tr4, r2",
+            "600005b8:\tf913 5b01 \tldrsb.w\tr5, [r3], #1",
+            "600005bc:\tf911 2b01 \tldrsb.w\tr2, [r1], #1",
+            "600005c0:\t429c      \tcmp\tr4, r3",
+            "600005c2:\tfb05 0002 \tmla\tr0, r5, r2, r0",
+            "600005c6:\td1f7      \tbne.n\t600005b8 <dot_i8+0x58>",
+            "600005c8:\te8bd 81f0 \tldmia.w\tsp!, {r4, r5, r6, r7, r8, pc}",
+            "600005cc:\t4618      \tmov\tr0, r3",
+            "600005ce:\te7ee      \tb.n\t600005ae <dot_i8+0x4e>"
+          ],
+          "back_edge": "600005ce:\te7ee      \tb.n\t600005ae <dot_i8+0x4e>"
+        }
+      ],
+      "selected_hot_paths": {
+        "main": {
+          "address_range": "0x6000057e-0x600005ac",
+          "instructions_per_iteration": 14,
+          "macs_per_iteration": 4,
+          "instructions_per_mac": 3.5,
+          "instructions_per_group_of_4": 14,
+          "instruction_classes": {
+            "other": 5,
+            "load": 2,
+            "unpack": 4,
+            "multiply_accumulate": 2,
+            "branch": 1
+          },
+          "smlad_count": 2,
+          "body_instructions": [
+            "6000057e:\teb06 030e \tadd.w\tr3, r6, lr",
+            "60000582:\t681b      \tldr\tr3, [r3, #0]",
+            "60000584:\teb05 0c0e \tadd.w\tip, r5, lr",
+            "60000588:\tf8dc c000 \tldr.w\tip, [ip]",
+            "6000058c:\tfa2f f783 \tsxtb16\tr7, r3",
+            "60000590:\tfa2f f393 \tsxtb16\tr3, r3, ror #8",
+            "60000594:\tfa2f f88c \tsxtb16\tr8, ip",
+            "60000598:\tfa2f fc9c \tsxtb16\tip, ip, ror #8",
+            "6000059c:\tfb27 0008 \tsmlad\tr0, r7, r8, r0",
+            "600005a0:\tfb23 000c \tsmlad\tr0, r3, ip, r0",
+            "600005a4:\t4673      \tmov\tr3, lr",
+            "600005a6:\tf10e 0e04 \tadd.w\tlr, lr, #4",
+            "600005aa:\t4572      \tcmp\tr2, lr",
+            "600005ac:\td2e7      \tbcs.n\t6000057e <dot_i8+0x1e>"
+          ],
+          "word_loads": 2,
+          "byte_loads": 0
+        },
+        "tail": {
+          "address_range": "0x600005b8-0x600005c6",
+          "instructions_per_iteration": 5,
+          "macs_per_iteration": 1,
+          "instructions_per_mac": 5.0,
+          "instructions_per_group_of_4": 20,
+          "instruction_classes": {
+            "load": 2,
+            "other": 1,
+            "multiply_accumulate": 1,
+            "branch": 1
+          },
+          "smlad_count": 0,
+          "body_instructions": [
+            "600005b8:\tf913 5b01 \tldrsb.w\tr5, [r3], #1",
+            "600005bc:\tf911 2b01 \tldrsb.w\tr2, [r1], #1",
+            "600005c0:\t429c      \tcmp\tr4, r3",
+            "600005c2:\tfb05 0002 \tmla\tr0, r5, r2, r0",
+            "600005c6:\td1f7      \tbne.n\t600005b8 <dot_i8+0x58>"
+          ],
+          "word_loads": 0,
+          "byte_loads": 2
+        }
+      },
+      "discarded_overlapping_or_epilogue_paths": [
+        {
+          "start": "0x600005ae",
+          "end": "0x600005ce",
+          "instruction_count": 13,
+          "instruction_classes": {
+            "other": 7,
+            "branch": 3,
+            "load": 2,
+            "multiply_accumulate": 1
+          },
+          "smlad_count": 0,
+          "macs_per_iteration": 1,
+          "body_instructions": [
+            "600005ae:\t429a      \tcmp\tr2, r3",
+            "600005b0:\td90a      \tbls.n\t600005c8 <dot_i8+0x68>",
+            "600005b2:\t4419      \tadd\tr1, r3",
+            "600005b4:\t4423      \tadd\tr3, r4",
+            "600005b6:\t4414      \tadd\tr4, r2",
+            "600005b8:\tf913 5b01 \tldrsb.w\tr5, [r3], #1",
+            "600005bc:\tf911 2b01 \tldrsb.w\tr2, [r1], #1",
+            "600005c0:\t429c      \tcmp\tr4, r3",
+            "600005c2:\tfb05 0002 \tmla\tr0, r5, r2, r0",
+            "600005c6:\td1f7      \tbne.n\t600005b8 <dot_i8+0x58>",
+            "600005c8:\te8bd 81f0 \tldmia.w\tsp!, {r4, r5, r6, r7, r8, pc}",
+            "600005cc:\t4618      \tmov\tr0, r3",
+            "600005ce:\te7ee      \tb.n\t600005ae <dot_i8+0x4e>"
+          ],
+          "back_edge": "600005ce:\te7ee      \tb.n\t600005ae <dot_i8+0x4e>"
+        }
+      ],
+      "iterations_as_function_of_N": "main loop floor(N/2), tail path N mod 2",
+      "instruction_quotes": {
+        "sxtb16": "6000058c:\tfa2f f783 \tsxtb16\tr7, r3",
+        "smlad": "6000059c:\tfb27 0008 \tsmlad\tr0, r7, r8, r0",
+        "sbfx": "NOT FOUND",
+        "pkhbt": "NOT FOUND"
+      },
+      "iterations": "function of N determined by kernel source: S0/S1 process pairs or groups; S1b/unpack process one term per loop; exact tail paths are retained in the loop evidence."
+    },
+    "S1": {
+      "implementation": "inline ARM asm: ldr, sbfx, pkhbt, sxtb16, sxtb16 ror #8, and smlad; dot_i6.c is DISCARDED",
+      "instruction_count_total": 62,
+      "instruction_loops": [
+        {
+          "start": "0x60000576",
+          "end": "0x600005b6",
+          "instruction_count": 19,
+          "instruction_classes": {
+            "other": 8,
+            "load": 2,
+            "unpack": 6,
+            "multiply_accumulate": 2,
+            "branch": 1
+          },
+          "smlad_count": 2,
+          "macs_per_iteration": 4,
+          "body_instructions": [
+            "60000576:\t46f4      \tmov\tip, lr",
+            "60000578:\tf8dc 3000 \tldr.w\tr3, [ip]",
+            "6000057c:\tf10c 0c03 \tadd.w\tip, ip, #3",
+            "60000580:\t46e6      \tmov\tlr, ip",
+            "60000582:\tf343 0805 \tsbfx\tr8, r3, #0, #6",
+            "60000586:\tf343 1785 \tsbfx\tr7, r3, #6, #6",
+            "6000058a:\tf343 3905 \tsbfx\tr9, r3, #12, #6",
+            "6000058e:\tf343 4385 \tsbfx\tr3, r3, #18, #6",
+            "60000592:\tf8d1 c000 \tldr.w\tip, [r1]",
+            "60000596:\tf101 0104 \tadd.w\tr1, r1, #4",
+            "6000059a:\teac8 4809 \tpkhbt\tr8, r8, r9, lsl #16",
+            "6000059e:\teac7 4303 \tpkhbt\tr3, r7, r3, lsl #16",
+            "600005a2:\tfa2f f78c \tsxtb16\tr7, ip",
+            "600005a6:\tfa2f fc9c \tsxtb16\tip, ip, ror #8",
+            "600005aa:\tfb28 0007 \tsmlad\tr0, r8, r7, r0",
+            "600005ae:\tfb23 000c \tsmlad\tr0, r3, ip, r0",
+            "600005b2:\t3601      \tadds\tr6, #1",
+            "600005b4:\t42b5      \tcmp\tr5, r6",
+            "600005b6:\td1de      \tbne.n\t60000576 <dot_i6_pkhbt+0x16>"
+          ],
+          "back_edge": "600005b6:\td1de      \tbne.n\t60000576 <dot_i6_pkhbt+0x16>"
+        },
+        {
+          "start": "0x600005c8",
+          "end": "0x600005f8",
+          "instruction_count": 16,
+          "instruction_classes": {
+            "other": 8,
+            "unpack": 1,
+            "load": 2,
+            "multiply_accumulate": 1,
+            "branch": 4
+          },
+          "smlad_count": 0,
+          "macs_per_iteration": 1,
+          "body_instructions": [
+            "600005c8:\tbb35      \tcbnz\tr5, 60000618 <dot_i6_pkhbt+0xb8>",
+            "600005ca:\tf341 0105 \tsbfx\tr1, r1, #0, #6",
+            "600005ce:\tf914 3f01 \tldrsb.w\tr3, [r4, #1]!",
+            "600005d2:\tf10c 0c01 \tadd.w\tip, ip, #1",
+            "600005d6:\t4562      \tcmp\tr2, ip",
+            "600005d8:\tfb01 0003 \tmla\tr0, r1, r3, r0",
+            "600005dc:\td917      \tbls.n\t6000060e <dot_i6_pkhbt+0xae>",
+            "600005de:\tf8de 1000 \tldr.w\tr1, [lr]",
+            "600005e2:\tf00c 0303 \tand.w\tr3, ip, #3",
+            "600005e6:\teb03 0343 \tadd.w\tr3, r3, r3, lsl #1",
+            "600005ea:\t2b03      \tcmp\tr3, #3",
+            "600005ec:\tf021 417f \tbic.w\tr1, r1, #4278190080\t@ 0xff000000",
+            "600005f0:\tea4f 0543 \tmov.w\tr5, r3, lsl #1",
+            "600005f4:\td00d      \tbeq.n\t60000612 <dot_i6_pkhbt+0xb2>",
+            "600005f6:\t2d0c      \tcmp\tr5, #12",
+            "600005f8:\td1e6      \tbne.n\t600005c8 <dot_i6_pkhbt+0x68>"
+          ],
+          "back_edge": "600005f8:\td1e6      \tbne.n\t600005c8 <dot_i6_pkhbt+0x68>"
+        },
+        {
+          "start": "0x600005de",
+          "end": "0x6000060c",
+          "instruction_count": 15,
+          "instruction_classes": {
+            "load": 2,
+            "other": 7,
+            "branch": 4,
+            "unpack": 1,
+            "multiply_accumulate": 1
+          },
+          "smlad_count": 0,
+          "macs_per_iteration": 1,
+          "body_instructions": [
+            "600005de:\tf8de 1000 \tldr.w\tr1, [lr]",
+            "600005e2:\tf00c 0303 \tand.w\tr3, ip, #3",
+            "600005e6:\teb03 0343 \tadd.w\tr3, r3, r3, lsl #1",
+            "600005ea:\t2b03      \tcmp\tr3, #3",
+            "600005ec:\tf021 417f \tbic.w\tr1, r1, #4278190080\t@ 0xff000000",
+            "600005f0:\tea4f 0543 \tmov.w\tr5, r3, lsl #1",
+            "600005f4:\td00d      \tbeq.n\t60000612 <dot_i6_pkhbt+0xb2>",
+            "600005f6:\t2d0c      \tcmp\tr5, #12",
+            "600005f8:\td1e6      \tbne.n\t600005c8 <dot_i6_pkhbt+0x68>",
+            "600005fa:\tf341 3105 \tsbfx\tr1, r1, #12, #6",
+            "600005fe:\tf914 3f01 \tldrsb.w\tr3, [r4, #1]!",
+            "60000602:\tf10c 0c01 \tadd.w\tip, ip, #1",
+            "60000606:\t4562      \tcmp\tr2, ip",
+            "60000608:\tfb01 0003 \tmla\tr0, r1, r3, r0",
+            "6000060c:\td8e7      \tbhi.n\t600005de <dot_i6_pkhbt+0x7e>"
+          ],
+          "back_edge": "6000060c:\td8e7      \tbhi.n\t600005de <dot_i6_pkhbt+0x7e>"
+        },
+        {
+          "start": "0x600005ce",
+          "end": "0x60000616",
+          "instruction_count": 23,
+          "instruction_classes": {
+            "load": 3,
+            "other": 10,
+            "multiply_accumulate": 2,
+            "branch": 6,
+            "unpack": 2
+          },
+          "smlad_count": 0,
+          "macs_per_iteration": 2,
+          "body_instructions": [
+            "600005ce:\tf914 3f01 \tldrsb.w\tr3, [r4, #1]!",
+            "600005d2:\tf10c 0c01 \tadd.w\tip, ip, #1",
+            "600005d6:\t4562      \tcmp\tr2, ip",
+            "600005d8:\tfb01 0003 \tmla\tr0, r1, r3, r0",
+            "600005dc:\td917      \tbls.n\t6000060e <dot_i6_pkhbt+0xae>",
+            "600005de:\tf8de 1000 \tldr.w\tr1, [lr]",
+            "600005e2:\tf00c 0303 \tand.w\tr3, ip, #3",
+            "600005e6:\teb03 0343 \tadd.w\tr3, r3, r3, lsl #1",
+            "600005ea:\t2b03      \tcmp\tr3, #3",
+            "600005ec:\tf021 417f \tbic.w\tr1, r1, #4278190080\t@ 0xff000000",
+            "600005f0:\tea4f 0543 \tmov.w\tr5, r3, lsl #1",
+            "600005f4:\td00d      \tbeq.n\t60000612 <dot_i6_pkhbt+0xb2>",
+            "600005f6:\t2d0c      \tcmp\tr5, #12",
+            "600005f8:\td1e6      \tbne.n\t600005c8 <dot_i6_pkhbt+0x68>",
+            "600005fa:\tf341 3105 \tsbfx\tr1, r1, #12, #6",
+            "600005fe:\tf914 3f01 \tldrsb.w\tr3, [r4, #1]!",
+            "60000602:\tf10c 0c01 \tadd.w\tip, ip, #1",
+            "60000606:\t4562      \tcmp\tr2, ip",
+            "60000608:\tfb01 0003 \tmla\tr0, r1, r3, r0",
+            "6000060c:\td8e7      \tbhi.n\t600005de <dot_i6_pkhbt+0x7e>",
+            "6000060e:\te8bd 83f0 \tldmia.w\tsp!, {r4, r5, r6, r7, r8, r9, pc}",
+            "60000612:\tf341 1185 \tsbfx\tr1, r1, #6, #6",
+            "60000616:\te7da      \tb.n\t600005ce <dot_i6_pkhbt+0x6e>"
+          ],
+          "back_edge": "60000616:\te7da      \tb.n\t600005ce <dot_i6_pkhbt+0x6e>"
+        },
+        {
+          "start": "0x600005ce",
+          "end": "0x6000061c",
+          "instruction_count": 25,
+          "instruction_classes": {
+            "load": 3,
+            "other": 10,
+            "multiply_accumulate": 2,
+            "branch": 7,
+            "unpack": 3
+          },
+          "smlad_count": 0,
+          "macs_per_iteration": 2,
+          "body_instructions": [
+            "600005ce:\tf914 3f01 \tldrsb.w\tr3, [r4, #1]!",
+            "600005d2:\tf10c 0c01 \tadd.w\tip, ip, #1",
+            "600005d6:\t4562      \tcmp\tr2, ip",
+            "600005d8:\tfb01 0003 \tmla\tr0, r1, r3, r0",
+            "600005dc:\td917      \tbls.n\t6000060e <dot_i6_pkhbt+0xae>",
+            "600005de:\tf8de 1000 \tldr.w\tr1, [lr]",
+            "600005e2:\tf00c 0303 \tand.w\tr3, ip, #3",
+            "600005e6:\teb03 0343 \tadd.w\tr3, r3, r3, lsl #1",
+            "600005ea:\t2b03      \tcmp\tr3, #3",
+            "600005ec:\tf021 417f \tbic.w\tr1, r1, #4278190080\t@ 0xff000000",
+            "600005f0:\tea4f 0543 \tmov.w\tr5, r3, lsl #1",
+            "600005f4:\td00d      \tbeq.n\t60000612 <dot_i6_pkhbt+0xb2>",
+            "600005f6:\t2d0c      \tcmp\tr5, #12",
+            "600005f8:\td1e6      \tbne.n\t600005c8 <dot_i6_pkhbt+0x68>",
+            "600005fa:\tf341 3105 \tsbfx\tr1, r1, #12, #6",
+            "600005fe:\tf914 3f01 \tldrsb.w\tr3, [r4, #1]!",
+            "60000602:\tf10c 0c01 \tadd.w\tip, ip, #1",
+            "60000606:\t4562      \tcmp\tr2, ip",
+            "60000608:\tfb01 0003 \tmla\tr0, r1, r3, r0",
+            "6000060c:\td8e7      \tbhi.n\t600005de <dot_i6_pkhbt+0x7e>",
+            "6000060e:\te8bd 83f0 \tldmia.w\tsp!, {r4, r5, r6, r7, r8, r9, pc}",
+            "60000612:\tf341 1185 \tsbfx\tr1, r1, #6, #6",
+            "60000616:\te7da      \tb.n\t600005ce <dot_i6_pkhbt+0x6e>",
+            "60000618:\tf341 4185 \tsbfx\tr1, r1, #18, #6",
+            "6000061c:\te7d7      \tb.n\t600005ce <dot_i6_pkhbt+0x6e>"
+          ],
+          "back_edge": "6000061c:\te7d7      \tb.n\t600005ce <dot_i6_pkhbt+0x6e>"
+        }
+      ],
+      "selected_hot_paths": {
+        "main": {
+          "address_range": "0x60000576-0x600005b6",
+          "instructions_per_iteration": 19,
+          "macs_per_iteration": 4,
+          "instructions_per_mac": 4.75,
+          "instructions_per_group_of_4": 19,
+          "instruction_classes": {
+            "other": 8,
+            "load": 2,
+            "unpack": 6,
+            "multiply_accumulate": 2,
+            "branch": 1
+          },
+          "smlad_count": 2,
+          "body_instructions": [
+            "60000576:\t46f4      \tmov\tip, lr",
+            "60000578:\tf8dc 3000 \tldr.w\tr3, [ip]",
+            "6000057c:\tf10c 0c03 \tadd.w\tip, ip, #3",
+            "60000580:\t46e6      \tmov\tlr, ip",
+            "60000582:\tf343 0805 \tsbfx\tr8, r3, #0, #6",
+            "60000586:\tf343 1785 \tsbfx\tr7, r3, #6, #6",
+            "6000058a:\tf343 3905 \tsbfx\tr9, r3, #12, #6",
+            "6000058e:\tf343 4385 \tsbfx\tr3, r3, #18, #6",
+            "60000592:\tf8d1 c000 \tldr.w\tip, [r1]",
+            "60000596:\tf101 0104 \tadd.w\tr1, r1, #4",
+            "6000059a:\teac8 4809 \tpkhbt\tr8, r8, r9, lsl #16",
+            "6000059e:\teac7 4303 \tpkhbt\tr3, r7, r3, lsl #16",
+            "600005a2:\tfa2f f78c \tsxtb16\tr7, ip",
+            "600005a6:\tfa2f fc9c \tsxtb16\tip, ip, ror #8",
+            "600005aa:\tfb28 0007 \tsmlad\tr0, r8, r7, r0",
+            "600005ae:\tfb23 000c \tsmlad\tr0, r3, ip, r0",
+            "600005b2:\t3601      \tadds\tr6, #1",
+            "600005b4:\t42b5      \tcmp\tr5, r6",
+            "600005b6:\td1de      \tbne.n\t60000576 <dot_i6_pkhbt+0x16>"
+          ],
+          "word_loads": 2,
+          "byte_loads": 0
+        },
+        "tail": {
+          "address_range": "0x600005d0-0x600005e4",
+          "instructions_per_iteration": 6,
+          "macs_per_iteration": 1,
+          "instructions_per_mac": 6.0,
+          "instructions_per_group_of_4": 24,
+          "instruction_classes": {
+            "other": 3,
+            "multiply_accumulate": 1,
+            "branch": 1,
+            "load": 1
+          },
+          "smlad_count": 0,
+          "body_instructions": [
+            "600005d2:\tf10c 0c01 \tadd.w\tip, ip, #1",
+            "600005d6:\t4562      \tcmp\tr2, ip",
+            "600005d8:\tfb01 0003 \tmla\tr0, r1, r3, r0",
+            "600005dc:\td917      \tbls.n\t6000060e <dot_i6_pkhbt+0xae>",
+            "600005de:\tf8de 1000 \tldr.w\tr1, [lr]",
+            "600005e2:\tf00c 0303 \tand.w\tr3, ip, #3"
+          ],
+          "word_loads": 1,
+          "byte_loads": 0
+        }
+      },
+      "discarded_overlapping_or_epilogue_paths": [
+        {
+          "start": "0x600005c8",
+          "end": "0x600005f8",
+          "instruction_count": 16,
+          "instruction_classes": {
+            "other": 8,
+            "unpack": 1,
+            "load": 2,
+            "multiply_accumulate": 1,
+            "branch": 4
+          },
+          "smlad_count": 0,
+          "macs_per_iteration": 1,
+          "body_instructions": [
+            "600005c8:\tbb35      \tcbnz\tr5, 60000618 <dot_i6_pkhbt+0xb8>",
+            "600005ca:\tf341 0105 \tsbfx\tr1, r1, #0, #6",
+            "600005ce:\tf914 3f01 \tldrsb.w\tr3, [r4, #1]!",
+            "600005d2:\tf10c 0c01 \tadd.w\tip, ip, #1",
+            "600005d6:\t4562      \tcmp\tr2, ip",
+            "600005d8:\tfb01 0003 \tmla\tr0, r1, r3, r0",
+            "600005dc:\td917      \tbls.n\t6000060e <dot_i6_pkhbt+0xae>",
+            "600005de:\tf8de 1000 \tldr.w\tr1, [lr]",
+            "600005e2:\tf00c 0303 \tand.w\tr3, ip, #3",
+            "600005e6:\teb03 0343 \tadd.w\tr3, r3, r3, lsl #1",
+            "600005ea:\t2b03      \tcmp\tr3, #3",
+            "600005ec:\tf021 417f \tbic.w\tr1, r1, #4278190080\t@ 0xff000000",
+            "600005f0:\tea4f 0543 \tmov.w\tr5, r3, lsl #1",
+            "600005f4:\td00d      \tbeq.n\t60000612 <dot_i6_pkhbt+0xb2>",
+            "600005f6:\t2d0c      \tcmp\tr5, #12",
+            "600005f8:\td1e6      \tbne.n\t600005c8 <dot_i6_pkhbt+0x68>"
+          ],
+          "back_edge": "600005f8:\td1e6      \tbne.n\t600005c8 <dot_i6_pkhbt+0x68>"
+        },
+        {
+          "start": "0x600005de",
+          "end": "0x6000060c",
+          "instruction_count": 15,
+          "instruction_classes": {
+            "load": 2,
+            "other": 7,
+            "branch": 4,
+            "unpack": 1,
+            "multiply_accumulate": 1
+          },
+          "smlad_count": 0,
+          "macs_per_iteration": 1,
+          "body_instructions": [
+            "600005de:\tf8de 1000 \tldr.w\tr1, [lr]",
+            "600005e2:\tf00c 0303 \tand.w\tr3, ip, #3",
+            "600005e6:\teb03 0343 \tadd.w\tr3, r3, r3, lsl #1",
+            "600005ea:\t2b03      \tcmp\tr3, #3",
+            "600005ec:\tf021 417f \tbic.w\tr1, r1, #4278190080\t@ 0xff000000",
+            "600005f0:\tea4f 0543 \tmov.w\tr5, r3, lsl #1",
+            "600005f4:\td00d      \tbeq.n\t60000612 <dot_i6_pkhbt+0xb2>",
+            "600005f6:\t2d0c      \tcmp\tr5, #12",
+            "600005f8:\td1e6      \tbne.n\t600005c8 <dot_i6_pkhbt+0x68>",
+            "600005fa:\tf341 3105 \tsbfx\tr1, r1, #12, #6",
+            "600005fe:\tf914 3f01 \tldrsb.w\tr3, [r4, #1]!",
+            "60000602:\tf10c 0c01 \tadd.w\tip, ip, #1",
+            "60000606:\t4562      \tcmp\tr2, ip",
+            "60000608:\tfb01 0003 \tmla\tr0, r1, r3, r0",
+            "6000060c:\td8e7      \tbhi.n\t600005de <dot_i6_pkhbt+0x7e>"
+          ],
+          "back_edge": "6000060c:\td8e7      \tbhi.n\t600005de <dot_i6_pkhbt+0x7e>"
+        },
+        {
+          "start": "0x600005ce",
+          "end": "0x60000616",
+          "instruction_count": 23,
+          "instruction_classes": {
+            "load": 3,
+            "other": 10,
+            "multiply_accumulate": 2,
+            "branch": 6,
+            "unpack": 2
+          },
+          "smlad_count": 0,
+          "macs_per_iteration": 2,
+          "body_instructions": [
+            "600005ce:\tf914 3f01 \tldrsb.w\tr3, [r4, #1]!",
+            "600005d2:\tf10c 0c01 \tadd.w\tip, ip, #1",
+            "600005d6:\t4562      \tcmp\tr2, ip",
+            "600005d8:\tfb01 0003 \tmla\tr0, r1, r3, r0",
+            "600005dc:\td917      \tbls.n\t6000060e <dot_i6_pkhbt+0xae>",
+            "600005de:\tf8de 1000 \tldr.w\tr1, [lr]",
+            "600005e2:\tf00c 0303 \tand.w\tr3, ip, #3",
+            "600005e6:\teb03 0343 \tadd.w\tr3, r3, r3, lsl #1",
+            "600005ea:\t2b03      \tcmp\tr3, #3",
+            "600005ec:\tf021 417f \tbic.w\tr1, r1, #4278190080\t@ 0xff000000",
+            "600005f0:\tea4f 0543 \tmov.w\tr5, r3, lsl #1",
+            "600005f4:\td00d      \tbeq.n\t60000612 <dot_i6_pkhbt+0xb2>",
+            "600005f6:\t2d0c      \tcmp\tr5, #12",
+            "600005f8:\td1e6      \tbne.n\t600005c8 <dot_i6_pkhbt+0x68>",
+            "600005fa:\tf341 3105 \tsbfx\tr1, r1, #12, #6",
+            "600005fe:\tf914 3f01 \tldrsb.w\tr3, [r4, #1]!",
+            "60000602:\tf10c 0c01 \tadd.w\tip, ip, #1",
+            "60000606:\t4562      \tcmp\tr2, ip",
+            "60000608:\tfb01 0003 \tmla\tr0, r1, r3, r0",
+            "6000060c:\td8e7      \tbhi.n\t600005de <dot_i6_pkhbt+0x7e>",
+            "6000060e:\te8bd 83f0 \tldmia.w\tsp!, {r4, r5, r6, r7, r8, r9, pc}",
+            "60000612:\tf341 1185 \tsbfx\tr1, r1, #6, #6",
+            "60000616:\te7da      \tb.n\t600005ce <dot_i6_pkhbt+0x6e>"
+          ],
+          "back_edge": "60000616:\te7da      \tb.n\t600005ce <dot_i6_pkhbt+0x6e>"
+        },
+        {
+          "start": "0x600005ce",
+          "end": "0x6000061c",
+          "instruction_count": 25,
+          "instruction_classes": {
+            "load": 3,
+            "other": 10,
+            "multiply_accumulate": 2,
+            "branch": 7,
+            "unpack": 3
+          },
+          "smlad_count": 0,
+          "macs_per_iteration": 2,
+          "body_instructions": [
+            "600005ce:\tf914 3f01 \tldrsb.w\tr3, [r4, #1]!",
+            "600005d2:\tf10c 0c01 \tadd.w\tip, ip, #1",
+            "600005d6:\t4562      \tcmp\tr2, ip",
+            "600005d8:\tfb01 0003 \tmla\tr0, r1, r3, r0",
+            "600005dc:\td917      \tbls.n\t6000060e <dot_i6_pkhbt+0xae>",
+            "600005de:\tf8de 1000 \tldr.w\tr1, [lr]",
+            "600005e2:\tf00c 0303 \tand.w\tr3, ip, #3",
+            "600005e6:\teb03 0343 \tadd.w\tr3, r3, r3, lsl #1",
+            "600005ea:\t2b03      \tcmp\tr3, #3",
+            "600005ec:\tf021 417f \tbic.w\tr1, r1, #4278190080\t@ 0xff000000",
+            "600005f0:\tea4f 0543 \tmov.w\tr5, r3, lsl #1",
+            "600005f4:\td00d      \tbeq.n\t60000612 <dot_i6_pkhbt+0xb2>",
+            "600005f6:\t2d0c      \tcmp\tr5, #12",
+            "600005f8:\td1e6      \tbne.n\t600005c8 <dot_i6_pkhbt+0x68>",
+            "600005fa:\tf341 3105 \tsbfx\tr1, r1, #12, #6",
+            "600005fe:\tf914 3f01 \tldrsb.w\tr3, [r4, #1]!",
+            "60000602:\tf10c 0c01 \tadd.w\tip, ip, #1",
+            "60000606:\t4562      \tcmp\tr2, ip",
+            "60000608:\tfb01 0003 \tmla\tr0, r1, r3, r0",
+            "6000060c:\td8e7      \tbhi.n\t600005de <dot_i6_pkhbt+0x7e>",
+            "6000060e:\te8bd 83f0 \tldmia.w\tsp!, {r4, r5, r6, r7, r8, r9, pc}",
+            "60000612:\tf341 1185 \tsbfx\tr1, r1, #6, #6",
+            "60000616:\te7da      \tb.n\t600005ce <dot_i6_pkhbt+0x6e>",
+            "60000618:\tf341 4185 \tsbfx\tr1, r1, #18, #6",
+            "6000061c:\te7d7      \tb.n\t600005ce <dot_i6_pkhbt+0x6e>"
+          ],
+          "back_edge": "6000061c:\te7d7      \tb.n\t600005ce <dot_i6_pkhbt+0x6e>"
+        }
+      ],
+      "iterations_as_function_of_N": "outer groups ceil(N/4), inner lane loop up to 4, tail paths for N mod 4",
+      "instruction_quotes": {
+        "sxtb16": "600005a2:\tfa2f f78c \tsxtb16\tr7, ip",
+        "smlad": "600005aa:\tfb28 0007 \tsmlad\tr0, r8, r7, r0",
+        "sbfx": "60000582:\tf343 0805 \tsbfx\tr8, r3, #0, #6",
+        "pkhbt": "6000059a:\teac8 4809 \tpkhbt\tr8, r8, r9, lsl #16"
+      },
+      "iterations": "function of N determined by kernel source: S0/S1 process pairs or groups; S1b/unpack process one term per loop; exact tail paths are retained in the loop evidence."
+    },
+    "S1b": {
+      "implementation": "plain C; no inline ARM asm and no CMSIS/ACLE intrinsic",
+      "instruction_count_total": 33,
+      "instruction_loops": [
+        {
+          "start": "0x60000576",
+          "end": "0x600005b8",
+          "instruction_count": 22,
+          "instruction_classes": {
+            "other": 16,
+            "load": 4,
+            "multiply_accumulate": 1,
+            "branch": 1
+          },
+          "smlad_count": 0,
+          "macs_per_iteration": 1,
+          "body_instructions": [
+            "60000576:\teb04 0c0e \tadd.w\tip, r4, lr",
+            "6000057a:\tea4f 039c \tmov.w\tr3, ip, lsr #2",
+            "6000057e:\teb03 0343 \tadd.w\tr3, r3, r3, lsl #1",
+            "60000582:\t18d5      \tadds\tr5, r2, r3",
+            "60000584:\t5cd6      \tldrb\tr6, [r2, r3]",
+            "60000586:\t786b      \tldrb\tr3, [r5, #1]",
+            "60000588:\t78ad      \tldrb\tr5, [r5, #2]",
+            "6000058a:\t021b      \tlsls\tr3, r3, #8",
+            "6000058c:\tf00c 0c03 \tand.w\tip, ip, #3",
+            "60000590:\tea43 4305 \torr.w\tr3, r3, r5, lsl #16",
+            "60000594:\teb0c 0c4c \tadd.w\tip, ip, ip, lsl #1",
+            "60000598:\tea4f 0c4c \tmov.w\tip, ip, lsl #1",
+            "6000059c:\t4333      \torrs\tr3, r6",
+            "6000059e:\tfa23 f30c \tlsr.w\tr3, r3, ip",
+            "600005a2:\tf003 0c3f \tand.w\tip, r3, #63\t@ 0x3f",
+            "600005a6:\t069b      \tlsls\tr3, r3, #26",
+            "600005a8:\tf91e 3f01 \tldrsb.w\tr3, [lr, #1]!",
+            "600005ac:\tbf48      \tit\tmi",
+            "600005ae:\tf1ac 0c40 \tsubmi.w\tip, ip, #64\t@ 0x40",
+            "600005b2:\t4571      \tcmp\tr1, lr",
+            "600005b4:\tfb0c 0003 \tmla\tr0, ip, r3, r0",
+            "600005b8:\td1dd      \tbne.n\t60000576 <dot_i6_naive+0x16>"
+          ],
+          "back_edge": "600005b8:\td1dd      \tbne.n\t60000576 <dot_i6_naive+0x16>"
+        }
+      ],
+      "selected_hot_paths": {
+        "main": {
+          "address_range": "0x60000576-0x600005b8",
+          "instructions_per_iteration": 22,
+          "macs_per_iteration": 1,
+          "instructions_per_mac": 22.0,
+          "instructions_per_group_of_4": 88,
+          "instruction_classes": {
+            "other": 16,
+            "load": 4,
+            "multiply_accumulate": 1,
+            "branch": 1
+          },
+          "smlad_count": 0,
+          "body_instructions": [
+            "60000576:\teb04 0c0e \tadd.w\tip, r4, lr",
+            "6000057a:\tea4f 039c \tmov.w\tr3, ip, lsr #2",
+            "6000057e:\teb03 0343 \tadd.w\tr3, r3, r3, lsl #1",
+            "60000582:\t18d5      \tadds\tr5, r2, r3",
+            "60000584:\t5cd6      \tldrb\tr6, [r2, r3]",
+            "60000586:\t786b      \tldrb\tr3, [r5, #1]",
+            "60000588:\t78ad      \tldrb\tr5, [r5, #2]",
+            "6000058a:\t021b      \tlsls\tr3, r3, #8",
+            "6000058c:\tf00c 0c03 \tand.w\tip, ip, #3",
+            "60000590:\tea43 4305 \torr.w\tr3, r3, r5, lsl #16",
+            "60000594:\teb0c 0c4c \tadd.w\tip, ip, ip, lsl #1",
+            "60000598:\tea4f 0c4c \tmov.w\tip, ip, lsl #1",
+            "6000059c:\t4333      \torrs\tr3, r6",
+            "6000059e:\tfa23 f30c \tlsr.w\tr3, r3, ip",
+            "600005a2:\tf003 0c3f \tand.w\tip, r3, #63\t@ 0x3f",
+            "600005a6:\t069b      \tlsls\tr3, r3, #26",
+            "600005a8:\tf91e 3f01 \tldrsb.w\tr3, [lr, #1]!",
+            "600005ac:\tbf48      \tit\tmi",
+            "600005ae:\tf1ac 0c40 \tsubmi.w\tip, ip, #64\t@ 0x40",
+            "600005b2:\t4571      \tcmp\tr1, lr",
+            "600005b4:\tfb0c 0003 \tmla\tr0, ip, r3, r0",
+            "600005b8:\td1dd      \tbne.n\t60000576 <dot_i6_naive+0x16>"
+          ],
+          "word_loads": 0,
+          "byte_loads": 4
+        }
+      },
+      "discarded_overlapping_or_epilogue_paths": [],
+      "iterations_as_function_of_N": "one loop iteration per term: N",
+      "instruction_quotes": {
+        "sxtb16": "NOT FOUND",
+        "smlad": "NOT FOUND",
+        "sbfx": "NOT FOUND",
+        "pkhbt": "NOT FOUND"
+      },
+      "iterations": "function of N determined by kernel source: S0/S1 process pairs or groups; S1b/unpack process one term per loop; exact tail paths are retained in the loop evidence."
+    },
+    "S2-software-parts": {
+      "implementation": "plain C unpack; no inline ARM asm and no CMSIS/ACLE intrinsic",
+      "instruction_count_total": 29,
+      "instruction_loops": [
+        {
+          "start": "0x60000776",
+          "end": "0x600007b4",
+          "instruction_count": 21,
+          "instruction_classes": {
+            "other": 16,
+            "load": 3,
+            "store": 1,
+            "branch": 1
+          },
+          "smlad_count": 0,
+          "macs_per_iteration": 0,
+          "body_instructions": [
+            "60000776:\teb01 0c0e \tadd.w\tip, r1, lr",
+            "6000077a:\tea4f 039c \tmov.w\tr3, ip, lsr #2",
+            "6000077e:\teb03 0343 \tadd.w\tr3, r3, r3, lsl #1",
+            "60000782:\t18c4      \tadds\tr4, r0, r3",
+            "60000784:\t5cc5      \tldrb\tr5, [r0, r3]",
+            "60000786:\t7863      \tldrb\tr3, [r4, #1]",
+            "60000788:\t78a4      \tldrb\tr4, [r4, #2]",
+            "6000078a:\t021b      \tlsls\tr3, r3, #8",
+            "6000078c:\tf00c 0c03 \tand.w\tip, ip, #3",
+            "60000790:\tea43 4304 \torr.w\tr3, r3, r4, lsl #16",
+            "60000794:\teb0c 0c4c \tadd.w\tip, ip, ip, lsl #1",
+            "60000798:\t432b      \torrs\tr3, r5",
+            "6000079a:\tea4f 0c4c \tmov.w\tip, ip, lsl #1",
+            "6000079e:\tfa23 f30c \tlsr.w\tr3, r3, ip",
+            "600007a2:\t069c      \tlsls\tr4, r3, #26",
+            "600007a4:\tbf4c      \tite\tmi",
+            "600007a6:\tf063 033f \tornmi\tr3, r3, #63\t@ 0x3f",
+            "600007aa:\tf003 033f \tandpl.w\tr3, r3, #63\t@ 0x3f",
+            "600007ae:\tf80e 3f01 \tstrb.w\tr3, [lr, #1]!",
+            "600007b2:\t4572      \tcmp\tr2, lr",
+            "600007b4:\td1df      \tbne.n\t60000776 <unpack_i6_to_i8+0xe>"
+          ],
+          "back_edge": "600007b4:\td1df      \tbne.n\t60000776 <unpack_i6_to_i8+0xe>"
+        }
+      ],
+      "selected_hot_paths": {
+        "main": {
+          "address_range": "0x60000776-0x600007b4",
+          "instructions_per_iteration": 21,
+          "macs_per_iteration": 0,
+          "instructions_per_mac": "NOT APPLICABLE",
+          "instructions_per_group_of_4": 21,
+          "instruction_classes": {
+            "other": 16,
+            "load": 3,
+            "store": 1,
+            "branch": 1
+          },
+          "smlad_count": 0,
+          "body_instructions": [
+            "60000776:\teb01 0c0e \tadd.w\tip, r1, lr",
+            "6000077a:\tea4f 039c \tmov.w\tr3, ip, lsr #2",
+            "6000077e:\teb03 0343 \tadd.w\tr3, r3, r3, lsl #1",
+            "60000782:\t18c4      \tadds\tr4, r0, r3",
+            "60000784:\t5cc5      \tldrb\tr5, [r0, r3]",
+            "60000786:\t7863      \tldrb\tr3, [r4, #1]",
+            "60000788:\t78a4      \tldrb\tr4, [r4, #2]",
+            "6000078a:\t021b      \tlsls\tr3, r3, #8",
+            "6000078c:\tf00c 0c03 \tand.w\tip, ip, #3",
+            "60000790:\tea43 4304 \torr.w\tr3, r3, r4, lsl #16",
+            "60000794:\teb0c 0c4c \tadd.w\tip, ip, ip, lsl #1",
+            "60000798:\t432b      \torrs\tr3, r5",
+            "6000079a:\tea4f 0c4c \tmov.w\tip, ip, lsl #1",
+            "6000079e:\tfa23 f30c \tlsr.w\tr3, r3, ip",
+            "600007a2:\t069c      \tlsls\tr4, r3, #26",
+            "600007a4:\tbf4c      \tite\tmi",
+            "600007a6:\tf063 033f \tornmi\tr3, r3, #63\t@ 0x3f",
+            "600007aa:\tf003 033f \tandpl.w\tr3, r3, #63\t@ 0x3f",
+            "600007ae:\tf80e 3f01 \tstrb.w\tr3, [lr, #1]!",
+            "600007b2:\t4572      \tcmp\tr2, lr",
+            "600007b4:\td1df      \tbne.n\t60000776 <unpack_i6_to_i8+0xe>"
+          ],
+          "word_loads": 0,
+          "byte_loads": 3
+        }
+      },
+      "discarded_overlapping_or_epilogue_paths": [],
+      "iterations_as_function_of_N": "one loop iteration per unpacked term: N",
+      "instruction_quotes": {
+        "sxtb16": "NOT FOUND",
+        "smlad": "NOT FOUND",
+        "sbfx": "NOT FOUND",
+        "pkhbt": "NOT FOUND"
+      },
+      "iterations": "function of N determined by kernel source: S0/S1 process pairs or groups; S1b/unpack process one term per loop; exact tail paths are retained in the loop evidence."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+module converter_6to8 (
+    input wire [5:0] in,
+    output wire [7:0] out
+);
+
+    assign out = {2'b00, in};
+
+endmodule
+
+
+module tester6to8;
+
+    reg [5:0] in_6bit;
+    wire [7:0] out_8bit;
+
+    integer i;
+    integer number;
+    reg [5:0] random_input;
+    reg [7:0] expected_output;
+
+    converter_6to8 DUT (
+        .in (in_6bit),
+        .out (out_8bit)
+    );
+
+    task checker;
+        input [5:0] test_input;
+        input [7:0] actual_output;
+        reg   [7:0] expected;
+        begin
+
+            expected = {2'b00, test_input};
+
+            if (actual_output !== expected) begin
+                $display("Failed test");
+            end else begin
+                $display("Passed test");
+            end
+        end
+    endtask
+
+
+    task test_1;
+        integer i;
+        begin
+            for (i=0; i < 10; i = i + 1) begin
+                random_input =  $random & 6'h3F;
+
+                in_6bit = random_input;
+
+                #10;
+
+                checker(random_input, out_8bit);
+            end
+        end
+    endtask
+
+
+    initial begin
+
+        in_6bit = 6'b0;
+        test_1();
+    end
+
+endmodule
