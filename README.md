@@ -6,6 +6,37 @@ MobileNetV1, a CNN. The current quantization target is **W6A8**: 6-bit weights
 and 8-bit activations. INT6 is an experimental point in the storage/accuracy
 trade-off, not a format required by the Cortex-M4.
 
+## Why study INT6?
+
+**There is no evidence here that 6-bit is required, optimal, or faster.** The
+research question is whether W6A8 can save enough weight storage and transfer
+traffic to justify its custom unpacking and accelerator work on this target.
+The Cortex-M4 handles byte and halfword lanes natively, so W8 is the simpler
+CPU format. A purpose-built int8 NPU may also make W8 the better system choice.
+
+The widths represent different hypotheses:
+
+| Format | Potential benefit | Main cost or unresolved question |
+| --- | --- | --- |
+| W8A8 | Native byte storage and the broadest existing kernel/NPU support | Largest weight payload; can exceed a device's available storage or increase weight-read traffic |
+| W6A8 | 25% fewer weight bits than W8 while keeping activations byte-aligned | Custom three-byte packing and INT6 decoding may consume the savings; no system-level win is established |
+| W4A8 | 50% fewer weight bits than W8; two weights align to each byte | More aggressive weight quantization and still no native 4-bit MAC; this repository has no W4 accuracy or kernel benchmark |
+
+So the reason to spend effort on INT6 is to measure a middle point between
+the easy-to-use W8 path and the denser but higher-risk W4 path. If W8 fits and
+meets the memory and latency budget, this work provides no reason to replace
+it with W6. If W4 meets accuracy and runs efficiently, this work provides no
+reason to prefer W6. W6 is justified only if matched measurements show that
+it meets the model-quality target and improves total storage, latency, or
+energy enough to repay decoding and transfer overhead.
+
+The available full-width model data does not make 6-bit a magic fit point:
+the ideal W8/W6/W4 weight payloads are about 4.014/3.011/2.007 MiB, so even W4
+is slightly over the nominal 2 MiB flash capacity before firmware or metadata.
+The selected width-0.25, 128x128 model has not been converted and built here;
+its actual fit and accuracy remain unknown. Detailed calculations and limits
+are below.
+
 ## Run the Python tests
 
 From the repository root, install the small test dependencies and run:
