@@ -1,25 +1,78 @@
 {
-  "label": "Analytical",
+  "label": "Evidence consistency",
   "status": "PASS",
   "checks": [
     {
-      "check": "README numbers appear in results",
+      "check": "task-specific QAT metrics and limits match the model artifact",
       "status": "PASS"
     },
     {
-      "check": "claims have label/source/command",
+      "check": "legacy post-training scores are identified and corrected for the closed-set task",
+      "status": "PASS"
+    },
+    {
+      "check": "QAT sample split and run manifest hashes match the result artifact",
+      "status": "PASS",
+      "details": {
+        "sha256": "cd875df2dd3e7d8be06b3e00efe339ab700735b30f4da54388088c61e320a7dd",
+        "counts": {
+          "training": 2000,
+          "calibration": 200,
+          "validation": 1000,
+          "test": 1000
+        }
+      }
+    },
+    {
+      "check": "published cross-board rates and limits match the sourced measurement artifact",
+      "status": "PASS"
+    },
+    {
+      "check": "transfer projections match the generated payload calculation",
+      "status": "PASS"
+    },
+    {
+      "check": "Renode functional status and timing limitation are reported",
+      "status": "PASS"
+    },
+    {
+      "check": "CPU-versus-INT6 instruction counts, output equality, and bounded decision match the Renode artifact",
+      "status": "PASS"
+    },
+    {
+      "check": "matched CPU W6 versus FPGA W6 timing, data movement, output, and caveats match the Renode artifact",
+      "status": "PASS"
+    },
+    {
+      "check": "Zynq CPU W6 and FPGA trade-offs are stated without claiming unmeasured speedups",
+      "status": "PASS"
+    },
+    {
+      "check": "affine W6A8 MAC simulation and packed model compatibility status match validation artifacts",
+      "status": "PASS"
+    },
+    {
+      "check": "KV260 candidate specifications and unavailable NEU result are stated with limits",
+      "status": "PASS"
+    },
+    {
+      "check": "primary measurement, board, and dataset references are present in README",
+      "status": "PASS"
+    },
+    {
+      "check": "EOS S3 hardware measurement gaps are explicit",
+      "status": "PASS"
+    },
+    {
+      "check": "claim ledger rows include source and reproduction fields",
       "status": "PASS",
       "details": []
     },
     {
-      "check": "no measured claim without hardware",
-      "status": "PASS"
-    },
-    {
-      "check": "blocked statuses explained",
+      "check": "open statuses used in README are represented in claim ledger",
       "status": "PASS",
       "details": []
     }
   ],
-  "method": "README text and docs/CLAIMS.md compared with generated files under results/"
+  "method": "README task QAT and legacy quantization metrics, sample split manifest, bridge rates, projections, Renode functional and CPU instruction-count results, sources, and limitations compared with generated artifacts and claim ledger"
 }

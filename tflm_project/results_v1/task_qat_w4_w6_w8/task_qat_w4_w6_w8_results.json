@@ -1,0 +1,210 @@
+{
+  "baseline_model": "Archived timm MobileNetV1 width 1.0",
+  "fp32_closed_set_validation_top1": 0.987,
+  "fp32_closed_set_test_top1": 0.99,
+  "dataset": "Imagenette2-160, disjoint fixed balanced validation and test subsets",
+  "freeze_batchnorm_running_statistics": false,
+  "validation_per_class": 100,
+  "runtime_environment": {
+    "python": "3.10.20 (main, Mar 11 2026, 17:46:40) [GCC 14.3.0]",
+    "platform": "Linux-7.3.8-arch1-1-x86_64-with-glibc2.44",
+    "pytorch": "2.1.2+cu121",
+    "numpy": "1.26.4",
+    "pillow": "12.2.0",
+    "timm": "1.0.27",
+    "threads": 4
+  },
+  "results": [
+    {
+      "task": "closed-set ten-class Imagenette image classification",
+      "architecture": "MobileNetV1 width 1.0 backbone with a task-specific 10-logit classifier sliced from the ImageNet teacher",
+      "checkpoint_sha256": "49cd3070612fd5882758e680f4688da8b15469863d6972656e31929ec799b794",
+      "weight_bits": 8,
+      "activation_bits": 8,
+      "quantization": "Per-output-channel affine weight fake quantization with straight-through-estimator QAT; per-tensor affine static A8 activation fake quantization",
+      "calibration_images": 200,
+      "training_images": 2000,
+      "validation_images": 1000,
+      "independent_test_images": 1000,
+      "epochs": 3,
+      "freeze_batchnorm_running_statistics": false,
+      "selected_epoch_by_validation_accuracy": 2,
+      "epoch_losses": [
+        0.4564327985521347,
+        0.23003930350144705,
+        0.17866170110683594
+      ],
+      "epoch_validation": [
+        {
+          "correct": 974,
+          "examples": 1000,
+          "top1_accuracy": 0.974,
+          "host_seconds": 22.174940118999075
+        },
+        {
+          "correct": 979,
+          "examples": 1000,
+          "top1_accuracy": 0.979,
+          "host_seconds": 23.374500502000956
+        },
+        {
+          "correct": 920,
+          "examples": 1000,
+          "top1_accuracy": 0.92,
+          "host_seconds": 23.862425503999475
+        }
+      ],
+      "fp32_task_validation_top1": 0.987,
+      "fp32_task_test_top1": 0.99,
+      "qat_validation_top1": 0.979,
+      "qat_test_top1_before_pack_roundtrip": 0.981,
+      "qat_test_top1_after_pack_roundtrip": 0.981,
+      "weight_only_test_top1": 0.981,
+      "packed_code_roundtrip": "PASS",
+      "max_weight_reconstruction_error": 0.0,
+      "max_test_logit_error_before_vs_after_pack_roundtrip": 0.0,
+      "packed_weight_bytes": 3195328,
+      "checkpoint": "mobilenetv1_imagenette_w8a8_qat.pth",
+      "packed_weights": "mobilenetv1_imagenette_w8a8_weights.bin",
+      "codes": "mobilenetv1_imagenette_w8a8_codes.npz",
+      "seed": 81427,
+      "preprocessing": "RGB bicubic resize short side 256; center crop 224; normalize mean/std 0.5",
+      "dataset": "Imagenette2-160 train/validation, ten ImageNet classes; balanced stratified train/calibration/validation/test samples",
+      "limitations": [
+        "Software fake-quant results, not Cortex-M4 or FPGA inference measurements.",
+        "Affine per-channel zero-point correction is not implemented by the current signed two's-complement RTL.",
+        "Ten-class closed-set accuracy is not full ImageNet accuracy and does not establish Visual Wake Words performance."
+      ],
+      "run_manifest": "task_qat_run_manifest.json",
+      "run_manifest_sha256": "cd875df2dd3e7d8be06b3e00efe339ab700735b30f4da54388088c61e320a7dd"
+    },
+    {
+      "task": "closed-set ten-class Imagenette image classification",
+      "architecture": "MobileNetV1 width 1.0 backbone with a task-specific 10-logit classifier sliced from the ImageNet teacher",
+      "checkpoint_sha256": "49cd3070612fd5882758e680f4688da8b15469863d6972656e31929ec799b794",
+      "weight_bits": 6,
+      "activation_bits": 8,
+      "quantization": "Per-output-channel affine weight fake quantization with straight-through-estimator QAT; per-tensor affine static A8 activation fake quantization",
+      "calibration_images": 200,
+      "training_images": 2000,
+      "validation_images": 1000,
+      "independent_test_images": 1000,
+      "epochs": 3,
+      "freeze_batchnorm_running_statistics": false,
+      "selected_epoch_by_validation_accuracy": 1,
+      "epoch_losses": [
+        0.47680700700434425,
+        0.2308849695892561,
+        0.1892059657072264
+      ],
+      "epoch_validation": [
+        {
+          "correct": 978,
+          "examples": 1000,
+          "top1_accuracy": 0.978,
+          "host_seconds": 22.105139630999474
+        },
+        {
+          "correct": 340,
+          "examples": 1000,
+          "top1_accuracy": 0.34,
+          "host_seconds": 23.092212813000515
+        },
+        {
+          "correct": 974,
+          "examples": 1000,
+          "top1_accuracy": 0.974,
+          "host_seconds": 23.590055378001125
+        }
+      ],
+      "fp32_task_validation_top1": 0.987,
+      "fp32_task_test_top1": 0.99,
+      "qat_validation_top1": 0.978,
+      "qat_test_top1_before_pack_roundtrip": 0.968,
+      "qat_test_top1_after_pack_roundtrip": 0.968,
+      "weight_only_test_top1": 0.969,
+      "packed_code_roundtrip": "PASS",
+      "max_weight_reconstruction_error": 0.0,
+      "max_test_logit_error_before_vs_after_pack_roundtrip": 0.0,
+      "packed_weight_bytes": 2396496,
+      "checkpoint": "mobilenetv1_imagenette_w6a8_qat.pth",
+      "packed_weights": "mobilenetv1_imagenette_w6a8_weights.bin",
+      "codes": "mobilenetv1_imagenette_w6a8_codes.npz",
+      "seed": 81427,
+      "preprocessing": "RGB bicubic resize short side 256; center crop 224; normalize mean/std 0.5",
+      "dataset": "Imagenette2-160 train/validation, ten ImageNet classes; balanced stratified train/calibration/validation/test samples",
+      "limitations": [
+        "Software fake-quant results, not Cortex-M4 or FPGA inference measurements.",
+        "Affine per-channel zero-point correction is not implemented by the current signed two's-complement RTL.",
+        "Ten-class closed-set accuracy is not full ImageNet accuracy and does not establish Visual Wake Words performance."
+      ],
+      "run_manifest": "task_qat_run_manifest.json",
+      "run_manifest_sha256": "cd875df2dd3e7d8be06b3e00efe339ab700735b30f4da54388088c61e320a7dd"
+    },
+    {
+      "task": "closed-set ten-class Imagenette image classification",
+      "architecture": "MobileNetV1 width 1.0 backbone with a task-specific 10-logit classifier sliced from the ImageNet teacher",
+      "checkpoint_sha256": "49cd3070612fd5882758e680f4688da8b15469863d6972656e31929ec799b794",
+      "weight_bits": 4,
+      "activation_bits": 8,
+      "quantization": "Per-output-channel affine weight fake quantization with straight-through-estimator QAT; per-tensor affine static A8 activation fake quantization",
+      "calibration_images": 200,
+      "training_images": 2000,
+      "validation_images": 1000,
+      "independent_test_images": 1000,
+      "epochs": 3,
+      "freeze_batchnorm_running_statistics": false,
+      "selected_epoch_by_validation_accuracy": 3,
+      "epoch_losses": [
+        0.6411523575347567,
+        0.2960474155251942,
+        0.22766114038134377
+      ],
+      "epoch_validation": [
+        {
+          "correct": 935,
+          "examples": 1000,
+          "top1_accuracy": 0.935,
+          "host_seconds": 23.814404876999106
+        },
+        {
+          "correct": 935,
+          "examples": 1000,
+          "top1_accuracy": 0.935,
+          "host_seconds": 23.746225009999762
+        },
+        {
+          "correct": 958,
+          "examples": 1000,
+          "top1_accuracy": 0.958,
+          "host_seconds": 23.11773429400091
+        }
+      ],
+      "fp32_task_validation_top1": 0.987,
+      "fp32_task_test_top1": 0.99,
+      "qat_validation_top1": 0.958,
+      "qat_test_top1_before_pack_roundtrip": 0.944,
+      "qat_test_top1_after_pack_roundtrip": 0.944,
+      "weight_only_test_top1": 0.947,
+      "packed_code_roundtrip": "PASS",
+      "max_weight_reconstruction_error": 0.0,
+      "max_test_logit_error_before_vs_after_pack_roundtrip": 0.0,
+      "packed_weight_bytes": 1597664,
+      "checkpoint": "mobilenetv1_imagenette_w4a8_qat.pth",
+      "packed_weights": "mobilenetv1_imagenette_w4a8_weights.bin",
+      "codes": "mobilenetv1_imagenette_w4a8_codes.npz",
+      "seed": 81427,
+      "preprocessing": "RGB bicubic resize short side 256; center crop 224; normalize mean/std 0.5",
+      "dataset": "Imagenette2-160 train/validation, ten ImageNet classes; balanced stratified train/calibration/validation/test samples",
+      "limitations": [
+        "Software fake-quant results, not Cortex-M4 or FPGA inference measurements.",
+        "Affine per-channel zero-point correction is not implemented by the current signed two's-complement RTL.",
+        "Ten-class closed-set accuracy is not full ImageNet accuracy and does not establish Visual Wake Words performance."
+      ],
+      "run_manifest": "task_qat_run_manifest.json",
+      "run_manifest_sha256": "cd875df2dd3e7d8be06b3e00efe339ab700735b30f4da54388088c61e320a7dd"
+    }
+  ],
+  "run_manifest": "task_qat_run_manifest.json",
+  "run_manifest_sha256": "cd875df2dd3e7d8be06b3e00efe339ab700735b30f4da54388088c61e320a7dd"
+}

@@ -1,0 +1,79 @@
+{
+  "label": "Published board measurements transcribed from workbook cells",
+  "unit": "MB/s as reported in the source workbooks",
+  "payload_bytes": 2097152,
+  "measurement_conditions": {
+    "transfer_master": "CPU",
+    "method": "memcpy",
+    "baremetal_cache": "off",
+    "fpga_clock_mhz": 150,
+    "reported_statistic": "mean of 100 repetitions, per source repository methodology"
+  },
+  "boards": [
+    {
+      "board": "Xilinx ZedBoard / Zynq-7000",
+      "bridge": "32-bit GP1, PS-to-PL",
+      "source_workbook": "Zynq7000_HPS-FPGA.xlsx",
+      "source_sheet": "Hoja1",
+      "cpu_to_fpga": {
+        "direction": "WR (HPS memory to FPGA OCR)",
+        "source_cell": "H29",
+        "data_size_cell": "C29",
+        "throughput_mb_s": 33.193697406453609
+      },
+      "fpga_to_cpu": {
+        "direction": "RD (FPGA OCR to HPS memory)",
+        "source_cell": "H50",
+        "data_size_cell": "C50",
+        "throughput_mb_s": 40.213786138420517
+      }
+    },
+    {
+      "board": "Terasic DE1-SoC / Cyclone V, Board 1",
+      "bridge": "HP32 as labeled in the baremetal spreadsheet columns, HPS-to-FPGA",
+      "source_workbook": "CycloneVSoC_HPS-FPGA_main_time_measurements.xlsx",
+      "source_sheet": "Data Board1",
+      "cpu_to_fpga": {
+        "direction": "WR (HPS memory to FPGA OCR)",
+        "source_cell": "W30",
+        "data_size_cell": "C30",
+        "throughput_mb_s": 31.084
+      },
+      "fpga_to_cpu": {
+        "direction": "RD (FPGA OCR to HPS memory)",
+        "source_cell": "W51",
+        "data_size_cell": "C51",
+        "throughput_mb_s": 45.77
+      }
+    },
+    {
+      "board": "Terasic DE1-SoC / Cyclone V, Board 2",
+      "bridge": "HP32 as labeled in the baremetal spreadsheet columns, HPS-to-FPGA",
+      "source_workbook": "CycloneVSoC_HPS-FPGA_main_time_measurements.xlsx",
+      "source_sheet": "Data Board2",
+      "cpu_to_fpga": {
+        "direction": "WR (HPS memory to FPGA OCR)",
+        "source_cell": "W30",
+        "data_size_cell": "C30",
+        "throughput_mb_s": 31.079
+      },
+      "fpga_to_cpu": {
+        "direction": "RD (FPGA OCR to HPS memory)",
+        "source_cell": "W51",
+        "data_size_cell": "C51",
+        "throughput_mb_s": 45.684
+      }
+    }
+  ],
+  "caveats": [
+    "These are empirical throughput measurements on application-class Cortex-A9 SoCs, not EOS S3 measurements.",
+    "The workbooks report throughput, not isolated Wishbone/AXI transaction latency or energy per byte.",
+    "The Zynq write benchmark records host-side copy completion at the tested interconnect path; it should not be interpreted as proof that every byte has reached FPGA logic at that exact instant.",
+    "The measured payload point is 2 MiB. Extrapolating full-model transfer time beyond 2 MiB assumes the observed large-payload throughput remains constant."
+  ],
+  "sources": [
+    "https://github.com/UviDTE-FPSoC/Zynq7000-time-measurements",
+    "https://github.com/UviDTE-FPSoC/CycloneVSoC-time-measurements",
+    "https://doi.org/10.1109/TII.2020.3015833"
+  ]
+}

@@ -1,0 +1,11 @@
+name: int6-quantization-w4-w6-w8
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pytorch=2.1.2
+  - torchvision=0.16.2
+  - numpy=1.26.4
+  - pillow=12.2.0
+  - timm=1.0.27

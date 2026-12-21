@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "model": "task-specific ten-class MobileNetV1 W6A8 QAT export",
+  "accuracy_after_pack_roundtrip": 0.968,
+  "packed_weight_bytes": 2396496,
+  "weight_layers_checked": 28,
+  "weight_codes_checked": 3195328,
+  "packed_code_mismatches": 0,
+  "activation_boundaries_checked": 29,
+  "runtime_metadata": "tflm_project/results_v1/task_qat_w4_w6_w8/affine_w6a8_runtime_metadata.json",
+  "runtime_metadata_sha256": "fc857cb26cec42f72cd678a5c1724485be9917864c6f205ea9d623bf77baf560"
+}

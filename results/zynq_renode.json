@@ -1,0 +1,54 @@
+{
+  "label": "Renode functional model; system-bus driven, not CPU timing",
+  "status": "PASS",
+  "platform": "ZedBoard/Zynq-7000 Renode platform description",
+  "translator_raw_codes": 64,
+  "translator_status": "PASS",
+  "dot_product_vectors": [
+    {
+      "workload": "stem",
+      "K": 27,
+      "status": "PASS",
+      "expected_accumulator": -1943,
+      "result": 4294965353
+    },
+    {
+      "workload": "depthwise",
+      "K": 9,
+      "status": "PASS",
+      "expected_accumulator": -3099,
+      "result": 4294964197
+    },
+    {
+      "workload": "pointwise_small",
+      "K": 32,
+      "status": "PASS",
+      "expected_accumulator": -44,
+      "result": 4294967252
+    },
+    {
+      "workload": "pointwise_medium",
+      "K": 512,
+      "status": "PASS",
+      "expected_accumulator": 6622,
+      "result": 6622
+    },
+    {
+      "workload": "pointwise_large",
+      "K": 1024,
+      "status": "PASS",
+      "expected_accumulator": -20384,
+      "result": 4294946912
+    },
+    {
+      "workload": "fc",
+      "K": 1024,
+      "status": "PASS",
+      "expected_accumulator": 13232,
+      "result": 13232
+    }
+  ],
+  "dot_product_vector_count": 6,
+  "source_vectors": "results/golden_vectors.json, pattern=model_weights_random_activations",
+  "bridge_timing": "not modeled or measured"
+}

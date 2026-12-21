@@ -1,0 +1,346 @@
+{
+  "label": "Renode modeled instruction counts; not cycles, virtual-time latency, or hardware measurements",
+  "status": "PASS",
+  "renode_version": "Renode v1.17.1",
+  "platform": "ZedBoard/Zynq-7000, ARMv7-A Cortex-A9",
+  "method": "A scalar C benchmark (not a full inference or optimized NEON kernel) prepares identical synthetic signed int8 values before the ready marker. CPU hooks pause exactly at benchmark_region entry and benchmark_end_marker after the output store; the delta is read while the CPU is paused at those boundaries with sysbus.cpu GetCurrentInstructionsCount. CPU_INT8 performs a software dot product; CPU_plus_PythonPeripheral_INT6 packs signed W6 weights, copies packed weights and A8 activations through the modeled system bus, and issues the peripheral command. The vectors do not exercise affine zero points, requantization, or full-network control flow.",
+  "peripheral_compute": "PythonPeripheral computation is synchronous with no modeled service delay; its Python work is not included in the CPU ExecutedInstructions counter.",
+  "timing_interpretation": "Renode instruction counts are not Cortex-A9 cycle counts or inference latency. This comparison cannot establish that INT6 is faster.",
+  "compiler_flags": [
+    "-mcpu=cortex-a9",
+    "-marm",
+    "-O2",
+    "-ffreestanding",
+    "-fno-builtin"
+  ],
+  "source_references": [
+    "scripts/benchmark_zynq_instruction_counts.py",
+    "tflm_project/mobilenet_inference/fpga_accelerator.py",
+    "results/zynq_renode.json",
+    "results/cross_board_transfer_measurements.json"
+  ],
+  "results": [
+    {
+      "K": 9,
+      "CPU_INT8": {
+        "repeats": 3,
+        "instruction_counts": [
+          72,
+          72,
+          72
+        ],
+        "median": 72,
+        "min": 72,
+        "max": 72
+      },
+      "CPU_plus_PythonPeripheral_INT6": {
+        "repeats": 3,
+        "instruction_counts": [
+          300,
+          300,
+          300
+        ],
+        "median": 300,
+        "min": 300,
+        "max": 300
+      },
+      "outputs_match": true
+    },
+    {
+      "K": 27,
+      "CPU_INT8": {
+        "repeats": 3,
+        "instruction_counts": [
+          198,
+          198,
+          198
+        ],
+        "median": 198,
+        "min": 198,
+        "max": 198
+      },
+      "CPU_plus_PythonPeripheral_INT6": {
+        "repeats": 3,
+        "instruction_counts": [
+          730,
+          730,
+          730
+        ],
+        "median": 730,
+        "min": 730,
+        "max": 730
+      },
+      "outputs_match": true
+    },
+    {
+      "K": 512,
+      "CPU_INT8": {
+        "repeats": 3,
+        "instruction_counts": [
+          4105,
+          4105,
+          4105
+        ],
+        "median": 4105,
+        "min": 4105,
+        "max": 4105
+      },
+      "CPU_plus_PythonPeripheral_INT6": {
+        "repeats": 3,
+        "instruction_counts": [
+          12575,
+          12575,
+          12575
+        ],
+        "median": 12575,
+        "min": 12575,
+        "max": 12575
+      },
+      "outputs_match": true
+    },
+    {
+      "K": 1024,
+      "CPU_INT8": {
+        "repeats": 3,
+        "instruction_counts": [
+          8201,
+          8201,
+          8201
+        ],
+        "median": 8201,
+        "min": 8201,
+        "max": 8201
+      },
+      "CPU_plus_PythonPeripheral_INT6": {
+        "repeats": 3,
+        "instruction_counts": [
+          25119,
+          25119,
+          25119
+        ],
+        "median": 25119,
+        "min": 25119,
+        "max": 25119
+      },
+      "outputs_match": true
+    }
+  ],
+  "raw_runs": [
+    {
+      "K": 9,
+      "implementation": "CPU_INT8",
+      "repeat": 1,
+      "executed_instruction_delta": 72,
+      "output_int32": 21,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 9,
+      "implementation": "CPU_INT8",
+      "repeat": 2,
+      "executed_instruction_delta": 72,
+      "output_int32": 21,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 9,
+      "implementation": "CPU_INT8",
+      "repeat": 3,
+      "executed_instruction_delta": 72,
+      "output_int32": 21,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 9,
+      "implementation": "CPU_plus_PythonPeripheral_INT6",
+      "repeat": 1,
+      "executed_instruction_delta": 300,
+      "output_int32": 21,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 9,
+      "implementation": "CPU_plus_PythonPeripheral_INT6",
+      "repeat": 2,
+      "executed_instruction_delta": 300,
+      "output_int32": 21,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 9,
+      "implementation": "CPU_plus_PythonPeripheral_INT6",
+      "repeat": 3,
+      "executed_instruction_delta": 300,
+      "output_int32": 21,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 27,
+      "implementation": "CPU_INT8",
+      "repeat": 1,
+      "executed_instruction_delta": 198,
+      "output_int32": 23,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 27,
+      "implementation": "CPU_INT8",
+      "repeat": 2,
+      "executed_instruction_delta": 198,
+      "output_int32": 23,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 27,
+      "implementation": "CPU_INT8",
+      "repeat": 3,
+      "executed_instruction_delta": 198,
+      "output_int32": 23,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 27,
+      "implementation": "CPU_plus_PythonPeripheral_INT6",
+      "repeat": 1,
+      "executed_instruction_delta": 730,
+      "output_int32": 23,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 27,
+      "implementation": "CPU_plus_PythonPeripheral_INT6",
+      "repeat": 2,
+      "executed_instruction_delta": 730,
+      "output_int32": 23,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 27,
+      "implementation": "CPU_plus_PythonPeripheral_INT6",
+      "repeat": 3,
+      "executed_instruction_delta": 730,
+      "output_int32": 23,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 512,
+      "implementation": "CPU_INT8",
+      "repeat": 1,
+      "executed_instruction_delta": 4105,
+      "output_int32": -30,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 512,
+      "implementation": "CPU_INT8",
+      "repeat": 2,
+      "executed_instruction_delta": 4105,
+      "output_int32": -30,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 512,
+      "implementation": "CPU_INT8",
+      "repeat": 3,
+      "executed_instruction_delta": 4105,
+      "output_int32": -30,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 512,
+      "implementation": "CPU_plus_PythonPeripheral_INT6",
+      "repeat": 1,
+      "executed_instruction_delta": 12575,
+      "output_int32": -30,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 512,
+      "implementation": "CPU_plus_PythonPeripheral_INT6",
+      "repeat": 2,
+      "executed_instruction_delta": 12575,
+      "output_int32": -30,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 512,
+      "implementation": "CPU_plus_PythonPeripheral_INT6",
+      "repeat": 3,
+      "executed_instruction_delta": 12575,
+      "output_int32": -30,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 1024,
+      "implementation": "CPU_INT8",
+      "repeat": 1,
+      "executed_instruction_delta": 8201,
+      "output_int32": 33,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 1024,
+      "implementation": "CPU_INT8",
+      "repeat": 2,
+      "executed_instruction_delta": 8201,
+      "output_int32": 33,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 1024,
+      "implementation": "CPU_INT8",
+      "repeat": 3,
+      "executed_instruction_delta": 8201,
+      "output_int32": 33,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 1024,
+      "implementation": "CPU_plus_PythonPeripheral_INT6",
+      "repeat": 1,
+      "executed_instruction_delta": 25119,
+      "output_int32": 33,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 1024,
+      "implementation": "CPU_plus_PythonPeripheral_INT6",
+      "repeat": 2,
+      "executed_instruction_delta": 25119,
+      "output_int32": 33,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    },
+    {
+      "K": 1024,
+      "implementation": "CPU_plus_PythonPeripheral_INT6",
+      "repeat": 3,
+      "executed_instruction_delta": 25119,
+      "output_int32": 33,
+      "output_matches_reference": true,
+      "counter": "sysbus.cpu GetCurrentInstructionsCount"
+    }
+  ]
+}

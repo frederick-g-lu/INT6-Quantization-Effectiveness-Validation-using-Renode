@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "primitive": "four-lane affine W6A8 centered integer MAC",
+  "vectors": 1001,
+  "coverage": [
+    "zero points at endpoints and interior values",
+    "unsigned W6 and A8 code endpoints",
+    "signed 32-bit accumulators",
+    "simulator-generated pseudo-random operand vectors"
+  ],
+  "simulator": "Icarus Verilog",
+  "result": "all RTL outputs matched an independently computed integer reference"
+}
